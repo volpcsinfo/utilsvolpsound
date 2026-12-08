@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Herramientas Gratuitas para Creadores y Freelancers | Ecosistema VolpSound</title>
+  <meta name="description" content="Directorio de calculadoras, generadores, limpiadores de datos y temporizadores gratuitos creados por VolpSound. Conecta con VolpSound, YouTube, Google Play, Apple Music y la tienda de Gumroad." />
+  <meta name="author" content="VolpSound" />
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #1f2430;
+      --border: #2b3140;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --success: #10b981;
+      --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.25rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 1.35rem;
+    }
+
+    .search-box {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .ecosystem-banner {
+      background: var(--volp-gradient);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .ecosystem-banner h2 {
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .ecosystem-banner p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 600px;
+    }
+
+    .eco-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .eco-btn {
+      text-decoration: none;
+      padding: 0.58rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background 0.18s;
+    }
+
+    .eco-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .eco-btn.primary {
+      background: #fff;
+      color: #1e1b4b;
+      border-color: #fff;
+    }
+
+    .eco-btn.gumroad {
+      background: #ff90e8;
+      color: #111;
+      border-color: #ff90e8;
+    }
+
+    .eco-btn.android {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .category-section {
+      margin-bottom: 2rem;
+    }
+
+    .category-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+    }
+
+    @media (max-width: 920px) {
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      transition: transform 0.15s, border-color 0.18s, background 0.18s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .tool-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tool-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .tool-link-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #818cf8;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      margin-top: 2.5rem;
+      background: #0b0d10;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-brand a {
+      color: #818cf8;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EV%3C/text%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/" />
+</head>
+<body data-page="hub">
+
+  <div class="container">
+    <header>
+      <span class="badge" data-i18n="hub.badge">Suite Gratuita • Ecosistema VolpSound</span>
+      <h1 data-i18n="hub.title">Todas las Herramientas en un Solo Lugar</h1>
+      <p data-i18n="hub.subtitle">Utilidades rápidas en tu navegador para freelancers, presupuestos, datos, enfoque y creación de contenido.</p>
+      <div class="search-box">
+        <input type="search" id="toolSearch" data-i18n-placeholder="hub.search" placeholder="Buscar herramienta (ej. cuotas, cotización, CSV, JSON, tonos...)" aria-label="Buscar herramienta" />
+      </div>
+    </header>
+
+    <section class="ecosystem-banner">
+      <div>
+        <h2 data-i18n="eco.title">🎧 Ecosistema VolpSound y App Android</h2>
+        <p data-i18n="eco.desc">Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube o lleva VolpTasks en tu dispositivo Android.</p>
+      </div>
+      <div class="eco-actions">
+        <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="eco-btn primary" data-i18n="eco.web">Web VolpSound</a>
+        <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="eco-btn android" data-i18n="eco.android">📱 App Android</a>
+        <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="eco-btn" data-i18n="eco.youtube">YouTube</a>
+        <a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" class="eco-btn" data-i18n="eco.apple">Apple Music</a>
+        <a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="eco-btn gumroad" data-i18n="eco.gumroad">Tienda Gumroad</a>
+      </div>
+    </section>
+
+    <section class="category-section" data-category>
+      <h2 class="category-title" data-i18n="cat.freelance">💼 Freelancers, Creadores y Presupuestos</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="calculadora-precio-hora.html">
+          <div>
+            <h3 data-i18n="tool.hourly.title">Calculadora de Precio por Hora y Margen Real</h3>
+            <p data-i18n="tool.hourly.desc">Calcula precio final, ganancia neta y margen real considerando costos, horas, impuestos e imprevistos.</p>
+          </div>
+          <span class="tool-link-label" data-i18n="common.open">Abrir herramienta →</span>
+        </a>
+
+        <a class="tool-card" href="calculadora-cuotas.html">
+          <div>
+            <h3 data-i18n="tool.installments.title">Calculadora de Cuotas y Amortización Rápida</h3>
+            <p data-i18n="tool.installments.desc">Calcula cuotas, intereses totales y tabla de amortización según monto, tasa, plazo y frecuencia.</p>
+          </div>
+          <span class="tool-link-label" data-i18n="common.open">Abrir herramienta →</span>
+        </a>
+
+        <a class="tool-card" href="cotizador-recibo.html">
+          <div>
+            <h3 data-i18n="tool.quote.title">Generador de Cotizaciones y Recibos en PDF</h3>
+            <p data-i18n="tool.quote.desc">Crea cotizaciones o recibos simples con cálculo automático y guarda un PDF limpio para imprimir o enviar.</p>
+          </div>
+          <span class="tool-link-label" data-i18n="common.open">Abrir herramienta →</span>
+        </a>
+
+        <a class="tool-card" href="generador-hooks-guion.html">
+          <div>
+            <h3 data-i18n="tool.hooks.title">Generador de Hooks y Estructuras de Guion</h3>
+            <p data-i18n="tool.hooks.desc">Organiza aperturas y estructuras de guion para videos cortos, hilos, carruseles y tutoriales.</p>
+          </div>
+          <span class="tool-link-label" data-i18n="common.open">Abrir herramienta →</span>
+        </a>
+
+        <a class="tool-card" href="generador-portadas.html">
+          <div>
+            <h3 data-i18n="tool.covers.title">Generador de Portadas, Miniaturas y Carruseles</h3>
+            <p data-i18n="tool.covers.desc">Diseña portadas en tamaño exacto (1080×1350, 1080×1920, 1280×720) y descárgalas en PNG.</p>
+          </div>
+          <span class="tool-link-label" data-i18n="common.open">Abrir herramienta →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="category-section" data-category>
+      <h2 class="category-title" data-i18n="cat.data">⚙️ Utilidades Técnicas, de Datos y Productividad</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="limpiador-listas-csv.html">
+          <div>
+            <h3 data-i18n="tool.csv.title">Limpiador de Listas y CSV en Navegador</h3>
+            <p data-i18n="tool.csv.desc">Quita duplicados, limpia espacios y vacíos, ordena y exporta a .TXT o .CSV sin subir datos.</p>
+          </div>
+          <span class="tool-link-label" data-i18n="common.open">Abrir herramienta →</span>
+        </a>
+
+        <a class="tool-card" href="formateador-json-utm.html">
+          <div>
+            <h3 data-i18n="tool.json.title">Formateador y Validador JSON / Texto / UTM</h3>
+            <p data-i18n="tool.json.desc">Embellece o comprime JSON, limpia texto y genera enlaces con parámetros UTM sin errores.</p>
+          </div>
+          <span class="tool-link-label" data-i18n="common.open">Abrir herramienta →</span>
+        </a>
+
+        <a class="tool-card" href="temporizador-enfoque.html">
+          <div>
+            <h3 data-i18n="tool.focus.title">Temporizador de Intervalos y Enfoque</h3>
+            <p data-i18n="tool.focus.desc">Bloques de trabajo y descanso con tono suave sintetizado mediante Web Audio API.</p>
+          </div>
+          <span class="tool-link-label" data-i18n="common.open">Abrir herramienta →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="category-section" data-category>
+      <h2 class="category-title" data-i18n="cat.audio">🎧 Audio, Bienestar y Creadores de Contenido</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="generador-tonos.html">
+          <div>
+            <h3 data-i18n="tool.tones.title">Generador de Tonos con Web Audio API</h3>
+            <p data-i18n="tool.tones.desc">Ajusta frecuencia en Hz, forma de onda, volumen y temporizador de apagado automático.</p>
+          </div>
+          <span class="tool-link-label" data-i18n="common.open">Abrir herramienta →</span>
+        </a>
+
+        <a class="tool-card" href="calculadora-habitos.html">
+          <div>
+            <h3 data-i18n="tool.habits.title">Calculadora de Hábitos o Metas Acumulativas</h3>
+            <p data-i18n="tool.habits.desc">Proyecta avances diarios o semanales a 30, 90 o 365 días con una gráfica interactiva.</p>
+          </div>
+          <span class="tool-link-label" data-i18n="common.open">Abrir herramienta →</span>
+        </a>
+
+        <a class="tool-card" href="contador-formateador-redes.html">
+          <div>
+            <h3 data-i18n="tool.social.title">Contador y Formateador para Redes</h3>
+            <p data-i18n="tool.social.desc">Prepara y limpia textos para publicaciones sociales con vista previa y copia rápida.</p>
+          </div>
+          <span class="tool-link-label" data-i18n="common.open">Abrir herramienta →</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <span data-i18n="footer.createdBy">Creado por</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+    </div>
+    <nav class="footer-links" aria-label="Enlaces del ecosistema">
+      <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" data-i18n="eco.web">Web VolpSound</a>
+      <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" data-i18n="eco.youtube">YouTube</a>
+      <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" data-i18n="eco.android">App Android</a>
+      <a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" data-i18n="eco.apple">Apple Music</a>
+        <a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" data-i18n="eco.gumroad">Tienda Gumroad</a>
+    </nav>
+  </footer>
+
+  <script src="volp-suite.js"></script>
+  <script>
+    const searchInput = document.getElementById('toolSearch');
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('.tool-card').forEach(card => {
+        const match = card.textContent.toLowerCase().includes(q);
+        card.style.display = match ? 'flex' : 'none';
+      });
+      document.querySelectorAll('[data-category]').forEach(sec => {
+        const visibleCards = sec.querySelectorAll('.tool-card:not([style*="display: none"])').length;
+        sec.style.display = visibleCards > 0 ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Generador de Cotizaciones y Recibos en PDF Gratis | VolpSound</title>
+  <meta name="description" content="Crea cotizaciones o recibos simples al instante, calcula subtotales y totales automáticamente y guarda en PDF limpio con vista imprimible. Herramienta gratuita de VolpSound." />
+  <meta name="keywords" content="generador de cotizaciones gratis, hacer recibo pdf online, plantilla cotizacion freelance, presupuesto imprimible pdf" />
+  <meta name="author" content="VolpSound" />
+
+  <meta property="og:title" content="Generador de Cotizaciones y Recibos en PDF | Herramienta Gratuita" />
+  <meta property="og:description" content="Rellena ítems, cantidades y precios, calcula totales al instante y descarga o imprime como PDF limpio. Creado por VolpSound." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #1f2430;
+      --border: #2b3140;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --success: #10b981;
+      --danger: #ef4444;
+      --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    .app-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .app-header h1 {
+      font-size: clamp(1.65rem, 3.8vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+
+    .app-header p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .toolbar label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    select, input[type="number"].mini-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    input[type="number"].mini-input {
+      width: 72px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.18s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #282f3e;
+    }
+
+    .invoice-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 2.25rem;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      border: 1px solid #e2e8f0;
+    }
+
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .doc-top {
+        flex-direction: column;
+      }
+      .invoice-sheet {
+        padding: 1.35rem;
+      }
+    }
+
+    .doc-type-input {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 0.15rem 0.35rem;
+      width: 100%;
+      max-width: 300px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .doc-type-input:hover, .doc-type-input:focus {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    @media (max-width: 600px) {
+      .doc-meta {
+        text-align: left;
+      }
+    }
+
+    .meta-row {
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+
+    @media (max-width: 600px) {
+      .meta-row {
+        justify-content: flex-start;
+      }
+    }
+
+    .meta-row input {
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 0.22rem 0.45rem;
+      font-size: 0.85rem;
+      color: #0f172a;
+      background: #f8fafc;
+      width: 135px;
+    }
+
+    .parties {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .parties {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .party-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .party-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .party-box input, .party-box textarea {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #0f172a;
+      font-size: 0.88rem;
+      border-radius: 5px;
+      padding: 0.2rem 0.35rem;
+      margin-bottom: 0.25rem;
+      resize: none;
+    }
+
+    .party-box input.party-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .party-box input:hover, .party-box input:focus,
+    .party-box textarea:hover, .party-box textarea:focus {
+      border-color: #cbd5e1;
+      background: #ffffff;
+      outline: none;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+
+    .items-table th {
+      text-align: left;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 0.65rem 0.6rem;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .items-table th.num, .items-table td.num {
+      text-align: right;
+    }
+
+    .items-table td {
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .items-table input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #0f172a;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.35rem;
+      border-radius: 5px;
+    }
+
+    .items-table input.num-input {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .items-table input:hover, .items-table input:focus {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .row-subtotal {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #0f172a;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .btn-remove {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.2rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    .btn-remove:hover {
+      color: var(--danger);
+      background: #fee2e2;
+    }
+
+    .add-item-wrap {
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-add-item {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 0.48rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add-item:hover {
+      background: #e2e8f0;
+    }
+
+    .doc-bottom {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 650px) {
+      .doc-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .notes-box label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .notes-box textarea {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    .totals-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 0.45rem;
+    }
+
+    .total-line.grand {
+      border-top: 2px solid #cbd5e1;
+      padding-top: 0.65rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .print-feedback {
+      display: none;
+      margin-top: 1rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+
+    .print-feedback.visible {
+      display: block;
+    }
+
+    .print-feedback strong {
+      color: var(--success);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .print-feedback a {
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    .volp-card {
+      background: var(--volp-gradient);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .volp-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a5b4fc;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .volp-card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.45rem;
+    }
+
+    .volp-card p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 0.95rem;
+    }
+
+    .volp-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .volp-btn {
+      text-decoration: none;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background 0.18s;
+    }
+
+    .volp-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .volp-btn.primary {
+      background: #ffffff;
+      color: #1e1b4b;
+      border-color: #ffffff;
+    }
+
+    .volp-btn.primary:hover {
+      background: #e2e8f0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.85rem 1.25rem;
+      text-align: center;
+      margin-top: 2.5rem;
+      background: #0b0d10;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-brand a {
+      color: #818cf8;
+      text-decoration: none;
+    }
+
+    .footer-desc {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      max-width: 540px;
+      margin: 0 auto 0.9rem;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+
+      .no-print,
+      .app-header,
+      .toolbar,
+      .workspace aside,
+      .btn-add-item,
+      .btn-remove,
+      .print-feedback,
+      footer {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .workspace {
+        display: block;
+      }
+
+      .invoice-sheet {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        width: 100%;
+      }
+
+      .items-table th:last-child,
+      .items-table td:last-child {
+        display: none;
+      }
+
+      input, textarea {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      .party-box, .totals-box {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EV%3C/text%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/cotizador-recibo.html" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/cotizador-recibo.html" />
+</head>
+<body data-page="quote">
+
+  <div class="container">
+    <header class="app-header">
+      <span class="badge">Vista Imprimible • Guardar como PDF</span>
+      <h1 data-i18n="tool.quote.title">Generador de Cotizaciones y Recibos en PDF</h1>
+      <p data-i18n="tool.quote.desc">Crea cotizaciones o recibos simples con cálculo automático y guarda un PDF limpio para imprimir o enviar.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <label>
+          Tipo:
+          <select id="docMode" aria-label="Tipo de documento">
+            <option value="COTIZACIÓN">Cotización</option>
+            <option value="RECIBO DE PAGO">Recibo simple</option>
+            <option value="PRESUPUESTO">Presupuesto</option>
+          </select>
+        </label>
+
+        <label>
+          Moneda:
+          <select id="currency" aria-label="Moneda">
+            <option value="$">$ (USD / MXN / ARS)</option>
+            <option value="€">€ (EUR)</option>
+            <option value="£">£ (GBP)</option>
+          </select>
+        </label>
+
+        <label>
+          Impuesto (%):
+          <input type="number" id="taxRate" class="mini-input" value="0" min="0" max="100" step="0.5" />
+        </label>
+      </div>
+
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-secondary" id="resetBtn">↺ Limpiar</button>
+        <button type="button" class="btn btn-primary" id="printBtn">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <main>
+        <article class="invoice-sheet" id="invoiceSheet">
+          <div class="doc-top">
+            <div>
+              <input type="text" id="docTitle" class="doc-type-input" value="COTIZACIÓN" aria-label="Título del documento" />
+              <div style="font-size: 0.82rem; color: #64748b; margin-top: 0.25rem;">
+                Haz clic en cualquier texto para editarlo directamente
+              </div>
+            </div>
+
+            <div class="doc-meta">
+              <div class="meta-row">
+                <span>Folio / N°:</span>
+                <input type="text" id="docNumber" value="COT-001" />
+              </div>
+              <div class="meta-row">
+                <span>Fecha:</span>
+                <input type="date" id="docDate" />
+              </div>
+              <div class="meta-row">
+                <span>Validez / Vence:</span>
+                <input type="text" id="docDue" value="15 días" />
+              </div>
+            </div>
+          </div>
+
+          <div class="parties">
+            <div class="party-box">
+              <span class="party-label">De (Tu negocio / Freelancer)</span>
+              <input type="text" class="party-name" id="fromName" value="Tu Nombre o Estudio" placeholder="Tu nombre o marca" />
+              <input type="text" id="fromContact" value="correo@ejemplo.com • @turede" placeholder="Correo, teléfono o web" />
+              <textarea id="fromAddress" rows="2" placeholder="Ciudad, país o datos fiscales">Ciudad / País</textarea>
+            </div>
+
+            <div class="party-box">
+              <span class="party-label">Para (Cliente)</span>
+              <input type="text" class="party-name" id="toName" value="" placeholder="Nombre del cliente o empresa" />
+              <input type="text" id="toContact" value="" placeholder="Correo o contacto del cliente" />
+              <textarea id="toAddress" rows="2" placeholder="Proyecto o dirección del cliente"></textarea>
+            </div>
+          </div>
+
+          <table class="items-table" id="itemsTable">
+            <thead>
+              <tr>
+                <th style="width: 48%;">Descripción / Ítem</th>
+                <th class="num" style="width: 14%;">Cant.</th>
+                <th class="num" style="width: 18%;">Precio unit.</th>
+                <th class="num" style="width: 15%;">Subtotal</th>
+                <th style="width: 5%;" aria-label="Eliminar"></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+
+          <div class="add-item-wrap">
+            <button type="button" class="btn-add-item" id="addItemBtn">+ Agregar ítem</button>
+          </div>
+
+          <div class="doc-bottom">
+            <div class="notes-box">
+              <label for="docNotes">Notas, forma de pago o condiciones</label>
+              <textarea id="docNotes">50% de anticipo para iniciar y 50% contra entrega. Precios sujetos a cambios si se amplía el alcance.</textarea>
+            </div>
+
+            <div class="totals-box">
+              <div class="total-line">
+                <span>Subtotal</span>
+                <strong id="subtotalDisplay">$0.00</strong>
+              </div>
+              <div class="total-line">
+                <span>Impuesto (<span id="taxLabel">0</span>%)</span>
+                <strong id="taxDisplay">$0.00</strong>
+              </div>
+              <div class="total-line grand">
+                <span>Total</span>
+                <span id="totalDisplay">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="print-feedback" id="printFeedback">
+          <strong>Vista de impresión lista — ¿cerrando tareas o preparando entregas?</strong>
+          Escucha paisajes sonoros y audio funcional de concentración en
+          <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+          o revisa en <a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener">Apple Music</a>.
+        </div>
+      </main>
+
+      <aside class="volp-card">
+        <span class="volp-tag" data-i18n="eco.title">🎧 Ecosistema VolpSound y App Android</span>
+        <h2>¿Editando, escribiendo o armando presupuestos?</h2>
+        <p data-i18n="eco.desc">Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube o lleva VolpTasks en tu dispositivo Android.</p>
+        <div class="volp-links">
+          <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">Web VolpSound</a>
+          <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">App Android</a>
+          <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+          <a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Tienda Gumroad</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <span data-i18n="footer.createdBy">Una herramienta gratuita creada por</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+    </div>
+    <p class="footer-desc">
+      Sonidos funcionales, ambientación y recursos para creadores de contenido, editores y profesionales independientes.
+    </p>
+  </footer>
+
+  <script src="volp-suite.js"></script>
+  <script>
+    const itemsBody = document.getElementById('itemsBody');
+    const currencySelect = document.getElementById('currency');
+    const taxRateInput = document.getElementById('taxRate');
+    const docModeSelect = document.getElementById('docMode');
+    const docTitleInput = document.getElementById('docTitle');
+    const docNumberInput = document.getElementById('docNumber');
+    const docDateInput = document.getElementById('docDate');
+
+    docDateInput.value = new Date().toISOString().split('T')[0];
+
+    const defaultItems = [
+      { desc: 'Diseño y entrega de pieza principal', qty: 1, price: 120 },
+      { desc: 'Ajustes y revisión final', qty: 2, price: 25 }
+    ];
+
+    function formatMoney(amount) {
+      const symbol = currencySelect.value;
+      return symbol + Number(amount || 0).toLocaleString('es-ES', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function createItemRow(item = { desc: '', qty: 1, price: 0 }) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="text" class="item-desc" value="${escapeHtml(item.desc)}" placeholder="Ej. Edición de video, diseño, consultoría..." /></td>
+        <td><input type="number" class="num-input item-qty" value="${item.qty}" min="0" step="0.5" /></td>
+        <td><input type="number" class="num-input item-price" value="${item.price}" min="0" step="0.01" /></td>
+        <td class="num"><span class="row-subtotal">${formatMoney(item.qty * item.price)}</span></td>
+        <td class="num"><button type="button" class="btn-remove" title="Eliminar ítem" aria-label="Eliminar ítem">✕</button></td>
+      `;
+
+      tr.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', recalculate);
+      });
+
+      tr.querySelector('.btn-remove').addEventListener('click', () => {
+        if (itemsBody.children.length > 1) {
+          tr.remove();
+          recalculate();
+        } else {
+          tr.querySelector('.item-desc').value = '';
+          tr.querySelector('.item-qty').value = 1;
+          tr.querySelector('.item-price').value = 0;
+          recalculate();
+        }
+      });
+
+      itemsBody.appendChild(tr);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function recalculate() {
+      let subtotal = 0;
+
+      itemsBody.querySelectorAll('tr').forEach(tr => {
+        const qty = Math.max(0, parseFloat(tr.querySelector('.item-qty').value) || 0);
+        const price = Math.max(0, parseFloat(tr.querySelector('.item-price').value) || 0);
+        const rowTotal = qty * price;
+        subtotal += rowTotal;
+        tr.querySelector('.row-subtotal').textContent = formatMoney(rowTotal);
+      });
+
+      const taxPct = Math.max(0, parseFloat(taxRateInput.value) || 0);
+      const taxAmount = subtotal * (taxPct / 100);
+      const total = subtotal + taxAmount;
+
+      document.getElementById('taxLabel').textContent = taxPct;
+      document.getElementById('subtotalDisplay').textContent = formatMoney(subtotal);
+      document.getElementById('taxDisplay').textContent = formatMoney(taxAmount);
+      document.getElementById('totalDisplay').textContent = formatMoney(total);
+    }
+
+    docModeSelect.addEventListener('change', () => {
+      const mode = docModeSelect.value;
+      docTitleInput.value = mode;
+      if (mode === 'RECIBO DE PAGO' && docNumberInput.value.startsWith('COT-')) {
+        docNumberInput.value = 'REC-001';
+      } else if (mode !== 'RECIBO DE PAGO' && docNumberInput.value.startsWith('REC-')) {
+        docNumberInput.value = 'COT-001';
+      }
+    });
+
+    currencySelect.addEventListener('change', recalculate);
+    taxRateInput.addEventListener('input', recalculate);
+
+    document.getElementById('addItemBtn').addEventListener('click', () => {
+      createItemRow({ desc: '', qty: 1, price: 0 });
+      recalculate();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      itemsBody.innerHTML = '';
+      defaultItems.forEach(item => createItemRow(item));
+      document.getElementById('toName').value = '';
+      document.getElementById('toContact').value = '';
+      document.getElementById('toAddress').value = '';
+      taxRateInput.value = 0;
+      recalculate();
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      document.getElementById('printFeedback').classList.add('visible');
+      window.print();
+    });
+
+    defaultItems.forEach(item => createItemRow(item));
+    recalculate();
+  </script>
+</body>
+</html>

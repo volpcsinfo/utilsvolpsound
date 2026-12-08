@@ -1,0 +1,165 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 7: calculadora-habitos.html                                   -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Hábitos y Metas Acumulativas (30, 90 y 365 Días) | VolpSound</title>
+  <meta name="description" content="Calcula cuánto avanza un hábito o meta diaria o semanal a 30, 90 o 365 días con una gráfica sencilla." />
+  <meta name="author" content="VolpSound" />
+  <style>
+    :root { --bg: #0f1115; --surface: #181b22; --surface-2: #1f2430; --border: #2b3140; --text: #f1f5f9; --text-muted: #94a3b8; --accent: #6366f1; --success: #10b981; --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 1.85rem 1.25rem; width: 100%; flex: 1; }
+    header { text-align: center; margin-bottom: 2rem; }
+    .badge { display: inline-block; background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.32); padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.65rem; }
+    h1 { font-size: clamp(1.65rem, 3.8vw, 2.3rem); font-weight: 800; margin-bottom: 0.45rem; }
+    header p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.38rem; color: #e2e8f0; }
+    input, select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 0.68rem 0.85rem; font-size: 0.95rem; font-weight: 600; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .horizon-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .horizon-btn { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); border-radius: 9px; padding: 0.55rem; font-weight: 700; cursor: pointer; }
+    .horizon-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .summary-hero { background: linear-gradient(145deg, #1d222e, #13161e); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; margin-bottom: 1.1rem; }
+    .summary-total { font-size: clamp(2.1rem, 5vw, 2.9rem); font-weight: 800; color: var(--success); margin: 0.2rem 0; }
+    .chart-container { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.95rem; margin-bottom: 1.1rem; }
+    svg#progressChart { width: 100%; height: 200px; display: block; }
+    .volp-card { margin-top: 1.25rem; background: var(--volp-gradient); border: 1px solid rgba(129, 140, 248, 0.32); border-radius: 14px; padding: 1.25rem; }
+    .volp-card h2 { font-size: 1.03rem; color: #fff; margin: 0.3rem 0; }
+    .volp-card p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.9rem; }
+    .volp-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .volp-btn { text-decoration: none; padding: 0.48rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .volp-btn.primary { background: #fff; color: #1e1b4b; }
+    footer { border-top: 1px solid var(--border); padding: 1.85rem 1.25rem; text-align: center; margin-top: 2.5rem; background: #0b0d10; font-size: 0.85rem; }
+    footer a { color: #818cf8; text-decoration: none; }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EV%3C/text%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/calculadora-habitos.html" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/calculadora-habitos.html" />
+</head>
+<body data-page="habits">
+
+  <div class="container">
+    <header>
+      <span class="badge">📈 Constancia y Proyección • 30, 90 y 365 Días</span>
+      <h1>Calculadora de Hábitos y Metas Acumulativas</h1>
+      <p>Descubre cuánto avanza un objetivo diario o semanal a lo largo de 30, 90 o 365 días con una gráfica clara.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="form-group">
+          <label for="habitName">Nombre del hábito o meta</label>
+          <input type="text" id="habitName" value="Publicar / practicar / ahorrar" />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="goalAmount">Cantidad objetivo</label>
+            <input type="number" id="goalAmount" value="30" min="0" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="cadence">Frecuencia</label>
+            <select id="cadence">
+              <option value="daily" selected>Cada día</option>
+              <option value="weekly">Cada semana</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="unitLabel">Unidad</label>
+            <input type="text" id="unitLabel" value="min" maxlength="14" />
+          </div>
+          <div class="form-group">
+            <label for="startAmount">Punto de partida</label>
+            <input type="number" id="startAmount" value="0" min="0" step="1" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label>Horizonte de proyección</label>
+          <div class="horizon-pills">
+            <button type="button" class="horizon-btn" data-days="30">30 días</button>
+            <button type="button" class="horizon-btn active" data-days="90">90 días</button>
+            <button type="button" class="horizon-btn" data-days="365">365 días</button>
+          </div>
+        </div>
+      </section>
+
+      <div>
+        <section class="card">
+          <div class="summary-hero">
+            <div id="summaryLabel" style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Total acumulado a 90 días</div>
+            <div class="summary-total" id="totalAccumulated">2,700 min</div>
+            <div id="dailyAverageSub" style="font-size: 0.88rem; color: #cbd5e1;">Promedio de 30 min por día</div>
+          </div>
+          <div class="chart-container">
+            <svg id="progressChart" viewBox="0 0 600 200" preserveAspectRatio="none">
+              <path id="areaPath" fill="rgba(99, 102, 241, 0.25)"></path>
+              <path id="linePath" fill="none" stroke="#818cf8" stroke-width="3"></path>
+            </svg>
+          </div>
+        </section>
+
+        <aside class="volp-card">
+          <span style="font-size: 0.72rem; text-transform: uppercase; color: #a5b4fc; font-weight: 700;" data-i18n="eco.title">🎧 Ecosistema VolpSound y App Android</span>
+          <h2>¿Construyendo constancia diaria?</h2>
+          <p data-i18n="eco.desc">Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube o lleva VolpTasks en tu dispositivo Android.</p>
+          <div class="volp-links">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">Web VolpSound</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">App Android</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Tienda Gumroad</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span data-i18n="footer.createdBy">Una herramienta gratuita creada por</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+  </footer>
+
+  <script src="volp-suite.js"></script>
+  <script>
+    let activeDays = 90;
+    function updateCalculation() {
+      const goal = Math.max(0, parseFloat(document.getElementById('goalAmount').value) || 0);
+      const start = Math.max(0, parseFloat(document.getElementById('startAmount').value) || 0);
+      const cadence = document.getElementById('cadence').value;
+      const unit = document.getElementById('unitLabel').value.trim();
+
+      const valAt = d => cadence === 'weekly' ? start + (d / 7) * goal : start + d * goal;
+      const total = valAt(activeDays);
+      document.getElementById('summaryLabel').textContent = `Total acumulado a ${activeDays} días`;
+      document.getElementById('totalAccumulated').textContent = `${Number(total).toLocaleString('es-ES', { maximumFractionDigits: 1 })} ${unit}`.trim();
+      document.getElementById('dailyAverageSub').textContent = `Promedio de ${Number(total / activeDays).toLocaleString('es-ES', { maximumFractionDigits: 1 })} ${unit} por día`.trim();
+
+      const maxVal = Math.max(total, 1);
+      const pts = [];
+      for (let i = 0; i <= 30; i++) {
+        const d = (i / 30) * activeDays;
+        const x = 10 + (i / 30) * 580;
+        const y = 185 - ((valAt(d) / maxVal) * 165);
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+      document.getElementById('linePath').setAttribute('d', 'M ' + pts.join(' L '));
+      document.getElementById('areaPath').setAttribute('d', 'M 10,185 L ' + pts.join(' L ') + ' L 590,185 Z');
+    }
+    document.querySelectorAll('.horizon-btn').forEach(btn => btn.addEventListener('click', () => {
+      activeDays = parseInt(btn.dataset.days, 10);
+      document.querySelectorAll('.horizon-btn').forEach(b => b.classList.toggle('active', b === btn));
+      updateCalculation();
+    }));
+    ['goalAmount', 'cadence', 'unitLabel', 'startAmount'].forEach(id => document.getElementById(id).addEventListener('input', updateCalculation));
+    updateCalculation();
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 11: limpiador-listas-csv.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Limpiador de Listas y CSV Online Gratis (Sin Subir Datos) | VolpSound</title>
+  <meta name="description" content="Limpia listas de correos, códigos, nombres o filas CSV directamente en tu navegador. Quita duplicados, elimina líneas vacías y exporta a .TXT o .CSV." />
+  <meta name="author" content="VolpSound" />
+  <style>
+    :root { --bg: #0f1115; --surface: #181b22; --surface-2: #1f2430; --border: #2b3140; --text: #f1f5f9; --text-muted: #94a3b8; --accent: #6366f1; --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.85rem 1.25rem; width: 100%; flex: 1; }
+    header { text-align: center; margin-bottom: 2rem; }
+    .badge { display: inline-block; background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.32); padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.65rem; }
+    h1 { font-size: clamp(1.65rem, 3.8vw, 2.3rem); font-weight: 800; margin-bottom: 0.45rem; }
+    header p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem; }
+    textarea { width: 100%; min-height: 280px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; color: var(--text); padding: 0.9rem; font-family: ui-monospace, monospace; margin-bottom: 0.85rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { border: none; border-radius: 10px; padding: 0.7rem 0.95rem; font-size: 0.86rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; }
+    .btn.sec { background: var(--surface-2); border: 1px solid var(--border); }
+    .volp-card { margin-top: 1.25rem; background: var(--volp-gradient); border: 1px solid rgba(129, 140, 248, 0.32); border-radius: 14px; padding: 1.25rem; }
+    .volp-card h2 { font-size: 1.02rem; color: #fff; margin: 0.3rem 0; }
+    .volp-card p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.9rem; }
+    .volp-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .volp-btn { text-decoration: none; padding: 0.48rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .volp-btn.primary { background: #fff; color: #1e1b4b; }
+    footer { border-top: 1px solid var(--border); padding: 1.85rem 1.25rem; text-align: center; margin-top: 2.5rem; background: #0b0d10; font-size: 0.85rem; }
+    footer a { color: #818cf8; text-decoration: none; }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EV%3C/text%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/limpiador-listas-csv.html" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/limpiador-listas-csv.html" />
+</head>
+<body data-page="csv">
+
+  <div class="container">
+    <header>
+      <span class="badge">🔒 100% Privado • Tus datos nunca salen de tu navegador</span>
+      <h1>Limpiador de Listas y CSV en el Navegador</h1>
+      <p>Pega correos, códigos, nombres o filas CSV; quita duplicados, elimina líneas vacías, ordena alfabéticamente y exporta a <strong>.TXT</strong> o <strong>.CSV</strong>.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <textarea id="inputArea" placeholder="Pega aquí tu lista o CSV..."></textarea>
+        <div class="actions">
+          <button type="button" class="btn" id="cleanBtn">✨ Limpiar duplicados y vacíos</button>
+          <button type="button" class="btn sec" id="sortBtn">↕ Ordenar A–Z</button>
+        </div>
+      </section>
+
+      <div>
+        <section class="card">
+          <textarea id="outputArea" readonly placeholder="Resultado limpio..."></textarea>
+          <div class="actions">
+            <button type="button" class="btn" id="copyBtn">📋 Copiar limpio</button>
+            <button type="button" class="btn sec" id="dlTxtBtn">⬇ .TXT</button>
+            <button type="button" class="btn sec" id="dlCsvBtn">⬇ .CSV</button>
+          </div>
+        </section>
+
+        <aside class="volp-card">
+          <span style="font-size: 0.72rem; text-transform: uppercase; color: #a5b4fc; font-weight: 700;" data-i18n="eco.title">🎧 Ecosistema VolpSound y App Android</span>
+          <h2>¿Filtrando datos o trabajando en tus proyectos?</h2>
+          <p data-i18n="eco.desc">Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube o lleva VolpTasks en tu dispositivo Android.</p>
+          <div class="volp-links">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">Web VolpSound</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">App Android</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Tienda Gumroad</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span data-i18n="footer.createdBy">Una herramienta gratuita creada por</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+  </footer>
+
+  <script src="volp-suite.js"></script>
+  <script>
+    const inp = document.getElementById('inputArea');
+    const out = document.getElementById('outputArea');
+    function runClean(sortAsc) {
+      let lines = inp.value.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+      const seen = new Set();
+      lines = lines.filter(l => {
+        const k = l.toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k); return true;
+      });
+      if (sortAsc) lines.sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base', numeric: true }));
+      out.value = lines.join('\n');
+    }
+    function downloadFile(name, mime) {
+      if (!out.value) return;
+      const blob = new Blob(['\uFEFF' + out.value], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; a.click();
+      URL.revokeObjectURL(url);
+    }
+    inp.addEventListener('input', () => runClean(false));
+    document.getElementById('cleanBtn').addEventListener('click', () => runClean(false));
+    document.getElementById('sortBtn').addEventListener('click', () => runClean(true));
+    document.getElementById('copyBtn').addEventListener('click', () => navigator.clipboard.writeText(out.value));
+    document.getElementById('dlTxtBtn').addEventListener('click', () => downloadFile('lista-limpia-volpsound.txt', 'text/plain;charset=utf-8'));
+    document.getElementById('dlCsvBtn').addEventListener('click', () => downloadFile('datos-limpios-volpsound.csv', 'text/csv;charset=utf-8'));
+  </script>
+</body>
+</html>
