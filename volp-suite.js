@@ -28,25 +28,59 @@
     { code: 'ar', label: 'العربية', native: 'العربية' }
   ];
 
+  var SITE_LANG = document.documentElement.getAttribute('data-site-lang') || 'es';
+  var FILE_MAP = {
+    'calculadora-precio-hora.html': 'freelance-hourly-rate-calculator.html',
+    'calculadora-cuotas.html': 'loan-installment-calculator.html',
+    'cotizador-recibo.html': 'quote-receipt-generator.html',
+    'generador-hooks-guion.html': 'hook-script-generator.html',
+    'generador-portadas.html': 'cover-thumbnail-maker.html',
+    'contador-formateador-redes.html': 'social-media-character-counter.html',
+    'calculadora-habitos.html': 'habit-goal-calculator.html',
+    'generador-tonos.html': 'online-tone-generator.html',
+    'temporizador-enfoque.html': 'focus-timer.html',
+    'formateador-json-utm.html': 'json-formatter-utm-builder.html',
+    'limpiador-listas-csv.html': 'remove-duplicates-list-cleaner.html',
+    'calculadora-ganancia-ec.html': 'selling-price-profit-calculator.html',
+    'cotizador-whatsapp-ec.html': 'whatsapp-quote-generator.html',
+    'calculadora-vuelto-promos-ec.html': 'change-discount-promo-calculator.html',
+    'calculadora-promedio-examen-ec.html': 'final-exam-grade-calculator.html',
+    'organizador-estudio-repaso-ec.html': 'study-planner-exam-review.html',
+    'checklist-tramites-postulacion-ec.html': 'application-requirements-checklist.html'
+  };
+  function enFile(f) { return FILE_MAP[f] || f; }
+  function esFile(f) {
+    for (var k in FILE_MAP) { if (FILE_MAP[k] === f) return k; }
+    return f;
+  }
+  function pageFile() { return location.pathname.split('/').pop() || 'index.html'; }
+
   var TOOL_NAV_ITEMS = [
     { href: 'index.html', id: 'hub', i18n: 'nav.hub', fallback: 'Inicio' },
-    { href: 'calculadora-precio-hora.html', id: 'hourly', i18n: 'nav.hourly', fallback: 'Precio / Hora' },
-    { href: 'calculadora-cuotas.html', id: 'installments', i18n: 'nav.installments', fallback: 'Cuotas' },
-    { href: 'cotizador-recibo.html', id: 'quote', i18n: 'nav.quote', fallback: 'Cotización / PDF' },
-    { href: 'generador-hooks-guion.html', id: 'hooks', i18n: 'nav.hooks', fallback: 'Hooks & Guion' },
-    { href: 'generador-portadas.html', id: 'covers', i18n: 'nav.covers', fallback: 'Portadas PNG' },
-    { href: 'contador-formateador-redes.html', id: 'social', i18n: 'nav.social', fallback: 'Texto Redes' },
-    { href: 'calculadora-habitos.html', id: 'habits', i18n: 'nav.habits', fallback: 'Hábitos' },
-    { href: 'generador-tonos.html', id: 'tones', i18n: 'nav.tones', fallback: 'Tonos Hz' },
-    { href: 'temporizador-enfoque.html', id: 'focus', i18n: 'nav.focus', fallback: 'Enfoque' },
-    { href: 'formateador-json-utm.html', id: 'json', i18n: 'nav.json', fallback: 'JSON / UTM' },
-    { href: 'limpiador-listas-csv.html', id: 'csv', i18n: 'nav.csv', fallback: 'Listas / CSV' }
+    { href: 'calculadora-precio-hora.html', id: 'hourly', i18n: 'nav.hourly', fallback: 'Precio / Hora', group: 'work' },
+    { href: 'calculadora-cuotas.html', id: 'installments', i18n: 'nav.installments', fallback: 'Cuotas', group: 'work' },
+    { href: 'cotizador-recibo.html', id: 'quote', i18n: 'nav.quote', fallback: 'Cotización / PDF', group: 'work' },
+    { href: 'generador-hooks-guion.html', id: 'hooks', i18n: 'nav.hooks', fallback: 'Hooks & Guion', group: 'work' },
+    { href: 'generador-portadas.html', id: 'covers', i18n: 'nav.covers', fallback: 'Portadas PNG', group: 'work' },
+    { href: 'contador-formateador-redes.html', id: 'social', i18n: 'nav.social', fallback: 'Texto Redes', group: 'work' },
+    { href: 'calculadora-ganancia-ec.html', id: 'sale', i18n: 'nav.sale', fallback: 'Precio y Ganancia', group: 'shop' },
+    { href: 'cotizador-whatsapp-ec.html', id: 'whatsapp', i18n: 'nav.whatsapp', fallback: 'Cotizador WhatsApp', group: 'shop' },
+    { href: 'calculadora-vuelto-promos-ec.html', id: 'change', i18n: 'nav.change', fallback: 'Vuelto y Promos', group: 'shop' },
+    { href: 'calculadora-promedio-examen-ec.html', id: 'grades', i18n: 'nav.grades', fallback: 'Promedio y Examen', group: 'study' },
+    { href: 'organizador-estudio-repaso-ec.html', id: 'study', i18n: 'nav.study', fallback: 'Plan de Estudio', group: 'study' },
+    { href: 'checklist-tramites-postulacion-ec.html', id: 'checklist', i18n: 'nav.checklist', fallback: 'Checklist Trámites', group: 'study' },
+    { href: 'calculadora-habitos.html', id: 'habits', i18n: 'nav.habits', fallback: 'Hábitos', group: 'utils' },
+    { href: 'generador-tonos.html', id: 'tones', i18n: 'nav.tones', fallback: 'Tonos Hz', group: 'utils' },
+    { href: 'temporizador-enfoque.html', id: 'focus', i18n: 'nav.focus', fallback: 'Enfoque', group: 'utils' },
+    { href: 'formateador-json-utm.html', id: 'json', i18n: 'nav.json', fallback: 'JSON / UTM', group: 'utils' },
+    { href: 'limpiador-listas-csv.html', id: 'csv', i18n: 'nav.csv', fallback: 'Listas / CSV', group: 'utils' }
   ];
 
   var COMMON_TRANSLATIONS = {
     es: {
       'lang.label': 'Idioma',
       'nav.hub': 'Inicio',
+      'nav.tools': 'Herramientas',
       'nav.hourly': 'Precio / Hora',
       'nav.installments': 'Cuotas',
       'nav.quote': 'Cotización / PDF',
@@ -58,6 +92,30 @@
       'nav.focus': 'Enfoque',
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Listas / CSV',
+      'nav.sale': 'Precio y Ganancia',
+      'nav.whatsapp': 'Cotizador WhatsApp',
+      'nav.change': 'Vuelto y Promos',
+      'nav.grades': 'Promedio y Examen',
+      'nav.study': 'Plan de Estudio',
+      'nav.checklist': 'Checklist Trámites',
+      'nav.g.work': 'Freelancers y creadores',
+      'nav.g.shop': 'Comercios',
+      'nav.g.study': 'Estudiantes',
+      'nav.g.utils': 'Utilidades y audio',
+      'cat.shop': '🏪 Comercios y Ventas',
+      'cat.study': '🎓 Estudiantes y Postulantes',
+      'tool.sale.title': 'Calculadora de Precio de Venta y Ganancia Real (USD)',
+      'tool.sale.desc': 'Calcula precio de venta, descuento, margen real y ganancia neta por unidad o lote, desde catálogo o desde costo.',
+      'tool.whatsapp.title': 'Cotizador y Proforma Rápida para WhatsApp',
+      'tool.whatsapp.desc': 'Arma pedidos y cotizaciones, cópialos listos para WhatsApp o guárdalos como PDF.',
+      'tool.change.title': 'Calculadora de Vuelto, Descuentos y Promos 3x2',
+      'tool.change.desc': 'Calcula ofertas Lleva 3 paga 2, descuentos por porcentaje y el vuelto exacto en efectivo.',
+      'tool.grades.title': 'Calculadora de Promedio y Nota Necesaria en Examen',
+      'tool.grades.desc': 'Calcula tu promedio ponderado y la nota que necesitas en el examen final para aprobar.',
+      'tool.study.title': 'Organizador de Estudio y Repaso por Temas',
+      'tool.study.desc': 'Reparte tus temas según los días que faltan para el examen y marca tu avance.',
+      'tool.checklist.title': 'Checklist de Requisitos y Postulaciones',
+      'tool.checklist.desc': 'Organiza documentos y fechas límite de tu matrícula, beca o trámite en una lista editable.',
       'eco.title': '🎧 Ecosistema VolpSound y App Android',
       'eco.desc': 'Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube o lleva VolpTasks en tu dispositivo Android.',
       'eco.web': 'Web VolpSound',
@@ -68,7 +126,7 @@
       'footer.createdBy': 'Una herramienta gratuita creada por',
       'common.open': 'Abrir herramienta →',
       'hub.badge': 'Suite Gratuita • Ecosistema VolpSound',
-      'hub.title': 'Todas las Herramientas en un Solo Lugar',
+      'hub.title': 'Herramientas gratuitas para creadores y freelancers',
       'hub.subtitle': 'Utilidades rápidas en tu navegador para freelancers, presupuestos, datos, enfoque y creación de contenido.',
       'hub.search': 'Buscar herramienta (ej. cuotas, cotización, CSV, JSON, tonos...)',
       'cat.freelance': '💼 Freelancers, Creadores y Presupuestos',
@@ -86,8 +144,8 @@
       'tool.covers.desc': 'Diseña portadas en tamaño exacto (1080×1350, 1080×1920, 1280×720) y descárgalas en PNG.',
       'tool.csv.title': 'Limpiador de Listas y CSV en Navegador',
       'tool.csv.desc': 'Quita duplicados, limpia espacios y vacíos, ordena y exporta a .TXT o .CSV sin subir datos.',
-      'tool.json.title': 'Formateador y Validador JSON / Texto / UTM',
-      'tool.json.desc': 'Embellece o comprime JSON, limpia texto y genera enlaces con parámetros UTM sin errores.',
+      'tool.json.title': 'Formateador y Validador JSON / UTM',
+      'tool.json.desc': 'Embellece y valida JSON y genera enlaces con parámetros UTM sin errores.',
       'tool.focus.title': 'Temporizador de Intervalos y Enfoque',
       'tool.focus.desc': 'Bloques de trabajo y descanso con tono suave sintetizado mediante Web Audio API.',
       'tool.tones.title': 'Generador de Tonos con Web Audio API',
@@ -100,6 +158,7 @@
     en: {
       'lang.label': 'Language',
       'nav.hub': 'Home',
+      'nav.tools': 'Tools',
       'nav.hourly': 'Hourly Rate',
       'nav.installments': 'Installments',
       'nav.quote': 'Quote / PDF',
@@ -111,6 +170,30 @@
       'nav.focus': 'Focus Timer',
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Lists / CSV',
+      'nav.sale': 'Price & Profit',
+      'nav.whatsapp': 'WhatsApp Quote',
+      'nav.change': 'Change & Promos',
+      'nav.grades': 'Grades & Final',
+      'nav.study': 'Study Planner',
+      'nav.checklist': 'Paperwork Checklist',
+      'nav.g.work': 'Freelancers & creators',
+      'nav.g.shop': 'Small business',
+      'nav.g.study': 'Students',
+      'nav.g.utils': 'Utilities & audio',
+      'cat.shop': '🏪 Small Business & Sales',
+      'cat.study': '🎓 Students & Applicants',
+      'tool.sale.title': 'Selling Price & Real Profit Calculator (USD)',
+      'tool.sale.desc': 'Calculate selling price, discount, real margin and net profit per unit or batch, from catalog price or from cost.',
+      'tool.whatsapp.title': 'Quick Quote & Proforma for WhatsApp',
+      'tool.whatsapp.desc': 'Build orders and quotes, copy them ready for WhatsApp or save them as PDF.',
+      'tool.change.title': 'Change, Discount & 3x2 Promo Calculator',
+      'tool.change.desc': 'Calculate buy 3 pay 2 offers, percentage discounts and exact cash change.',
+      'tool.grades.title': 'Weighted Grade & Final Exam Score Calculator',
+      'tool.grades.desc': 'Calculate your weighted average and the score you need on the final exam to pass.',
+      'tool.study.title': 'Study & Review Planner by Topic',
+      'tool.study.desc': 'Spread your topics across the days left before the exam and track your progress.',
+      'tool.checklist.title': 'Application Requirements Checklist',
+      'tool.checklist.desc': 'Organize documents and deadlines for your enrollment, scholarship or paperwork in an editable list.',
       'eco.title': '🎧 VolpSound Ecosystem & Android App',
       'eco.desc': 'Explore soundscapes, listen on Apple Music, subscribe on YouTube, or get VolpTasks on Android.',
       'eco.web': 'VolpSound Web',
@@ -121,7 +204,7 @@
       'footer.createdBy': 'Free tool created by',
       'common.open': 'Open tool →',
       'hub.badge': 'Free Suite • VolpSound Ecosystem',
-      'hub.title': 'All Tools in One Place',
+      'hub.title': 'Free Online Tools for Creators & Freelancers',
       'hub.subtitle': 'Fast browser utilities for freelancers, pricing, data, focus, and content creation.',
       'hub.search': 'Search tool (e.g. installments, quote, rate, CSV, JSON, tones...)',
       'tool.installments.title': 'Loan Installment & Amortization Calculator',
@@ -132,6 +215,7 @@
     de: {
       'lang.label': 'Sprache',
       'nav.hub': 'Start',
+      'nav.tools': 'Tools',
       'nav.hourly': 'Stundensatz',
       'nav.installments': 'Raten',
       'nav.quote': 'Angebot / PDF',
@@ -159,6 +243,7 @@
     fr: {
       'lang.label': 'Langue',
       'nav.hub': 'Accueil',
+      'nav.tools': 'Outils',
       'nav.hourly': 'Tarif Horaire',
       'nav.installments': 'Mensualités',
       'nav.quote': 'Devis / PDF',
@@ -186,6 +271,7 @@
     it: {
       'lang.label': 'Lingua',
       'nav.hub': 'Home',
+      'nav.tools': 'Strumenti',
       'nav.hourly': 'Tariffa Ora',
       'nav.installments': 'Rate',
       'nav.quote': 'Preventivo / PDF',
@@ -213,6 +299,7 @@
     pt: {
       'lang.label': 'Idioma',
       'nav.hub': 'Início',
+      'nav.tools': 'Ferramentas',
       'nav.hourly': 'Valor / Hora',
       'nav.installments': 'Parcelas',
       'nav.quote': 'Orçamento / PDF',
@@ -240,6 +327,7 @@
     nl: {
       'lang.label': 'Taal',
       'nav.hub': 'Start',
+      'nav.tools': 'Tools',
       'nav.hourly': 'Uurtarief',
       'nav.installments': 'Termijnen',
       'nav.quote': 'Offerte / PDF',
@@ -267,6 +355,7 @@
     tr: {
       'lang.label': 'Dil',
       'nav.hub': 'Ana Sayfa',
+      'nav.tools': 'Araçlar',
       'nav.hourly': 'Saatlik Ücret',
       'nav.installments': 'Taksit',
       'nav.quote': 'Teklif / PDF',
@@ -294,6 +383,7 @@
     ru: {
       'lang.label': 'Язык',
       'nav.hub': 'Главная',
+      'nav.tools': 'Инструменты',
       'nav.hourly': 'Ставка / Час',
       'nav.installments': 'Платежи',
       'nav.quote': 'Смета / PDF',
@@ -321,6 +411,7 @@
     ko: {
       'lang.label': '언어',
       'nav.hub': '홈',
+      'nav.tools': '도구',
       'nav.hourly': '시간당 요금',
       'nav.installments': '할부 계산',
       'nav.quote': '견적 / PDF',
@@ -348,6 +439,7 @@
     ja: {
       'lang.label': '言語',
       'nav.hub': 'ホーム',
+      'nav.tools': 'ツール',
       'nav.hourly': '時間単価',
       'nav.installments': '分割計算',
       'nav.quote': '見積 / PDF',
@@ -375,6 +467,7 @@
     pl: {
       'lang.label': 'Język',
       'nav.hub': 'Start',
+      'nav.tools': 'Narzędzia',
       'nav.hourly': 'Stawka / Godz.',
       'nav.installments': 'Raty',
       'nav.quote': 'Oferta / PDF',
@@ -402,6 +495,7 @@
     'nl-BE': {
       'lang.label': 'Taal',
       'nav.hub': 'Start',
+      'nav.tools': 'Tools',
       'nav.hourly': 'Uurtarief',
       'nav.installments': 'Termijnen',
       'nav.quote': 'Offerte / PDF',
@@ -429,6 +523,7 @@
     el: {
       'lang.label': 'Γλώσσα',
       'nav.hub': 'Αρχική',
+      'nav.tools': 'Εργαλεία',
       'nav.hourly': 'Ωριαία Χρέωση',
       'nav.installments': 'Δόσεις',
       'nav.quote': 'Προσφορά / PDF',
@@ -456,6 +551,7 @@
     'de-CH': {
       'lang.label': 'Sprache',
       'nav.hub': 'Start',
+      'nav.tools': 'Tools',
       'nav.hourly': 'Stundensatz',
       'nav.installments': 'Raten',
       'nav.quote': 'Angebot / PDF',
@@ -483,6 +579,7 @@
     ar: {
       'lang.label': 'اللغة',
       'nav.hub': 'الرئيسية',
+      'nav.tools': 'الأدوات',
       'nav.hourly': 'سعر الساعة',
       'nav.installments': 'الأقساط',
       'nav.quote': 'عرض سعر / PDF',
@@ -539,20 +636,20 @@
   }
 
   function getSavedOrDetectedLanguage() {
-    try {
-      var saved = localStorage.getItem('volpsound_lang');
-      if (saved && COMMON_TRANSLATIONS[saved]) return saved;
-    } catch (e) {}
-    return detectDeviceLanguage();
+    var saved = null;
+    try { saved = localStorage.getItem('volpsound_lang'); } catch (e) {}
+    var pick = (saved && COMMON_TRANSLATIONS[saved]) ? saved : detectDeviceLanguage();
+    return (pick === 'en' || pick === 'es') ? SITE_LANG : pick;
   }
 
-  function buildLink(key) {
+  function buildLink(key, el) {
     var url = VOLPSOUND_LINKS[key];
     if (!url) return '';
     if (key === 'gumroad' || key === 'web') {
       var page = (document.body && document.body.getAttribute('data-page')) || 'page';
       url += (url.indexOf('?') === -1 ? '?' : '&') +
-        'utm_source=volpsound-tools&utm_medium=referral&utm_campaign=' + encodeURIComponent(page);
+        'utm_source=volpsound-tools&utm_medium=referral&utm_campaign=' + encodeURIComponent(page) +
+        ((el && el.getAttribute('data-utm-content')) ? '&utm_content=' + encodeURIComponent(el.getAttribute('data-utm-content')) : '');
     }
     return url;
   }
@@ -574,7 +671,7 @@
   function applyLinks() {
     document.querySelectorAll('[data-volpsound-link]').forEach(function (a) {
       var key = a.getAttribute('data-volpsound-link');
-      var url = buildLink(key);
+      var url = buildLink(key, a);
       if (url) a.href = url;
     });
   }
@@ -582,7 +679,7 @@
   function applyLanguage(langCode) {
     var code = COMMON_TRANSLATIONS[langCode] ? langCode : 'es';
     var dict = COMMON_TRANSLATIONS[code];
-    var esDict = COMMON_TRANSLATIONS.es;
+    var esDict = COMMON_TRANSLATIONS[SITE_LANG] || COMMON_TRANSLATIONS.es;
 
     document.documentElement.lang = code;
     document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
@@ -617,6 +714,8 @@
     window.dispatchEvent(new CustomEvent('volpsound:langchange', { detail: { lang: code } }));
   }
 
+  var NAV_ICONS = { sale: '🏷️', whatsapp: '💬', change: '💵', grades: '📝', study: '📚', checklist: '✅', hub: '🏠', hourly: '💼', installments: '🏦', quote: '🧾', hooks: '🪝', covers: '🖼️', social: '💬', habits: '📈', tones: '🎚️', focus: '⏱️', json: '{ }', csv: '📋' };
+
   function injectSuiteBar() {
     if (document.getElementById('volp-suite-bar')) return;
 
@@ -625,38 +724,95 @@
 
     var style = document.createElement('style');
     style.textContent =
-      '#volp-suite-bar{position:sticky;top:0;z-index:60;background:#111520;border-bottom:1px solid rgba(129,140,248,0.25);padding:0.45rem 0.9rem;font-size:0.78rem;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;}' +
-      '#volp-suite-bar .volp-nav-list{display:flex;align-items:center;gap:0.35rem;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;max-width:100%;}' +
-      '#volp-suite-bar .volp-nav-list::-webkit-scrollbar{display:none;}' +
-      '#volp-suite-bar .volp-nav-link{text-decoration:none;color:#cbd5e1;padding:0.28rem 0.6rem;border-radius:7px;font-weight:600;white-space:nowrap;transition:background 0.15s,color 0.15s;}' +
-      '#volp-suite-bar .volp-nav-link:hover{background:rgba(99,102,241,0.18);color:#fff;}' +
-      '#volp-suite-bar .volp-nav-link.active{background:#6366f1;color:#fff;}' +
-      '#volp-suite-bar .volp-lang-wrap{display:flex;align-items:center;gap:0.35rem;flex-shrink:0;}' +
-      '#volp-suite-bar select#volp-lang-select{background:#181d2b;color:#f1f5f9;border:1px solid #334155;border-radius:7px;padding:0.25rem 0.5rem;font-size:0.78rem;font-weight:600;cursor:pointer;}' +
-      '#volp-suite-bar .volp-right{display:flex;align-items:center;gap:0.5rem;flex-shrink:0;}' +
-      '#volp-suite-bar a.volp-store-btn{background:#ff90e8;color:#111;text-decoration:none;font-weight:800;padding:0.3rem 0.65rem;border-radius:7px;white-space:nowrap;}' +
+      '#volp-suite-bar{position:sticky;top:0;z-index:60;background:#111520;border-bottom:1px solid rgba(129,140,248,0.25);font-size:0.82rem;color:#e2e8f0;}' +
+      '#volp-suite-bar .volp-bar-inner{display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.8rem;max-width:1200px;margin:0 auto;}' +
+      '#volp-suite-bar a.volp-home{color:#fff;text-decoration:none;font-weight:800;font-size:1rem;white-space:nowrap;padding:0.35rem 0.4rem;border-radius:8px;}' +
+      '#volp-suite-bar .volp-menu-btn{display:inline-flex;align-items:center;gap:0.4rem;background:#1b2133;color:#f1f5f9;border:1px solid #334155;border-radius:8px;padding:0.4rem 0.7rem;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;}' +
+      '#volp-suite-bar .volp-menu-btn[aria-expanded="true"]{background:#6366f1;border-color:#6366f1;}' +
+      '#volp-suite-bar .volp-right{margin-left:auto;display:flex;align-items:center;gap:0.5rem;min-width:0;}' +
+      '#volp-suite-bar a.volp-store-btn{display:inline-flex;align-items:center;gap:0.35rem;background:#ff90e8;color:#111;text-decoration:none;font-weight:800;padding:0.4rem 0.7rem;border-radius:8px;white-space:nowrap;}' +
       '#volp-suite-bar a.volp-store-btn:hover{background:#ffb3f0;}' +
+      '#volp-suite-bar .volp-lang-wrap{display:flex;align-items:center;gap:0.35rem;}' +
+      '#volp-suite-bar select#volp-lang-select{background:#181d2b;color:#f1f5f9;border:1px solid #334155;border-radius:8px;padding:0.38rem 0.45rem;font-size:0.8rem;font-weight:600;cursor:pointer;max-width:112px;}' +
+      '#volp-suite-bar .volp-menu-panel{position:absolute;left:0;right:0;top:100%;background:#111520;border-bottom:1px solid rgba(129,140,248,0.25);box-shadow:0 18px 32px rgba(0,0,0,0.5);max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);overflow-y:auto;padding:0.7rem 0.8rem 1rem;}' +
+      '#volp-suite-bar .volp-menu-panel[hidden]{display:none;}' +
+      '#volp-suite-bar .volp-menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:0.4rem;max-width:1200px;margin:0 auto;}' +
+      '#volp-suite-bar .volp-nav-link,#volp-suite-bar .volp-panel-store{display:flex;align-items:center;gap:0.55rem;min-height:44px;padding:0.55rem 0.75rem;border-radius:10px;background:#181d2b;color:#e2e8f0;text-decoration:none;font-weight:600;}' +
+      '#volp-suite-bar .volp-nav-link:hover{background:rgba(99,102,241,0.25);color:#fff;}' +
+      '#volp-suite-bar .volp-nav-link.active{background:#6366f1;color:#fff;}' +
+      '#volp-suite-bar .volp-menu-group{grid-column:1/-1;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.07em;color:#94a3b8;font-weight:800;margin:0.55rem 0.2rem 0;}' +
+      '#volp-suite-bar .volp-panel-store{background:#ff90e8;color:#111;font-weight:800;grid-column:1/-1;justify-content:center;margin-top:0.3rem;}' +
+      '@media(max-width:560px){#volp-suite-bar .volp-lang-wrap label{display:none;}#volp-suite-bar .volp-store-text{display:none;}#volp-suite-bar a.volp-store-btn{padding:0.4rem 0.55rem;}#volp-suite-bar .volp-menu-grid{grid-template-columns:1fr 1fr;}}' +
+      '@media(max-width:420px){#volp-suite-bar .volp-home-text{display:none;}#volp-suite-bar .volp-bar-inner{padding:0.45rem 0.55rem;gap:0.4rem;}#volp-suite-bar select#volp-lang-select{max-width:96px;}}' +
       '@media print{#volp-suite-bar{display:none !important;}}';
     document.head.appendChild(style);
 
     var bar = document.createElement('div');
     bar.id = 'volp-suite-bar';
 
-    var navList = document.createElement('nav');
-    navList.className = 'volp-nav-list';
-    navList.setAttribute('aria-label', 'Herramientas VolpSound');
+    var inner = document.createElement('div');
+    inner.className = 'volp-bar-inner';
 
+    var home = document.createElement('a');
+    home.className = 'volp-home';
+    home.href = 'index.html';
+    home.setAttribute('aria-label', 'VolpSound Tools');
+    home.innerHTML = '🎧<span class="volp-home-text"> VolpSound</span>';
+
+    var menuBtn = document.createElement('button');
+    menuBtn.type = 'button';
+    menuBtn.className = 'volp-menu-btn';
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-controls', 'volp-menu-panel');
+    menuBtn.innerHTML = '<span aria-hidden="true">☰</span><span data-i18n="nav.tools">Herramientas</span><span aria-hidden="true">▾</span>';
+
+    var panel = document.createElement('nav');
+    panel.id = 'volp-menu-panel';
+    panel.className = 'volp-menu-panel';
+    panel.setAttribute('aria-label', 'Herramientas VolpSound');
+    panel.hidden = true;
+
+    var grid = document.createElement('div');
+    grid.className = 'volp-menu-grid';
+
+    var lastGroup = '';
+    var GROUP_FALLBACK = { work: 'Freelancers y creadores', shop: 'Comercios', study: 'Estudiantes', utils: 'Utilidades y audio' };
     TOOL_NAV_ITEMS.forEach(function (item) {
-      var a = document.createElement('a');
-      a.href = item.href;
-      a.className = 'volp-nav-link';
-      a.setAttribute('data-i18n', item.i18n);
-      a.textContent = item.fallback;
-      if (currentPage === item.id || currentFile === item.href.toLowerCase()) {
-        a.classList.add('active');
+      if (item.group && item.group !== lastGroup) {
+        var gh = document.createElement('div');
+        gh.className = 'volp-menu-group';
+        gh.setAttribute('data-i18n', 'nav.g.' + item.group);
+        gh.textContent = GROUP_FALLBACK[item.group];
+        grid.appendChild(gh);
+        lastGroup = item.group;
       }
-      navList.appendChild(a);
+      var a = document.createElement('a');
+      a.href = SITE_LANG === 'en' ? enFile(item.href) : item.href;
+      a.className = 'volp-nav-link';
+      var ico = document.createElement('span');
+      ico.setAttribute('aria-hidden', 'true');
+      ico.textContent = NAV_ICONS[item.id] || '•';
+      var label = document.createElement('span');
+      label.setAttribute('data-i18n', item.i18n);
+      label.textContent = item.fallback;
+      a.appendChild(ico);
+      a.appendChild(label);
+      if (currentPage === item.id || currentFile === a.getAttribute('href').toLowerCase()) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+      grid.appendChild(a);
     });
+
+    var panelStore = document.createElement('a');
+    panelStore.className = 'volp-panel-store';
+    panelStore.setAttribute('data-volpsound-link', 'gumroad');
+    panelStore.href = VOLPSOUND_LINKS.gumroad;
+    panelStore.target = '_blank';
+    panelStore.rel = 'noopener';
+    panelStore.innerHTML = '<span aria-hidden="true">🛍️</span><span data-i18n="eco.gumroad">Tienda Gumroad</span>';
+    grid.appendChild(panelStore);
+    panel.appendChild(grid);
 
     var langWrap = document.createElement('div');
     langWrap.className = 'volp-lang-wrap';
@@ -668,7 +824,7 @@
 
     var langSelect = document.createElement('select');
     langSelect.id = 'volp-lang-select';
-    langSelect.setAttribute('aria-label', 'Seleccionar idioma');
+    langSelect.setAttribute('aria-label', 'Language / Idioma');
 
     SUPPORTED_LANGS.forEach(function (l) {
       var opt = document.createElement('option');
@@ -678,7 +834,18 @@
     });
 
     langSelect.addEventListener('change', function () {
-      applyLanguage(langSelect.value);
+      var v = langSelect.value;
+      try { localStorage.setItem('volpsound_lang', v); } catch (e) {}
+      var isHome = pageFile() === 'index.html';
+      if (v === 'es' && SITE_LANG === 'en') {
+        location.href = 'es/' + (isHome ? '' : esFile(pageFile()));
+        return;
+      }
+      if (v === 'en' && SITE_LANG === 'es') {
+        location.href = '../' + (isHome ? '' : enFile(pageFile()));
+        return;
+      }
+      applyLanguage(v);
     });
 
     langWrap.appendChild(langLabel);
@@ -687,19 +854,40 @@
     var store = document.createElement('a');
     store.className = 'volp-store-btn';
     store.setAttribute('data-volpsound-link', 'gumroad');
-    store.setAttribute('data-i18n', 'eco.gumroad');
+    store.setAttribute('aria-label', 'Gumroad');
     store.href = VOLPSOUND_LINKS.gumroad;
     store.target = '_blank';
     store.rel = 'noopener';
-    store.textContent = '🛍️ Tienda Gumroad';
+    store.innerHTML = '<span aria-hidden="true">🛍️</span><span class="volp-store-text" data-i18n="eco.gumroad">Tienda Gumroad</span>';
 
     var right = document.createElement('div');
     right.className = 'volp-right';
     right.appendChild(store);
     right.appendChild(langWrap);
 
-    bar.appendChild(navList);
-    bar.appendChild(right);
+    inner.appendChild(home);
+    inner.appendChild(menuBtn);
+    inner.appendChild(right);
+    bar.appendChild(inner);
+    bar.appendChild(panel);
+
+    function setOpen(open) {
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+    }
+    menuBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('click', function (e) {
+      if (!bar.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        menuBtn.focus();
+      }
+    });
 
     document.body.insertBefore(bar, document.body.firstChild);
   }
@@ -716,7 +904,8 @@
         '<a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" data-i18n="eco.web">Web VolpSound</a>' +
         '<a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" data-i18n="eco.youtube">YouTube</a>' +
         '<a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" data-i18n="eco.android">App Android</a>' +
-        '<a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" data-i18n="eco.apple">Apple Music</a>';
+        '<a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" data-i18n="eco.apple">Apple Music</a>' +
+        '<a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" data-i18n="eco.gumroad">Tienda Gumroad</a>';
       footer.appendChild(nav);
     });
   }

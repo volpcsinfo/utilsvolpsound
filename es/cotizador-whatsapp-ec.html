@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es" data-site-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.neutral { color: var(--blue); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .preview-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+      margin-top: 14px;
+    }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .nav-tools, .no-print, .ecosystem, footer { display: none !important; }
+      .card { border: none; background: #fff; padding: 0; }
+      .preview-box {
+        background: #fff;
+        color: #000;
+        border: 1px solid #ccc;
+        font-family: Arial, sans-serif;
+        font-size: 12pt;
+      }
+    }
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>Cotizador y Proforma para WhatsApp o Impresión en PDF (USD) | VolpSound</title>
+  <meta name="description" content="Arma cotizaciones, pedidos o proformas en dólares, cópialas listas para WhatsApp o imprímelas en PDF desde el navegador. Gratis y sin registro." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-whatsapp-ec.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-whatsapp-ec.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/whatsapp-quote-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Cotizador y Proforma para WhatsApp o Impresión en PDF (USD) | VolpSound" />
+  <meta property="og:description" content="Arma cotizaciones, pedidos o proformas en dólares, cópialas listas para WhatsApp o imprímelas en PDF desde el navegador. Gratis y sin registro." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-whatsapp-ec.html" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Cotizador y Proforma para WhatsApp o Impresión en PDF (USD) | VolpSound" />
+  <meta name="twitter:description" content="Arma cotizaciones, pedidos o proformas en dólares, cópialas listas para WhatsApp o imprímelas en PDF desde el navegador. Gratis y sin registro." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cotizador y Proforma para WhatsApp o Impresión en PDF (USD)", "url": "https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-whatsapp-ec.html", "description": "Arma cotizaciones, pedidos o proformas en dólares, cópialas listas para WhatsApp o imprímelas en PDF desde el navegador. Gratis y sin registro.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "VolpSound", "url": "https://volpcsinfo.github.io/VolpSoundM/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herramientas", "item": "https://volpcsinfo.github.io/utilsvolpsound/es/"}, {"@type": "ListItem", "position": 2, "name": "Cotizador y Proforma para WhatsApp o Impresión en PDF (USD)", "item": "https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-whatsapp-ec.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo envío una cotización por WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Agrega tus ítems, pulsa “Copiar para WhatsApp” y pega el texto en la conversación. Las líneas en negrita se verán con el formato de WhatsApp."}}, {"@type": "Question", "name": "¿Puedo guardar la cotización en PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Haz clic en “Imprimir / Guardar PDF” y elige “Guardar como PDF” como destino en el cuadro de impresión de tu navegador."}}, {"@type": "Question", "name": "¿Es una factura oficial?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una cotización o proforma simple de referencia. Para documentos con validez tributaria sigue las normas que apliquen en tu país."}}, {"@type": "Question", "name": "¿Dónde se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "Solo en tu navegador (almacenamiento local de tu dispositivo). No se envía nada a un servidor, pero si borras los datos del navegador se eliminan."}}]}]}</script>
+</head>
+<body data-page="whatsapp">
+  <div class="container">
+    <header>
+      <h1>Cotizador / Proforma Rápida para WhatsApp o Impresión</h1>
+      <p>Agrega productos, aplica descuento global o envío, copia el resumen para WhatsApp o imprime/guarda como PDF.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="Herramientas para comercios">
+      <a href="calculadora-ganancia-ec.html">1. Precio y Ganancia</a>
+      <a href="cotizador-whatsapp-ec.html" class="active">2. Cotizador WhatsApp e Impresión</a>
+      <a href="calculadora-vuelto-promos-ec.html">3. Vuelto y Promos</a>
+      <a href="index.html">Más herramientas</a>
+    </nav>
+
+    <section class="card">
+      <div class="no-print">
+        <h2>Datos de la cotización</h2>
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <div class="field">
+            <label for="w-negocio">Tu negocio o nombre (opcional)</label>
+            <input type="text" id="w-negocio" placeholder="Ej. Tienda Norte / Consultora" />
+          </div>
+          <div class="field">
+            <label for="w-cliente">Cliente (opcional)</label>
+            <input type="text" id="w-cliente" placeholder="Ej. Carlos Pérez" />
+          </div>
+          <div class="field">
+            <label for="w-fecha">Fecha</label>
+            <input type="date" id="w-fecha" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="w-item-nombre">Producto o servicio</label>
+            <input type="text" id="w-item-nombre" placeholder="Ej. Protector solar / Caja x12" />
+          </div>
+          <div class="field">
+            <label for="w-item-cant">Cantidad</label>
+            <input type="number" id="w-item-cant" min="1" step="1" value="1" />
+          </div>
+          <div class="field">
+            <label for="w-item-precio">Precio unitario ($)</label>
+            <input type="number" id="w-item-precio" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="field">
+            <label for="w-desc-global">Descuento global (%)</label>
+            <input type="number" id="w-desc-global" min="0" max="100" step="0.1" value="0" />
+          </div>
+          <div class="field">
+            <label for="w-envio">Envío / Entrega ($)</label>
+            <input type="number" id="w-envio" min="0" step="0.01" value="0.00" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="btn-agregar">+ Agregar ítem</button>
+          <button class="btn btn-secondary" id="btn-limpiar">Vaciar lista</button>
+        </div>
+
+        <div class="items-list" id="lista-items"></div>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">Subtotal ítems</div>
+          <div class="value neutral" id="w-subtotal">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Descuento / Envío</div>
+          <div class="value warn" id="w-ajuste">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Total final (USD)</div>
+          <div class="value" id="w-total">$0.00</div>
+        </div>
+      </div>
+
+      <div class="preview-box" id="w-preview"></div>
+
+      <div class="btn-row no-print">
+        <button class="btn" id="btn-copiar">Copiar para WhatsApp</button>
+        <button class="btn btn-secondary" id="btn-imprimir">Imprimir / Guardar PDF</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="Audio VolpSound"><p class="volp-cta-title">¿Atendiendo tu negocio? Organiza tus ventas con un fondo sonoro tranquilo</p><p class="volp-cta-text">Escucha ambientes sonoros y ruido marrón de VolpSound en YouTube y Apple Music mientras gestionas tus pedidos, o descarga los packs de audio en Gumroad.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="gumroad" data-utm-content="cta" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener"><span aria-hidden="true">🛍️</span> <span data-i18n="eco.gumroad">Tienda Gumroad</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">App Android</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">Web VolpSound</span></a></div></aside>
+<section class="volp-seo" aria-label="Sobre estas herramientas">
+<h2>Cotizador y Proforma para WhatsApp o Impresión en PDF (USD)</h2>
+<p>Crea una cotización o resumen de pedido ordenado en segundos. Agrega productos con cantidad y precio unitario, aplica descuento global o envío, y copia el resultado con formato para WhatsApp o imprímelo y guárdalo en PDF.</p>
+<h2>Cómo funciona</h2><ol><li>Ingresa el nombre de tu negocio, el cliente y la fecha (todo opcional).</li><li>Agrega cada producto o servicio con su cantidad y precio unitario, y define descuento global y envío si hace falta.</li><li>Pulsa Copiar para WhatsApp y pégalo en el chat, o usa Imprimir / Guardar PDF.</li></ol>
+<p class="volp-note">La vista previa usa *asteriscos* para negrita, el formato que entiende WhatsApp. El total se calcula como subtotal − descuento + envío.</p>
+<h2>Preguntas frecuentes</h2><details><summary>¿Cómo envío una cotización por WhatsApp?</summary><p>Agrega tus ítems, pulsa “Copiar para WhatsApp” y pega el texto en la conversación. Las líneas en negrita se verán con el formato de WhatsApp.</p></details><details><summary>¿Puedo guardar la cotización en PDF?</summary><p>Sí. Haz clic en “Imprimir / Guardar PDF” y elige “Guardar como PDF” como destino en el cuadro de impresión de tu navegador.</p></details><details><summary>¿Es una factura oficial?</summary><p>No. Es una cotización o proforma simple de referencia. Para documentos con validez tributaria sigue las normas que apliquen en tu país.</p></details><details><summary>¿Dónde se guardan mis datos?</summary><p>Solo en tu navegador (almacenamiento local de tu dispositivo). No se envía nada a un servidor, pero si borras los datos del navegador se eliminan.</p></details>
+<h2>Herramientas relacionadas</h2><ul><li><a href="calculadora-ganancia-ec.html">Calculadora de precio de venta y ganancia (USD)</a></li><li><a href="calculadora-vuelto-promos-ec.html">Calculadora de vuelto, descuentos y promos 3x2</a></li><li><a href="cotizador-recibo.html">Generador de cotizaciones y recibos en PDF</a></li></ul>
+</section>
+  <footer>
+      Herramienta gratuita de autoservicio. Los cálculos y formatos son referenciales y dependen exclusivamente de los valores ingresados por el usuario. No constituye asesoría contable, financiera ni tributaria, ni incluye soporte personalizado. Tus datos se guardan únicamente en tu navegador.
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_cotizador_ws_v1";
+      const elNegocio = document.getElementById("w-negocio");
+      const elCliente = document.getElementById("w-cliente");
+      const elFecha = document.getElementById("w-fecha");
+      const elItemNombre = document.getElementById("w-item-nombre");
+      const elItemCant = document.getElementById("w-item-cant");
+      const elItemPrecio = document.getElementById("w-item-precio");
+      const elDescGlobal = document.getElementById("w-desc-global");
+      const elEnvio = document.getElementById("w-envio");
+
+      const listaEl = document.getElementById("lista-items");
+      const subtotalEl = document.getElementById("w-subtotal");
+      const ajusteEl = document.getElementById("w-ajuste");
+      const totalEl = document.getElementById("w-total");
+      const previewEl = document.getElementById("w-preview");
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+      let state = { negocio: "", cliente: "", fecha: todayIso, descGlobal: 0, envio: 0, items: [] };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elNegocio.value = state.negocio;
+      elCliente.value = state.cliente;
+      elFecha.value = state.fecha || todayIso;
+      elDescGlobal.value = state.descGlobal;
+      elEnvio.value = state.envio;
+
+      function money(n) { return "$" + (Number.isFinite(n) ? n.toFixed(2) : "0.00"); }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function render() {
+        state.negocio = elNegocio.value;
+        state.cliente = elCliente.value;
+        state.fecha = elFecha.value;
+        state.descGlobal = Math.min(100, Math.max(0, parseFloat(elDescGlobal.value) || 0));
+        state.envio = Math.max(0, parseFloat(elEnvio.value) || 0);
+
+        listaEl.innerHTML = "";
+        let subtotal = 0;
+
+        state.items.forEach((it, idx) => {
+          const line = it.cant * it.precio;
+          subtotal += line;
+          const row = document.createElement("div");
+          row.className = "item-row";
+          row.innerHTML = `
+            <div class="item-info">
+              <strong>${escapeHtml(it.nombre)}</strong>
+              <span>${it.cant} x ${money(it.precio)} = ${money(line)}</span>
+            </div>
+            <button class="btn btn-danger" data-idx="${idx}">Quitar</button>
+          `;
+          row.querySelector("button").addEventListener("click", () => {
+            state.items.splice(idx, 1);
+            render();
+          });
+          listaEl.appendChild(row);
+        });
+
+        const descMonto = subtotal * (state.descGlobal / 100);
+        const total = Math.max(0, subtotal - descMonto + state.envio);
+
+        subtotalEl.textContent = money(subtotal);
+        ajusteEl.textContent = (descMonto > 0 ? `-${money(descMonto)} ` : "") + (state.envio > 0 ? `+${money(state.envio)}` : (descMonto === 0 ? "$0.00" : ""));
+        totalEl.textContent = money(total);
+
+        const titulo = state.negocio.trim() ? `*COTIZACIÓN - ${state.negocio.trim()}*` : "*COTIZACIÓN / PEDIDO*";
+        const meta = [
+          state.cliente.trim() ? `Cliente: ${state.cliente.trim()}` : null,
+          state.fecha ? `Fecha: ${state.fecha}` : null
+        ].filter(Boolean).join(" | ");
+
+        const lineasItems = state.items.length
+          ? state.items.map(it => `• ${it.cant}x ${it.nombre} (${money(it.precio)} c/u) = ${money(it.cant * it.precio)}`)
+          : ["• (Agrega productos arriba para generar la proforma)"];
+
+        const resumen = [
+          `Subtotal: ${money(subtotal)}`,
+          descMonto > 0 ? `Descuento (${state.descGlobal}%): -${money(descMonto)}` : null,
+          state.envio > 0 ? `Envío / Entrega: ${money(state.envio)}` : null,
+          `*TOTAL A PAGAR: ${money(total)}*`
+        ].filter(Boolean);
+
+        previewEl.textContent = [titulo, meta || null, "", ...lineasItems, "", ...resumen]
+          .filter(v => v !== null)
+          .join("\n");
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const nombre = elItemNombre.value.trim() || "Producto";
+        const cant = Math.max(1, parseInt(elItemCant.value, 10) || 1);
+        const precio = Math.max(0, parseFloat(elItemPrecio.value) || 0);
+        if (precio <= 0) { elItemPrecio.focus(); return; }
+        state.items.push({ nombre, cant, precio });
+        elItemNombre.value = "";
+        elItemCant.value = 1;
+        elItemPrecio.value = "";
+        render();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.items = [];
+        render();
+      });
+
+      [elNegocio, elCliente, elFecha, elDescGlobal, elEnvio].forEach(el => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        navigator.clipboard?.writeText(previewEl.textContent);
+        const toast = document.getElementById("toast");
+        toast.textContent = "Copiado listo para pegar en WhatsApp";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      document.getElementById("btn-imprimir").addEventListener("click", () => window.print());
+
+      render();
+    })();
+  </script>
+</body>
+</html>

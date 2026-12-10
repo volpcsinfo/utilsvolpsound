@@ -1,0 +1,145 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 6: contador-formateador-redes.html                            -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="es" data-site-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <script>
+    try {
+      var saved = localStorage.getItem('socialtext-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EV%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../tailwind.css" />
+  <title>Contador de Caracteres y Formateador de Texto para Redes | VolpSound</title>
+  <meta name="description" content="Contador gratis de caracteres y palabras para redes. Revisa los límites de Instagram, LinkedIn, X, Threads, TikTok y YouTube y limpia espacios y saltos de línea sobrantes." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Contador de Caracteres y Formateador de Texto para Redes | VolpSound" />
+  <meta property="og:description" content="Contador gratis de caracteres y palabras para redes. Revisa los límites de Instagram, LinkedIn, X, Threads, TikTok y YouTube y limpia espacios y saltos de línea sobrantes." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Contador de Caracteres y Formateador de Texto para Redes | VolpSound" />
+  <meta name="twitter:description" content="Contador gratis de caracteres y palabras para redes. Revisa los límites de Instagram, LinkedIn, X, Threads, TikTok y YouTube y limpia espacios y saltos de línea sobrantes." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Contador de Caracteres y Formateador de Texto para Redes", "url": "https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html", "description": "Contador gratis de caracteres y palabras para redes. Revisa los límites de Instagram, LinkedIn, X, Threads, TikTok y YouTube y limpia espacios y saltos de línea sobrantes.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "VolpSound", "url": "https://volpcsinfo.github.io/VolpSoundM/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herramientas", "item": "https://volpcsinfo.github.io/utilsvolpsound/es/"}, {"@type": "ListItem", "position": 2, "name": "Contador de Caracteres y Formateador de Texto para Redes", "item": "https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos caracteres admite una descripción de Instagram?", "acceptedAnswer": {"@type": "Answer", "text": "La herramienta compara contra 2.200 caracteres, el límite que usa para las descripciones de Instagram."}}, {"@type": "Question", "name": "¿Qué hace el botón de limpieza?", "acceptedAnswer": {"@type": "Answer", "text": "Quita espacios al final de línea, junta espacios repetidos y reduce tres o más saltos de línea seguidos a uno solo."}}, {"@type": "Question", "name": "¿Cuenta bien los emojis?", "acceptedAnswer": {"@type": "Answer", "text": "Cuenta cada emoji como un carácter al separar el texto en puntos de código. Algunas redes cuentan ciertos emojis o enlaces de otra manera."}}, {"@type": "Question", "name": "¿Se suben o guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo se calcula en tu navegador, así que lo que escribes no se envía a ningún servidor."}}]}]}</script>
+</head>
+<body data-page="social" class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 min-h-screen flex flex-col antialiased">
+
+  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-black text-sm">ST</div>
+        <div>
+          <h1 class="font-bold text-sm text-slate-900 dark:text-white">SocialText Studio</h1>
+          <p class="text-[10px] text-slate-500">VolpSound</p>
+        </div>
+      </div>
+      <button id="btn-theme" type="button" aria-label="Cambiar tema" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-base">🌓</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+    <div class="grid lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 space-y-4">
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+          <div class="flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 dark:border-slate-800">
+            <button data-clean="magic" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600">✨ Limpieza mágica</button>
+            <button id="btn-sample" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700">Cargar ejemplo</button>
+            <button id="btn-clear" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-rose-600">Borrar</button>
+          </div>
+          <textarea id="editor" rows="12" placeholder="Pega o escribe aquí tu texto para Instagram, LinkedIn, X, TikTok..." class="block w-full resize-y p-4 text-sm sm:text-base leading-relaxed bg-transparent focus:outline-none"></textarea>
+          <div class="flex items-center justify-between p-3 border-t border-slate-200 dark:border-slate-800">
+            <span id="stats-line" class="text-xs font-mono text-slate-500">0 caracteres · 0 palabras</span>
+            <button id="btn-copy" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700">📋 Copiar texto limpio</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="lg:col-span-2 space-y-4">
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <h2 class="text-sm font-bold mb-2.5">Límites por red social</h2>
+          <div id="limits-container" class="space-y-1.5 text-xs"></div>
+        </section>
+
+        <section class="rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/40 to-violet-50/60 dark:from-slate-900 dark:via-indigo-950/25 dark:to-violet-950/30 p-4 shadow-sm">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="eco.title">🎧 Ecosistema VolpSound y App Android</span>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-300" data-i18n="eco.desc">Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube o lleva VolpTasks en tu dispositivo Android.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-indigo-600" data-i18n="eco.web">Web VolpSound</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.android">App Android</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.gumroad">Tienda Gumroad</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <aside class="volp-cta-box" aria-label="Audio VolpSound"><p class="volp-cta-title">¿Creando contenido? Edita y escribe con un fondo sonoro tranquilo</p><p class="volp-cta-text">Prueba ruido marrón y paisajes sonoros de VolpSound en YouTube y Apple Music, o consigue packs de audio en Gumroad para tus sesiones largas de edición.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="gumroad" data-utm-content="cta" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener"><span aria-hidden="true">🛍️</span> <span data-i18n="eco.gumroad">Tienda Gumroad</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">App Android</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">Web VolpSound</span></a></div></aside>
+<section class="volp-seo" aria-label="Sobre estas herramientas">
+<h2>Contador de Caracteres y Formateador de Texto para Redes</h2>
+<p>Pega tu descripción o publicación para ver el conteo de caracteres y palabras y cómo se compara con el límite de cada red. La limpieza en un clic elimina espacios dobles y saltos de línea sobrantes para que el texto quede ordenado antes de publicar.</p>
+<h2>Cómo funciona</h2><ol><li>Pega o escribe tu texto en el editor.</li><li>Revisa el contador de caracteres y palabras y la tabla de límites: Instagram 2.200, LinkedIn 3.000, X 280, Threads 500, TikTok 4.000 y descripción de YouTube 5.000.</li><li>Usa el botón de limpieza para ordenar los espacios y copia el texto limpio.</li></ol>
+<p class="volp-note">Los límites mostrados son los incluidos en la herramienta al momento de escribir esto; las plataformas pueden cambiarlos, así que verifica antes de publicar.</p>
+<h2>Preguntas frecuentes</h2><details><summary>¿Cuántos caracteres admite una descripción de Instagram?</summary><p>La herramienta compara contra 2.200 caracteres, el límite que usa para las descripciones de Instagram.</p></details><details><summary>¿Qué hace el botón de limpieza?</summary><p>Quita espacios al final de línea, junta espacios repetidos y reduce tres o más saltos de línea seguidos a uno solo.</p></details><details><summary>¿Cuenta bien los emojis?</summary><p>Cuenta cada emoji como un carácter al separar el texto en puntos de código. Algunas redes cuentan ciertos emojis o enlaces de otra manera.</p></details><details><summary>¿Se suben o guardan mis datos?</summary><p>No. Todo se calcula en tu navegador, así que lo que escribes no se envía a ningún servidor.</p></details>
+<h2>Herramientas relacionadas</h2><ul><li><a href="generador-hooks-guion.html">Generador de hooks y estructuras de guion</a></li><li><a href="generador-portadas.html">Generador de portadas, miniaturas y carruseles</a></li><li><a href="limpiador-listas-csv.html">Limpiador de listas y CSV</a></li></ul>
+</section>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-8 bg-white/50 dark:bg-slate-900/40 text-center text-xs">
+    <p><span data-i18n="footer.createdBy">Una herramienta gratuita creada por</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">VolpSound</a></p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const NETS = [
+        { name: 'Instagram', limit: 2200 },
+        { name: 'LinkedIn', limit: 3000 },
+        { name: 'X (Twitter)', limit: 280 },
+        { name: 'Threads', limit: 500 },
+        { name: 'TikTok', limit: 4000 },
+        { name: 'YouTube Desc.', limit: 5000 }
+      ];
+      const editor = document.getElementById('editor');
+      function updateAll() {
+        const text = editor.value;
+        const chars = Array.from(text).length;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        document.getElementById('stats-line').textContent = `${chars.toLocaleString('es-ES')} caracteres · ${words.toLocaleString('es-ES')} palabras`;
+        document.getElementById('limits-container').innerHTML = NETS.map(n => {
+          const over = chars > n.limit;
+          return `<div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800"><span class="font-medium">${n.name}</span><span class="${over ? 'text-rose-600 font-bold' : 'text-slate-500'}">${chars}/${n.limit}</span></div>`;
+        }).join('');
+      }
+      editor.addEventListener('input', updateAll);
+      document.querySelector('[data-clean="magic"]').addEventListener('click', () => {
+        editor.value = editor.value.replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/ {2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+        updateAll();
+      });
+      document.getElementById('btn-sample').addEventListener('click', () => {
+        editor.value = 'Crea contenido claro y constante con VolpSound.   Revisa los límites de cada red antes de publicar.';
+        updateAll();
+      });
+      document.getElementById('btn-clear').addEventListener('click', () => { editor.value = ''; updateAll(); });
+      document.getElementById('btn-copy').addEventListener('click', () => navigator.clipboard.writeText(editor.value));
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('socialtext-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+      updateAll();
+    })();
+  </script>
+</body>
+</html>

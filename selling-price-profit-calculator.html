@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-site-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.neutral { color: var(--blue); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>Selling Price &amp; Profit Margin Calculator (USD) | VolpSound</title>
+  <meta name="description" content="Free calculator for selling price, real margin and net profit in dollars, from catalog price or from cost. Includes discount, shipping and quantity." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-ganancia-ec.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Selling Price &amp; Profit Margin Calculator (USD) | VolpSound" />
+  <meta property="og:description" content="Free calculator for selling price, real margin and net profit in dollars, from catalog price or from cost. Includes discount, shipping and quantity." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Selling Price &amp; Profit Margin Calculator (USD) | VolpSound" />
+  <meta name="twitter:description" content="Free calculator for selling price, real margin and net profit in dollars, from catalog price or from cost. Includes discount, shipping and quantity." />
+  <link rel="stylesheet" href="seo.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Selling Price & Profit Margin Calculator (USD)", "url": "https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html", "description": "Free calculator for selling price, real margin and net profit in dollars, from catalog price or from cost. Includes discount, shipping and quantity.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "VolpSound", "url": "https://volpcsinfo.github.io/VolpSoundM/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tools", "item": "https://volpcsinfo.github.io/utilsvolpsound/"}, {"@type": "ListItem", "position": 2, "name": "Selling Price & Profit Margin Calculator (USD)", "item": "https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate a selling price from cost?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the cost by one plus the profit percentage you want, then apply any discount. For example, a $10 cost with 30% profit gives $13.00 before discounts."}}, {"@type": "Question", "name": "What is the difference between markup and margin?", "acceptedAnswer": {"@type": "Answer", "text": "Markup is the percentage added on top of cost. Margin is the share of the final price that is profit. A 30% markup equals roughly a 23% margin, which is why the tool shows the real margin."}}, {"@type": "Question", "name": "Can I use it for catalog sales with a commission?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In catalog mode your cost is the catalog price minus your commission percentage, and the customer pays the catalog price minus the discount you give."}}, {"@type": "Question", "name": "Where is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "Only in your browser (local storage on your device). Nothing is sent to a server, but clearing your browser data will erase it."}}]}]}</script>
+</head>
+<body data-page="sale">
+  <div class="container">
+    <header>
+      <h1>Selling Price & Profit Margin Calculator (USD)</h1>
+      <p>For shops, small businesses and catalog sales. Work out what you charge, what you pay and your real net profit.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="Tools for small businesses">
+      <a href="selling-price-profit-calculator.html" class="active">1. Price & Profit</a>
+      <a href="whatsapp-quote-generator.html">2. WhatsApp & Print Quote</a>
+      <a href="change-discount-promo-calculator.html">3. Change & Promos</a>
+      <a href="index.html">More tools</a>
+    </nav>
+
+    <section class="card">
+      <h2>Product parameters</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="m-modo">Calculation mode</label>
+          <select id="m-modo">
+            <option value="catalogo">From catalog price / RRP (with % profit and % discount)</option>
+            <option value="costo">From product cost (adding your desired % profit)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-nombre">Product name (optional)</label>
+          <input type="text" id="m-nombre" placeholder="E.g. Fragrance / Set / Product A" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 12px;">
+        <div class="field">
+          <label id="lbl-base" for="m-base">Catalog price / RRP ($)</label>
+          <input type="number" id="m-base" step="0.01" min="0" value="30.00" />
+        </div>
+        <div class="field">
+          <label id="lbl-pct" for="m-pct">Your % profit / commission</label>
+          <input type="number" id="m-pct" step="0.1" min="0" max="500" value="30" />
+        </div>
+        <div class="field">
+          <label for="m-desc">% Discount you give the customer</label>
+          <input type="number" id="m-desc" step="0.1" min="0" max="100" value="10" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="field">
+          <label for="m-extra">Total extra cost / shipping / packaging ($)</label>
+          <input type="number" id="m-extra" step="0.01" min="0" value="0.00" />
+        </div>
+        <div class="field">
+          <label for="m-cantidad">Number of units</label>
+          <input type="number" id="m-cantidad" step="1" min="1" value="1" />
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">Total to charge the customer</div>
+          <div class="value neutral" id="res-precio-final">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Total cost (your investment)</div>
+          <div class="value warn" id="res-costo-total">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Real net profit (<span id="res-margen-pct">0%</span>)</div>
+          <div class="value" id="res-ganancia">$0.00</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-copiar">Copy summary for WhatsApp</button>
+        <button class="btn btn-secondary" id="btn-reset">Reset values</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound audio"><p class="volp-cta-title">Running your business? Organize your sales with a calm sound backdrop</p><p class="volp-cta-text">Listen to ambient sounds and brown noise by VolpSound on YouTube and Apple Music while you manage your orders, or download audio packs on Gumroad.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="gumroad" data-utm-content="cta" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener"><span aria-hidden="true">🛍️</span> <span data-i18n="eco.gumroad">Gumroad Store</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android App</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound Web</span></a></div></aside>
+<section class="volp-seo" aria-label="About these tools">
+<h2>Selling Price &amp; Profit Margin Calculator (USD)</h2>
+<p>Work out what to charge, what you really earn and how much profit is left per unit or per batch. Start from a catalog price (RRP) with your commission, or from your product cost plus the profit you want, then add a customer discount, shipping and quantity.</p>
+<h2>How it works</h2><ol><li>Choose the mode: from catalog price / RRP (your % is a commission) or from product cost (your % is added on top of cost).</li><li>Enter the discount you give, any extra cost such as shipping or packaging, and the number of units.</li><li>Read the total to charge, your total cost and the real net profit with its real margin, then copy the summary for WhatsApp.</li></ol>
+<p class="volp-note">In cost mode the price is cost × (1 + profit %) × (1 − discount %). The real margin shown is profit divided by the total you charge, so a 30% profit added on cost is about a 23% margin.</p>
+<h2>Frequently asked questions</h2><details><summary>How do I calculate a selling price from cost?</summary><p>Multiply the cost by one plus the profit percentage you want, then apply any discount. For example, a $10 cost with 30% profit gives $13.00 before discounts.</p></details><details><summary>What is the difference between markup and margin?</summary><p>Markup is the percentage added on top of cost. Margin is the share of the final price that is profit. A 30% markup equals roughly a 23% margin, which is why the tool shows the real margin.</p></details><details><summary>Can I use it for catalog sales with a commission?</summary><p>Yes. In catalog mode your cost is the catalog price minus your commission percentage, and the customer pays the catalog price minus the discount you give.</p></details><details><summary>Where is my data saved?</summary><p>Only in your browser (local storage on your device). Nothing is sent to a server, but clearing your browser data will erase it.</p></details>
+<h2>Related tools</h2><ul><li><a href="whatsapp-quote-generator.html">WhatsApp quote &amp; proforma generator</a></li><li><a href="change-discount-promo-calculator.html">Change, discount &amp; 3x2 promo calculator</a></li><li><a href="freelance-hourly-rate-calculator.html">Freelance hourly rate &amp; project price calculator</a></li></ul>
+</section>
+  <footer>
+      Free self-service tool. Calculations and formats are for reference only and depend entirely on the values you enter. This is not accounting, financial or tax advice and does not include personalized support. Your data is saved only in your browser.
+    </footer>
+  </div>
+
+  <script src="volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_ganancia_v1";
+      const elModo = document.getElementById("m-modo");
+      const elNombre = document.getElementById("m-nombre");
+      const elBase = document.getElementById("m-base");
+      const elPct = document.getElementById("m-pct");
+      const elDesc = document.getElementById("m-desc");
+      const elExtra = document.getElementById("m-extra");
+      const elCant = document.getElementById("m-cantidad");
+      const lblBase = document.getElementById("lbl-base");
+      const lblPct = document.getElementById("lbl-pct");
+
+      const resFinal = document.getElementById("res-precio-final");
+      const resCosto = document.getElementById("res-costo-total");
+      const resGanancia = document.getElementById("res-ganancia");
+      const resMargenPct = document.getElementById("res-margen-pct");
+
+      let state = { modo: "catalogo", nombre: "", base: 30, pct: 30, desc: 10, extra: 0, cant: 1 };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elModo.value = state.modo;
+      elNombre.value = state.nombre;
+      elBase.value = state.base;
+      elPct.value = state.pct;
+      elDesc.value = state.desc;
+      elExtra.value = state.extra;
+      elCant.value = state.cant;
+
+      function money(n) { return "$" + (Number.isFinite(n) ? n.toFixed(2) : "0.00"); }
+
+      function calcular() {
+        state.modo = elModo.value;
+        state.nombre = elNombre.value;
+        state.base = Math.max(0, parseFloat(elBase.value) || 0);
+        state.pct = Math.max(0, parseFloat(elPct.value) || 0);
+        state.desc = Math.min(100, Math.max(0, parseFloat(elDesc.value) || 0));
+        state.extra = Math.max(0, parseFloat(elExtra.value) || 0);
+        state.cant = Math.max(1, parseInt(elCant.value, 10) || 1);
+
+        let precioUnit = 0;
+        let costoUnit = 0;
+
+        if (state.modo === "catalogo") {
+          lblBase.textContent = "Catalog price / RRP ($)";
+          lblPct.textContent = "Your % profit / commission";
+          costoUnit = state.base * (1 - state.pct / 100);
+          precioUnit = state.base * (1 - state.desc / 100);
+        } else {
+          lblBase.textContent = "Product cost ($)";
+          lblPct.textContent = "Desired % profit";
+          costoUnit = state.base;
+          precioUnit = (costoUnit * (1 + state.pct / 100)) * (1 - state.desc / 100);
+        }
+
+        const totalCliente = (precioUnit * state.cant) + state.extra;
+        const costoTotal = (costoUnit * state.cant) + state.extra;
+        const ganancia = totalCliente - costoTotal;
+        const margenReal = totalCliente > 0 ? (ganancia / totalCliente) * 100 : 0;
+
+        resFinal.textContent = money(totalCliente);
+        resCosto.textContent = money(costoTotal);
+        resGanancia.textContent = money(ganancia);
+        resMargenPct.textContent = margenReal.toFixed(1) + "%";
+        resGanancia.style.color = ganancia < 0 ? "var(--danger)" : "var(--accent)";
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        return { precioUnit, totalCliente, costoTotal, ganancia };
+      }
+
+      [elModo, elNombre, elBase, elPct, elDesc, elExtra, elCant].forEach(el => {
+        el.addEventListener("input", calcular);
+        el.addEventListener("change", calcular);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const r = calcular();
+        const prod = state.nombre.trim() || "Product";
+        const texto = [
+          "*Quick quote*",
+          `• ${prod} (x${state.cant})`,
+          state.desc > 0 ? `• Discount applied: ${state.desc}%` : null,
+          state.extra > 0 ? `• Extra / Shipping: ${money(state.extra)}` : null,
+          `*Total to pay: ${money(r.totalCliente)}*`
+        ].filter(Boolean).join("\n");
+
+        navigator.clipboard?.writeText(texto);
+        const toast = document.getElementById("toast");
+        toast.textContent = "Copied to clipboard";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        state = { modo: "catalogo", nombre: "", base: 30, pct: 30, desc: 10, extra: 0, cant: 1 };
+        elModo.value = state.modo;
+        elNombre.value = state.nombre;
+        elBase.value = state.base;
+        elPct.value = state.pct;
+        elDesc.value = state.desc;
+        elExtra.value = state.extra;
+        elCant.value = state.cant;
+        calcular();
+      });
+
+      calcular();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" data-site-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --green: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.ok { color: var(--green); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--green); font-size: 0.86rem; font-weight: 600; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .notice-box {
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      color: #dbeafe;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>Final Exam Grade Calculator – What Score Do I Need? | VolpSound</title>
+  <meta name="description" content="Calculate your weighted average from partial grades and find the exact score you need on the final exam to pass. Scales of 10, 20 or 100 points." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-promedio-examen-ec.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Final Exam Grade Calculator – What Score Do I Need? | VolpSound" />
+  <meta property="og:description" content="Calculate your weighted average from partial grades and find the exact score you need on the final exam to pass. Scales of 10, 20 or 100 points." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Final Exam Grade Calculator – What Score Do I Need? | VolpSound" />
+  <meta name="twitter:description" content="Calculate your weighted average from partial grades and find the exact score you need on the final exam to pass. Scales of 10, 20 or 100 points." />
+  <link rel="stylesheet" href="seo.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Weighted Grade & Final Exam Score Calculator", "url": "https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html", "description": "Calculate your weighted average from partial grades and find the exact score you need on the final exam to pass. Scales of 10, 20 or 100 points.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "VolpSound", "url": "https://volpcsinfo.github.io/VolpSoundM/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tools", "item": "https://volpcsinfo.github.io/utilsvolpsound/"}, {"@type": "ListItem", "position": 2, "name": "Weighted Grade & Final Exam Score Calculator", "item": "https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate what I need on my final exam?", "acceptedAnswer": {"@type": "Answer", "text": "Add up each grade multiplied by its weight, subtract that from the passing grade and divide by the final exam weight. The calculator does it automatically."}}, {"@type": "Question", "name": "What does “exceeds scale” mean?", "acceptedAnswer": {"@type": "Answer", "text": "It means the score needed is higher than the maximum possible, so passing is no longer mathematically possible with the current weights and grades."}}, {"@type": "Question", "name": "Does it work out of 10, 20 or 100?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. When you change the scale the passing grade is set to 70% of it (7.00, 14.00 or 70.00), and you can edit it to match your institution."}}, {"@type": "Question", "name": "Where is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "Only in your browser (local storage on your device). Nothing is sent to a server, but clearing your browser data will erase it."}}]}]}</script>
+</head>
+<body data-page="grades">
+  <div class="container">
+    <header>
+      <h1>Weighted Grade & Final Exam Score Calculator</h1>
+      <p>Enter your partial grades with their percentage weight and find out what score you need on the final exam to pass.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="Tools for students">
+      <a href="final-exam-grade-calculator.html" class="active">1. Grades & Final Exam</a>
+      <a href="study-planner-exam-review.html">2. Study Planner</a>
+      <a href="application-requirements-checklist.html">3. Paperwork Checklist</a>
+      <a href="index.html">More tools</a>
+    </nav>
+
+    <section class="card">
+      <h2>1. Grading scale and goal</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="n-escala">Maximum grading scale</label>
+          <select id="n-escala">
+            <option value="10">Out of 10 points (e.g. 7.00 to pass)</option>
+            <option value="20">Out of 20 points (e.g. 14.00 to pass)</option>
+            <option value="100">Out of 100 points (e.g. 70.00 to pass)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="n-meta">Minimum passing grade</label>
+          <input type="number" id="n-meta" step="0.01" min="0" value="7.00" />
+        </div>
+        <div class="field">
+          <label for="n-peso-final">Final exam weight (%)</label>
+          <input type="number" id="n-peso-final" step="1" min="0" max="100" value="30" />
+        </div>
+      </div>
+
+      <h2 style="margin-top: 18px;">2. Partial grades / components already earned</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="a-nombre">Name (optional)</label>
+          <input type="text" id="a-nombre" placeholder="E.g. Midterm 1 / Homework" />
+        </div>
+        <div class="field">
+          <label for="a-nota">Grade earned</label>
+          <input type="number" id="a-nota" step="0.01" min="0" placeholder="Ej. 7.5" />
+        </div>
+        <div class="field">
+          <label for="a-peso">Weight (%)</label>
+          <input type="number" id="a-peso" step="0.5" min="0" max="100" placeholder="Ej. 35" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-agregar">+ Add component</button>
+        <button class="btn btn-secondary" id="btn-demo">Load quick example</button>
+        <button class="btn btn-secondary" id="btn-limpiar">Clear grades</button>
+      </div>
+
+      <div class="items-list" id="lista-aportes"></div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">Points accumulated (<span id="res-peso-acum">0%</span>)</div>
+          <div class="value" id="res-acumulado">0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Score needed on the final exam</div>
+          <div class="value warn" id="res-necesaria">0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Estimated status</div>
+          <div class="value ok" id="res-estado">-</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-copiar">Copy summary to share</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound audio"><p class="volp-cta-title">Hard to focus while studying? Try brown noise and focus sounds</p><p class="volp-cta-text">Listen on YouTube and Apple Music, or download a VolpSound audio pack on Gumroad to study offline.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="gumroad" data-utm-content="cta" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener"><span aria-hidden="true">🛍️</span> <span data-i18n="eco.gumroad">Gumroad Store</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android App</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound Web</span></a></div></aside>
+<section class="volp-seo" aria-label="About these tools">
+<h2>Weighted Grade &amp; Final Exam Score Calculator</h2>
+<p>Enter the grades you already have and the weight of each one, and the calculator tells you how many points you have accumulated and what score you need on the final exam to reach the passing grade. It works for scales out of 10, 20 or 100.</p>
+<h2>How it works</h2><ol><li>Pick the grading scale and the minimum passing grade, then enter the weight of the final exam.</li><li>Add each partial grade or component with its percentage weight (or load the quick example).</li><li>Read the accumulated points, the score needed on the final exam and whether it is already passed, achievable or above the scale.</li></ol>
+<p class="volp-note">Points = grade × weight. Score needed = (passing grade − accumulated points) ÷ final exam weight. Make sure the weights of all components add up to 100%.</p>
+<h2>Frequently asked questions</h2><details><summary>How do I calculate what I need on my final exam?</summary><p>Add up each grade multiplied by its weight, subtract that from the passing grade and divide by the final exam weight. The calculator does it automatically.</p></details><details><summary>What does “exceeds scale” mean?</summary><p>It means the score needed is higher than the maximum possible, so passing is no longer mathematically possible with the current weights and grades.</p></details><details><summary>Does it work out of 10, 20 or 100?</summary><p>Yes. When you change the scale the passing grade is set to 70% of it (7.00, 14.00 or 70.00), and you can edit it to match your institution.</p></details><details><summary>Where is my data saved?</summary><p>Only in your browser (local storage on your device). Nothing is sent to a server, but clearing your browser data will erase it.</p></details>
+<h2>Related tools</h2><ul><li><a href="study-planner-exam-review.html">Study planner &amp; exam review organizer</a></li><li><a href="application-requirements-checklist.html">Application &amp; paperwork requirements checklist</a></li><li><a href="focus-timer.html">Focus &amp; break interval timer</a></li></ul>
+</section>
+  <footer>
+      Free self-service tool. Calculations, plans and lists are for reference only and depend entirely on the data you enter. It does not represent an educational institution or official body and does not include personalized advice or 1-to-1 support. Your data is saved only in your browser.
+    </footer>
+  </div>
+
+  <script src="volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_notas_v1";
+      const elEscala = document.getElementById("n-escala");
+      const elMeta = document.getElementById("n-meta");
+      const elPesoFinal = document.getElementById("n-peso-final");
+      const elANombre = document.getElementById("a-nombre");
+      const elANota = document.getElementById("a-nota");
+      const elAPeso = document.getElementById("a-peso");
+
+      const listaEl = document.getElementById("lista-aportes");
+      const resPesoAcum = document.getElementById("res-peso-acum");
+      const resAcumulado = document.getElementById("res-acumulado");
+      const resNecesaria = document.getElementById("res-necesaria");
+      const resEstado = document.getElementById("res-estado");
+
+      let state = {
+        escala: 10,
+        meta: 7,
+        pesoFinal: 30,
+        aportes: [
+          { nombre: "First Midterm", nota: 6.8, peso: 35 },
+          { nombre: "Second Midterm", nota: 7.4, peso: 35 }
+        ]
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && Array.isArray(saved.aportes)) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elEscala.value = String(state.escala);
+      elMeta.value = state.meta;
+      elPesoFinal.value = state.pesoFinal;
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function calcular() {
+        state.escala = parseFloat(elEscala.value) || 10;
+        state.meta = Math.max(0, parseFloat(elMeta.value) || 0);
+        state.pesoFinal = Math.min(100, Math.max(0, parseFloat(elPesoFinal.value) || 0));
+
+        listaEl.innerHTML = "";
+        let puntosAcum = 0;
+        let pesoAcum = 0;
+
+        state.aportes.forEach((ap, idx) => {
+          const aportePuntos = ap.nota * (ap.peso / 100);
+          puntosAcum += aportePuntos;
+          pesoAcum += ap.peso;
+
+          const row = document.createElement("div");
+          row.className = "item-row";
+          row.innerHTML = `
+            <div class="item-info">
+              <strong>${escapeHtml(ap.nombre)}</strong>
+              <span>Grade: ${ap.nota.toFixed(2)} / ${state.escala} • Weight: ${ap.peso}% (adds ${aportePuntos.toFixed(2)} pts)</span>
+            </div>
+            <button class="btn btn-danger" data-idx="${idx}">Remove</button>
+          `;
+          row.querySelector("button").addEventListener("click", () => {
+            state.aportes.splice(idx, 1);
+            calcular();
+          });
+          listaEl.appendChild(row);
+        });
+
+        resPesoAcum.textContent = pesoAcum.toFixed(0) + "%";
+        resAcumulado.textContent = `${puntosAcum.toFixed(2)} / ${state.escala}`;
+
+        const faltante = state.meta - puntosAcum;
+        if (state.pesoFinal <= 0) {
+          resNecesaria.textContent = "N/A";
+          resEstado.textContent = puntosAcum >= state.meta ? "Passed" : "Short by " + Math.max(0, faltante).toFixed(2) + " pts";
+          resEstado.style.color = puntosAcum >= state.meta ? "var(--green)" : "var(--danger)";
+        } else {
+          const notaReq = faltante / (state.pesoFinal / 100);
+          if (notaReq <= 0) {
+            resNecesaria.textContent = "0.00";
+            resEstado.textContent = "Already passing";
+            resEstado.style.color = "var(--green)";
+          } else if (notaReq <= state.escala) {
+            resNecesaria.textContent = `${notaReq.toFixed(2)} / ${state.escala}`;
+            resEstado.textContent = "Achievable";
+            resEstado.style.color = "var(--warn)";
+          } else {
+            resNecesaria.textContent = `${notaReq.toFixed(2)} / ${state.escala}`;
+            resEstado.textContent = "Exceeds scale";
+            resEstado.style.color = "var(--danger)";
+          }
+        }
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      elEscala.addEventListener("change", () => {
+        const esc = parseFloat(elEscala.value) || 10;
+        elMeta.value = (esc * 0.7).toFixed(2);
+        calcular();
+      });
+
+      [elMeta, elPesoFinal].forEach(el => {
+        el.addEventListener("input", calcular);
+        el.addEventListener("change", calcular);
+      });
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const nombre = elANombre.value.trim() || `Component ${state.aportes.length + 1}`;
+        const nota = Math.max(0, parseFloat(elANota.value));
+        const peso = Math.max(0, parseFloat(elAPeso.value));
+        if (Number.isNaN(nota) || Number.isNaN(peso) || peso <= 0) {
+          elANota.focus();
+          return;
+        }
+        state.aportes.push({ nombre, nota, peso });
+        elANombre.value = "";
+        elANota.value = "";
+        elAPeso.value = "";
+        calcular();
+      });
+
+      document.getElementById("btn-demo").addEventListener("click", () => {
+        state.escala = 10;
+        state.meta = 7;
+        state.pesoFinal = 30;
+        state.aportes = [
+          { nombre: "First Midterm", nota: 6.5, peso: 35 },
+          { nombre: "Second Midterm", nota: 7.2, peso: 35 }
+        ];
+        elEscala.value = "10";
+        elMeta.value = "7.00";
+        elPesoFinal.value = "30";
+        calcular();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.aportes = [];
+        calcular();
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const txt = [
+          "*Grade & Final Exam Calculation*",
+          `• Scale: out of ${state.escala} (minimum ${state.meta})`,
+          `• Points accumulated: ${resAcumulado.textContent} (${resPesoAcum.textContent})`,
+          `• Final exam weight: ${state.pesoFinal}%`,
+          `*Score needed on the exam: ${resNecesaria.textContent}* (${resEstado.textContent})`
+        ].join("\n");
+        navigator.clipboard?.writeText(txt);
+        const toast = document.getElementById("toast");
+        toast.textContent = "Summary copied";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      calcular();
+    })();
+  </script>
+</body>
+</html>

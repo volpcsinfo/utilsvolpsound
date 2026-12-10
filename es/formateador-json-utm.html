@@ -1,0 +1,161 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 10: formateador-json-utm.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="es" data-site-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <style>
+    :root { --bg: #0f1115; --surface: #181b22; --surface-2: #1f2430; --border: #2b3140; --text: #f1f5f9; --text-muted: #94a3b8; --accent: #6366f1; --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.85rem 1.25rem; width: 100%; flex: 1; }
+    header { text-align: center; margin-bottom: 1.85rem; }
+    .badge { display: inline-block; background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.32); padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.65rem; }
+    h1 { font-size: clamp(1.65rem, 3.8vw, 2.3rem); font-weight: 800; margin-bottom: 0.45rem; }
+    header p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .tab-btn { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); padding: 0.6rem 1.1rem; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.45rem; }
+    textarea, input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 0.7rem 0.85rem; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    textarea { min-height: 240px; font-family: ui-monospace, monospace; }
+    .btn { border: none; border-radius: 9px; padding: 0.65rem 0.95rem; font-size: 0.86rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; }
+    .volp-card { margin-top: 1.25rem; background: var(--volp-gradient); border: 1px solid rgba(129, 140, 248, 0.32); border-radius: 14px; padding: 1.25rem; }
+    .volp-card h2 { font-size: 1.02rem; color: #fff; margin: 0.3rem 0; }
+    .volp-card p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.9rem; }
+    .volp-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .volp-btn { text-decoration: none; padding: 0.48rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .volp-btn.primary { background: #fff; color: #1e1b4b; }
+    footer { border-top: 1px solid var(--border); padding: 1.85rem 1.25rem; text-align: center; margin-top: 2.5rem; background: #0b0d10; font-size: 0.85rem; }
+    footer a { color: #818cf8; text-decoration: none; }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EV%3C/text%3E%3C/svg%3E" />
+  <title>Formateador y Validador JSON + Constructor de Enlaces UTM | VolpSound</title>
+  <meta name="description" content="Formateador y validador JSON online gratis que muestra errores de sintaxis, más un constructor de enlaces UTM. Funciona en tu navegador; no se sube nada." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/es/formateador-json-utm.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/formateador-json-utm.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/json-formatter-utm-builder.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Formateador y Validador JSON + Constructor de Enlaces UTM | VolpSound" />
+  <meta property="og:description" content="Formateador y validador JSON online gratis que muestra errores de sintaxis, más un constructor de enlaces UTM. Funciona en tu navegador; no se sube nada." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/es/formateador-json-utm.html" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Formateador y Validador JSON + Constructor de Enlaces UTM | VolpSound" />
+  <meta name="twitter:description" content="Formateador y validador JSON online gratis que muestra errores de sintaxis, más un constructor de enlaces UTM. Funciona en tu navegador; no se sube nada." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Formateador y Validador JSON + Constructor de Enlaces UTM", "url": "https://volpcsinfo.github.io/utilsvolpsound/es/formateador-json-utm.html", "description": "Formateador y validador JSON online gratis que muestra errores de sintaxis, más un constructor de enlaces UTM. Funciona en tu navegador; no se sube nada.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "VolpSound", "url": "https://volpcsinfo.github.io/VolpSoundM/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herramientas", "item": "https://volpcsinfo.github.io/utilsvolpsound/es/"}, {"@type": "ListItem", "position": 2, "name": "Formateador y Validador JSON + Constructor de Enlaces UTM", "item": "https://volpcsinfo.github.io/utilsvolpsound/es/formateador-json-utm.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo valido un JSON online?", "acceptedAnswer": {"@type": "Answer", "text": "Pégalo en el formateador y pulsa Embellecer. Si es válido se re-indenta; si no, se muestra el mensaje de error del analizador."}}, {"@type": "Question", "name": "¿Qué son los parámetros UTM?", "acceptedAnswer": {"@type": "Answer", "text": "Son etiquetas que se agregan a una URL, como utm_source, utm_medium y utm_campaign, que las herramientas de analítica usan para atribuir visitas a una campaña."}}, {"@type": "Question", "name": "¿Por qué minúsculas y guiones bajos?", "acceptedAnswer": {"@type": "Answer", "text": "Las herramientas de analítica tratan “YouTube” y “youtube” como valores distintos. Usar minúsculas consistentes mantiene los reportes limpios."}}, {"@type": "Question", "name": "¿Se suben o guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo se calcula en tu navegador, así que lo que escribes no se envía a ningún servidor."}}]}]}</script>
+</head>
+<body data-page="json">
+
+  <div class="container">
+    <header>
+      <span class="badge">⚡ 100% Local en tu Navegador • Sin Registro</span>
+      <h1>Formateador y Validador Rápido de JSON / UTM / Texto</h1>
+      <p>Embellece o comprime JSON, construye enlaces con parámetros UTM limpios o limpia bloques de texto al instante.</p>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="jsonTab">{ } JSON Formateador</button>
+      <button type="button" class="tab-btn" data-tab="utmTab">🔗 Constructor UTM</button>
+    </nav>
+
+    <div id="jsonTab" class="tab-panel active">
+      <div class="grid">
+        <section class="card">
+          <textarea id="jsonInput" placeholder='{"marca":"VolpSound","activo":true}'></textarea>
+          <button type="button" class="btn" id="jsonFormatBtn">✨ Embellecer JSON</button>
+        </section>
+        <div>
+          <section class="card">
+            <textarea id="jsonOutput" readonly placeholder="Resultado JSON..."></textarea>
+            <button type="button" class="btn" id="jsonCopyBtn">📋 Copiar JSON</button>
+          </section>
+          <aside class="volp-card">
+            <span style="font-size: 0.72rem; text-transform: uppercase; color: #a5b4fc; font-weight: 700;" data-i18n="eco.title">🎧 Ecosistema VolpSound y App Android</span>
+            <h2>¿Programando o creando contenido?</h2>
+            <p data-i18n="eco.desc">Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube o lleva VolpTasks en tu dispositivo Android.</p>
+            <div class="volp-links">
+              <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">Web VolpSound</a>
+              <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+              <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">App Android</a>
+              <a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Tienda Gumroad</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="utmTab" class="tab-panel">
+      <div class="grid">
+        <section class="card">
+          <input type="url" id="utmUrl" placeholder="https://volpcsinfo.github.io/VolpSoundM/" />
+          <input type="text" id="utmSource" placeholder="utm_source (ej. youtube)" />
+          <input type="text" id="utmMedium" placeholder="utm_medium (ej. video)" />
+          <input type="text" id="utmCampaign" placeholder="utm_campaign (ej. lanzamiento)" />
+        </section>
+        <section class="card">
+          <textarea id="utmOutput" readonly placeholder="Aquí aparecerá tu enlace UTM..."></textarea>
+          <button type="button" class="btn" id="utmCopyBtn">📋 Copiar enlace UTM</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="Audio VolpSound"><p class="volp-cta-title">¿Horas entre datos y código? Mantén el foco con sonido de fondo</p><p class="volp-cta-text">Prueba ruido marrón y paisajes sonoros de enfoque de VolpSound en YouTube y Apple Music, o descarga packs de audio en Gumroad.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="gumroad" data-utm-content="cta" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener"><span aria-hidden="true">🛍️</span> <span data-i18n="eco.gumroad">Tienda Gumroad</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">App Android</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">Web VolpSound</span></a></div></aside>
+<section class="volp-seo" aria-label="Sobre estas herramientas">
+<h2>Formateador y Validador JSON + Constructor de Enlaces UTM</h2>
+<p>Dos utilidades rápidas en una página. Pega JSON para embellecerlo y ver un mensaje de error si la sintaxis no es válida, o crea enlaces de campaña con parámetros utm_source, utm_medium y utm_campaign consistentes.</p>
+<h2>Cómo funciona</h2><ol><li>Pestaña JSON: pega tu JSON, pulsa Embellecer y copia el resultado, o lee el mensaje de error si no es válido.</li><li>Pestaña UTM: ingresa la URL de destino y los valores de fuente, medio y campaña.</li><li>Copia el enlace generado; los valores se pasan a minúsculas y los espacios se vuelven guiones bajos.</li></ol>
+<p class="volp-note">Todo se ejecuta localmente en tu navegador, por lo que el JSON y las URL que pegas no se envían a ningún sitio.</p>
+<h2>Preguntas frecuentes</h2><details><summary>¿Cómo valido un JSON online?</summary><p>Pégalo en el formateador y pulsa Embellecer. Si es válido se re-indenta; si no, se muestra el mensaje de error del analizador.</p></details><details><summary>¿Qué son los parámetros UTM?</summary><p>Son etiquetas que se agregan a una URL, como utm_source, utm_medium y utm_campaign, que las herramientas de analítica usan para atribuir visitas a una campaña.</p></details><details><summary>¿Por qué minúsculas y guiones bajos?</summary><p>Las herramientas de analítica tratan “YouTube” y “youtube” como valores distintos. Usar minúsculas consistentes mantiene los reportes limpios.</p></details><details><summary>¿Se suben o guardan mis datos?</summary><p>No. Todo se calcula en tu navegador, así que lo que escribes no se envía a ningún servidor.</p></details>
+<h2>Herramientas relacionadas</h2><ul><li><a href="limpiador-listas-csv.html">Limpiador de listas y CSV</a></li><li><a href="contador-formateador-redes.html">Contador y formateador de texto para redes</a></li><li><a href="cotizador-recibo.html">Generador de cotizaciones y recibos en PDF</a></li></ul>
+</section>
+  <footer>
+    <span data-i18n="footer.createdBy">Una herramienta gratuita creada por</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    }));
+    document.getElementById('jsonFormatBtn').addEventListener('click', () => {
+      try {
+        document.getElementById('jsonOutput').value = JSON.stringify(JSON.parse(document.getElementById('jsonInput').value), null, 2);
+      } catch (e) {
+        document.getElementById('jsonOutput').value = 'Error: ' + e.message;
+      }
+    });
+    document.getElementById('jsonCopyBtn').addEventListener('click', () => navigator.clipboard.writeText(document.getElementById('jsonOutput').value));
+
+    function buildUtm() {
+      const raw = document.getElementById('utmUrl').value.trim();
+      if (!raw) { document.getElementById('utmOutput').value = ''; return; }
+      try {
+        const u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+        [['utm_source', 'utmSource'], ['utm_medium', 'utmMedium'], ['utm_campaign', 'utmCampaign']].forEach(([k, id]) => {
+          const v = document.getElementById(id).value.trim().toLowerCase().replace(/\s+/g, '_');
+          if (v) u.searchParams.set(k, v);
+        });
+        document.getElementById('utmOutput').value = u.toString();
+      } catch (e) {}
+    }
+    ['utmUrl', 'utmSource', 'utmMedium', 'utmCampaign'].forEach(id => document.getElementById(id).addEventListener('input', buildUtm));
+    document.getElementById('utmCopyBtn').addEventListener('click', () => navigator.clipboard.writeText(document.getElementById('utmOutput').value));
+  </script>
+</body>
+</html>

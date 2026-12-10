@@ -1,0 +1,161 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 9: temporizador-enfoque.html                                  -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="es" data-site-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <style>
+    :root { --bg: #0f1115; --surface: #181b22; --surface-2: #1f2430; --border: #2b3140; --text: #f1f5f9; --text-muted: #94a3b8; --accent: #6366f1; --success: #10b981; --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 1.85rem 1.25rem; width: 100%; flex: 1; }
+    header { text-align: center; margin-bottom: 2rem; }
+    .badge { display: inline-block; background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.32); padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.65rem; }
+    h1 { font-size: clamp(1.65rem, 3.8vw, 2.3rem); font-weight: 800; margin-bottom: 0.45rem; }
+    header p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.65rem; }
+    .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1.25rem; }
+    .mode-btn { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); padding: 0.55rem; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .mode-btn.active { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; border-color: var(--accent); }
+    .timer-display-box { background: linear-gradient(145deg, #1d222e, #13161e); border: 1px solid var(--border); border-radius: 14px; padding: 1.6rem; text-align: center; margin-bottom: 1.25rem; }
+    .clock-digits { font-size: clamp(3rem, 8vw, 4.4rem); font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
+    .main-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; }
+    .btn { border: none; border-radius: 10px; padding: 0.75rem 1.2rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .volp-card { background: var(--volp-gradient); border: 1px solid rgba(129, 140, 248, 0.32); border-radius: 14px; padding: 1.25rem; }
+    .volp-card h2 { font-size: 1.03rem; color: #fff; margin: 0.3rem 0; }
+    .volp-card p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.9rem; }
+    .volp-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .volp-btn { text-decoration: none; padding: 0.48rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .volp-btn.primary { background: #fff; color: #1e1b4b; }
+    footer { border-top: 1px solid var(--border); padding: 1.85rem 1.25rem; text-align: center; margin-top: 2.5rem; background: #0b0d10; font-size: 0.85rem; }
+    footer a { color: #818cf8; text-decoration: none; }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EV%3C/text%3E%3C/svg%3E" />
+  <title>Temporizador de Enfoque con Intervalos y Alarma Suave | VolpSound</title>
+  <meta name="description" content="Temporizador de enfoque gratis con bloques de 25 minutos de concentración, descanso corto de 5 y largo de 15, y una alarma suave sintetizada al terminar." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/es/temporizador-enfoque.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/focus-timer.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/temporizador-enfoque.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/focus-timer.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Temporizador de Enfoque con Intervalos y Alarma Suave | VolpSound" />
+  <meta property="og:description" content="Temporizador de enfoque gratis con bloques de 25 minutos de concentración, descanso corto de 5 y largo de 15, y una alarma suave sintetizada al terminar." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/es/temporizador-enfoque.html" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Temporizador de Enfoque con Intervalos y Alarma Suave | VolpSound" />
+  <meta name="twitter:description" content="Temporizador de enfoque gratis con bloques de 25 minutos de concentración, descanso corto de 5 y largo de 15, y una alarma suave sintetizada al terminar." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Temporizador de Enfoque con Intervalos y Alarma Suave", "url": "https://volpcsinfo.github.io/utilsvolpsound/es/temporizador-enfoque.html", "description": "Temporizador de enfoque gratis con bloques de 25 minutos de concentración, descanso corto de 5 y largo de 15, y una alarma suave sintetizada al terminar.", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "VolpSound", "url": "https://volpcsinfo.github.io/VolpSoundM/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herramientas", "item": "https://volpcsinfo.github.io/utilsvolpsound/es/"}, {"@type": "ListItem", "position": 2, "name": "Temporizador de Enfoque con Intervalos y Alarma Suave", "item": "https://volpcsinfo.github.io/utilsvolpsound/es/temporizador-enfoque.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la técnica Pomodoro?", "acceptedAnswer": {"@type": "Answer", "text": "Un método de gestión del tiempo que alterna bloques de trabajo enfocado, tradicionalmente de 25 minutos, con descansos cortos y un descanso más largo tras varias rondas."}}, {"@type": "Question", "name": "¿Puedo cambiar la duración?", "acceptedAnswer": {"@type": "Answer", "text": "Esta versión ofrece los ajustes fijos de 25, 5 y 15 minutos."}}, {"@type": "Question", "name": "¿Sigue corriendo en otra pestaña?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente sigue contando, pero los navegadores pueden limitar las pestañas en segundo plano. Mantén la pestaña visible para mayor precisión."}}]}]}</script>
+</head>
+<body data-page="focus">
+
+  <div class="container">
+    <header>
+      <span class="badge">🔔 Web Audio API • Sin Archivos Externos Pesados</span>
+      <h1>Temporizador de Intervalos y Enfoque</h1>
+      <p>Alterna bloques de concentración y descanso con un tono suave sintetizado al instante en tu navegador.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="mode-pills">
+          <button type="button" class="mode-btn active" data-mins="25">🎯 Enfoque (25m)</button>
+          <button type="button" class="mode-btn" data-mins="5">☕ Corto (5m)</button>
+          <button type="button" class="mode-btn" data-mins="15">🌿 Largo (15m)</button>
+        </div>
+
+        <div class="timer-display-box">
+          <div class="clock-digits" id="clockDigits">25:00</div>
+        </div>
+
+        <div class="main-controls">
+          <button type="button" class="btn btn-primary" id="startPauseBtn">▶ Iniciar</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">↺ Reiniciar</button>
+        </div>
+      </section>
+
+      <aside class="volp-card">
+        <span style="font-size: 0.72rem; text-transform: uppercase; color: #a5b4fc; font-weight: 700;" data-i18n="eco.title">🎧 Ecosistema VolpSound y App Android</span>
+        <h2>¿Editando videos o escribiendo guiones?</h2>
+        <p data-i18n="eco.desc">Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube o lleva VolpTasks en tu dispositivo Android.</p>
+        <div class="volp-links">
+          <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">Web VolpSound</a>
+          <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+          <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">App Android</a>
+          <a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Tienda Gumroad</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="Audio VolpSound"><p class="volp-cta-title">¿Buscas más que un tono? Explora los paisajes sonoros completos de VolpSound</p><p class="volp-cta-text">Escucha ambientes, ruido marrón y audio de enfoque en YouTube y Apple Music, o descarga packs de audio completos en Gumroad.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="gumroad" data-utm-content="cta" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener"><span aria-hidden="true">🛍️</span> <span data-i18n="eco.gumroad">Tienda Gumroad</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">App Android</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">Web VolpSound</span></a></div></aside>
+<section class="volp-seo" aria-label="Sobre estas herramientas">
+<h2>Temporizador de Enfoque con Intervalos y Alarma Suave</h2>
+<p>Un temporizador sencillo estilo Pomodoro para trabajo profundo. Alterna entre un bloque de enfoque de 25 minutos, un descanso corto de 5 y uno largo de 15, y recibe un tono suave cuando termine el tiempo.</p>
+<h2>Cómo funciona</h2><ol><li>Elige un modo: Enfoque (25 min), Corto (5 min) o Largo (15 min).</li><li>Pulsa Iniciar; usa Pausar para detener y Reiniciar para empezar de nuevo.</li><li>Al terminar la cuenta regresiva, suena un tono suave sintetizado en tu navegador.</li></ol>
+<p class="volp-note">Los navegadores solo permiten sonido después de que interactúas con la página, así que pulsa Iniciar al menos una vez antes de confiar en el aviso sonoro.</p>
+<h2>Preguntas frecuentes</h2><details><summary>¿Qué es la técnica Pomodoro?</summary><p>Un método de gestión del tiempo que alterna bloques de trabajo enfocado, tradicionalmente de 25 minutos, con descansos cortos y un descanso más largo tras varias rondas.</p></details><details><summary>¿Puedo cambiar la duración?</summary><p>Esta versión ofrece los ajustes fijos de 25, 5 y 15 minutos.</p></details><details><summary>¿Sigue corriendo en otra pestaña?</summary><p>Normalmente sigue contando, pero los navegadores pueden limitar las pestañas en segundo plano. Mantén la pestaña visible para mayor precisión.</p></details>
+<h2>Herramientas relacionadas</h2><ul><li><a href="generador-tonos.html">Generador de tonos y frecuencias</a></li><li><a href="organizador-estudio-repaso-ec.html">Organizador de estudio y repaso</a></li><li><a href="calculadora-habitos.html">Calculadora de hábitos y metas acumulativas</a></li></ul>
+</section>
+  <footer>
+    <span data-i18n="footer.createdBy">Una herramienta gratuita creada por</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    let baseMins = 25, remaining = 25 * 60, running = false, timer = null;
+    const clockEl = document.getElementById('clockDigits');
+    const startBtn = document.getElementById('startPauseBtn');
+
+    function renderClock() {
+      const m = Math.floor(remaining / 60), s = remaining % 60;
+      clockEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+    function playChime() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 1);
+    }
+    startBtn.addEventListener('click', () => {
+      if (running) {
+        running = false; clearInterval(timer); startBtn.textContent = '▶ Iniciar';
+      } else {
+        running = true; startBtn.textContent = '⏸ Pausar';
+        timer = setInterval(() => {
+          if (remaining > 0) { remaining--; renderClock(); }
+          else { running = false; clearInterval(timer); startBtn.textContent = '▶ Iniciar'; playChime(); }
+        }, 1000);
+      }
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      running = false; clearInterval(timer); startBtn.textContent = '▶ Iniciar';
+      remaining = baseMins * 60; renderClock();
+    });
+    document.querySelectorAll('.mode-btn').forEach(btn => btn.addEventListener('click', () => {
+      running = false; clearInterval(timer); startBtn.textContent = '▶ Iniciar';
+      baseMins = parseInt(btn.dataset.mins, 10);
+      remaining = baseMins * 60;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderClock();
+    }));
+    renderClock();
+  </script>
+</body>
+</html>

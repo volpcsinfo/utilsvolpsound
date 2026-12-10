@@ -1,0 +1,21 @@
+/* Bloque de contenido SEO: hereda color del tema claro/oscuro de cada página */
+.volp-seo{max-width:960px;margin:2.5rem auto 1rem;padding:0 1.25rem;line-height:1.7;color:inherit;font-family:inherit;font-size:.95rem}
+.volp-seo h2{font-size:1.2rem;font-weight:800;margin:1.6rem 0 .6rem;color:inherit}
+.volp-seo p,.volp-seo li{color:inherit;opacity:.9}
+.volp-seo ol,.volp-seo ul{padding-left:1.3rem;margin:.4rem 0}
+.volp-seo li{margin:.3rem 0}
+.volp-seo .volp-note{font-size:.85rem;opacity:.75;margin-top:.6rem}
+.volp-seo details{border:1px solid rgba(128,128,150,.35);border-radius:10px;padding:.65rem 1rem;margin:.5rem 0}
+.volp-seo summary{cursor:pointer;font-weight:700;opacity:1}
+.volp-seo details p{margin:.55rem 0 .2rem}
+.volp-seo a{color:#818cf8;font-weight:600}
+.volp-seo .volp-cta{margin-top:1.4rem}
+.volp-cta-box{max-width:960px;margin:2rem auto 0;padding:1.1rem 1.25rem;border:1px solid rgba(255,144,232,.5);background:rgba(255,144,232,.08);border-radius:14px;color:inherit;font-family:inherit;line-height:1.55}
+.volp-cta-box p{margin:0}
+.volp-cta-title{font-weight:800;font-size:1.02rem;margin-bottom:.35rem !important}
+.volp-cta-text{font-size:.9rem;opacity:.9;margin-bottom:.8rem !important}
+.volp-cta-links{display:flex;flex-wrap:wrap;gap:.5rem}
+.volp-cta-links a{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .85rem;border-radius:9px;border:1px solid rgba(128,128,150,.5);color:inherit;text-decoration:none;font-weight:700;font-size:.85rem}
+.volp-cta-links a:hover{border-color:#ff90e8}
+.volp-cta-links a.volp-cta-main{background:#ff90e8;border-color:#ff90e8;color:#111}
+@media print{.volp-seo,.volp-cta-box{display:none !important}}

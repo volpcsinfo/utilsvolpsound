@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es" data-site-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="keywords" content="calculadora de cuotas, tabla de amortizacion rapida, calcular intereses prestamo, simulador de cuotas mensual quincenal" />
+  <meta name="author" content="VolpSound" />
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #1f2430;
+      --border: #2b3140;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.85rem 1.25rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.8vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.65rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #e2e8f0;
+    }
+
+    label span.hint {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.78rem;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.95rem;
+    }
+
+    @media (max-width: 520px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prefix, .suffix {
+      position: absolute;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      pointer-events: none;
+    }
+
+    .prefix { left: 13px; }
+    .suffix { right: 13px; }
+
+    input[type="number"], select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.72rem 2.25rem;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select {
+      padding-left: 0.85rem;
+      padding-right: 0.85rem;
+      cursor: pointer;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .hero-box {
+      background: linear-gradient(145deg, #1e222d, #14171f);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      text-align: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hero-amount {
+      font-size: 2.45rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 0.2rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 0.86rem;
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stat-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .stat-val.amber { color: var(--warning); }
+    .stat-val.green { color: var(--success); }
+
+    .btn-copy {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.82rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent-hover);
+    }
+
+    .copy-feedback {
+      display: none;
+      margin-top: 0.85rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.85rem;
+    }
+
+    .copy-feedback.visible {
+      display: block;
+    }
+
+    .copy-feedback strong {
+      color: var(--success);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .copy-feedback a {
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    .table-section {
+      margin-top: 1.5rem;
+    }
+
+    .table-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .btn-toggle {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-toggle:hover {
+      background: #282f3e;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      text-align: right;
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    td {
+      text-align: right;
+      padding: 0.58rem 0.8rem;
+      border-bottom: 1px solid rgba(43, 49, 64, 0.55);
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .volp-card {
+      margin-top: 1.5rem;
+      background: var(--volp-gradient);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .volp-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a5b4fc;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .volp-card h2 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .volp-card p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 0.9rem;
+    }
+
+    .volp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .volp-btn {
+      text-decoration: none;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background 0.18s;
+    }
+
+    .volp-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .volp-btn.primary {
+      background: #fff;
+      color: #1e1b4b;
+      border-color: #fff;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.85rem 1.25rem;
+      text-align: center;
+      margin-top: 2.5rem;
+      background: #0b0d10;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-brand a {
+      color: #818cf8;
+      text-decoration: none;
+    }
+
+    .footer-desc {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      max-width: 540px;
+      margin: 0 auto 0.9rem;
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EV%3C/text%3E%3C/svg%3E" />
+  <title>Calculadora de Cuotas y Amortización Rápida (Gratis) | VolpSound</title>
+  <meta name="description" content="Calcula la cuota de un préstamo o compra a plazos según monto, tasa anual, plazo y frecuencia. Mira intereses totales y la tabla de amortización al instante." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-cuotas.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-cuotas.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/loan-installment-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Calculadora de Cuotas y Amortización Rápida (Gratis) | VolpSound" />
+  <meta property="og:description" content="Calcula la cuota de un préstamo o compra a plazos según monto, tasa anual, plazo y frecuencia. Mira intereses totales y la tabla de amortización al instante." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-cuotas.html" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Calculadora de Cuotas y Amortización Rápida (Gratis) | VolpSound" />
+  <meta name="twitter:description" content="Calcula la cuota de un préstamo o compra a plazos según monto, tasa anual, plazo y frecuencia. Mira intereses totales y la tabla de amortización al instante." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de Cuotas y Amortización Rápida (Gratis)", "url": "https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-cuotas.html", "description": "Calcula la cuota de un préstamo o compra a plazos según monto, tasa anual, plazo y frecuencia. Mira intereses totales y la tabla de amortización al instante.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "VolpSound", "url": "https://volpcsinfo.github.io/VolpSoundM/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herramientas", "item": "https://volpcsinfo.github.io/utilsvolpsound/es/"}, {"@type": "ListItem", "position": 2, "name": "Calculadora de Cuotas y Amortización Rápida (Gratis)", "item": "https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-cuotas.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la cuota?", "acceptedAnswer": {"@type": "Answer", "text": "Con la fórmula estándar de cuota constante: cuota = capital × r × (1 + r)^n ÷ ((1 + r)^n − 1), donde r es la tasa por periodo y n el número de cuotas."}}, {"@type": "Question", "name": "¿Puedo ver cuánto pago de intereses en total?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El resumen muestra intereses totales y total a pagar, y la tabla separa cada cuota en capital, interés y saldo restante."}}, {"@type": "Question", "name": "¿Es una cotización bancaria?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una estimación para planificar. Comisiones, seguros, impuestos y la forma de cálculo de cada entidad pueden cambiar la cifra real."}}, {"@type": "Question", "name": "¿Se suben o guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo se calcula en tu navegador, así que lo que escribes no se envía a ningún servidor."}}]}]}</script>
+</head>
+<body data-page="installments">
+
+  <div class="container">
+    <header>
+      <span class="badge">Simulador Financiero Rápido • Sin Hojas de Cálculo</span>
+      <h1 data-i18n="tool.installments.title">Calculadora de Cuotas y Amortización Rápida</h1>
+      <p data-i18n="tool.installments.desc">Calcula cuotas, intereses totales y tabla de amortización según monto, tasa, plazo y frecuencia.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-title">
+          <span>1. Parámetros del Crédito o Compra</span>
+          <select id="currency" aria-label="Moneda" style="width: auto; padding: 0.32rem 0.65rem; font-size: 0.85rem;">
+            <option value="$">$ (USD / MXN / ARS)</option>
+            <option value="€">€ (EUR)</option>
+            <option value="£">£ (GBP)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="amount">
+            Monto principal
+            <span class="hint">Capital o valor a financiar</span>
+          </label>
+          <div class="input-wrap">
+            <span class="prefix curr-symbol">$</span>
+            <input type="number" id="amount" value="5000" min="1" step="50" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="annualRate">
+              Tasa anual (TEA / Nominal)
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="annualRate" value="18" min="0" max="200" step="0.25" style="padding-left: 0.85rem;" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="frequency">
+              Frecuencia de pago
+            </label>
+            <select id="frequency">
+              <option value="12" data-unit="meses">Mensual (12/año)</option>
+              <option value="24" data-unit="quincenas">Quincenal (24/año)</option>
+              <option value="52" data-unit="semanas">Semanal (52/año)</option>
+              <option value="4" data-unit="trimestres">Trimestral (4/año)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="termValue">
+              Plazo
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="termValue" value="12" min="1" max="600" step="1" style="padding-left: 0.85rem;" />
+              <span class="suffix" id="termUnitLabel">cuotas</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="termType">
+              Unidad del plazo
+            </label>
+            <select id="termType">
+              <option value="periods">Número de cuotas</option>
+              <option value="years">Años</option>
+              <option value="months">Meses</option>
+            </select>
+          </div>
+        </div>
+
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+          💡 Usa amortización francesa (cuota constante). Si ingresas tasa 0%, divide el capital en partes iguales.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>2. Resumen de Cuotas e Intereses</span>
+        </div>
+
+        <div class="hero-box">
+          <div class="hero-label">Cuota Estimada (<span id="freqLabel">Mensual</span>)</div>
+          <div class="hero-amount" id="installmentAmount">$0.00</div>
+          <div class="hero-sub" id="totalPeriodsSub">0 cuotas en total</div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">Intereses Totales</div>
+            <div class="stat-val amber" id="totalInterest">$0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total a Pagar (Capital + Interés)</div>
+            <div class="stat-val green" id="totalPayment">$0.00</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-copy" id="copyBtn">
+          📋 Copiar resumen de cuotas e intereses
+        </button>
+
+        <div class="copy-feedback" id="copyFeedback">
+          <strong>¡Resumen copiado al portapapeles!</strong>
+          ¿Planeando presupuestos o proyectos con enfoque? Explora los ambientes sonoros de
+          <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+          o escucha en <a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener">Apple Music</a>.
+        </div>
+      </section>
+    </div>
+
+    <section class="card table-section">
+      <div class="table-header-row">
+        <div class="card-title" style="margin-bottom: 0;">
+          <span>3. Tabla de Amortización Rápida</span>
+        </div>
+        <button type="button" class="btn-toggle" id="toggleRowsBtn">Mostrar todas las cuotas</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cuota</th>
+              <th>Capital</th>
+              <th>Interés</th>
+              <th>Saldo restante</th>
+            </tr>
+          </thead>
+          <tbody id="amortizationBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="volp-card">
+      <span class="volp-tag" data-i18n="eco.title">🎧 Ecosistema VolpSound y App Android</span>
+      <h2>¿Organizando finanzas, editando videos o escribiendo guiones?</h2>
+      <p data-i18n="eco.desc">Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube o lleva VolpTasks en tu dispositivo Android.</p>
+      <div class="volp-actions">
+        <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">Web VolpSound</a>
+        <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">App Android</a>
+        <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+        <a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Tienda Gumroad</a>
+      </div>
+    </aside>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="Audio VolpSound"><p class="volp-cta-title">¿Trabajando en propuestas y cuentas? Súmale sonido de enfoque</p><p class="volp-cta-text">Escucha ruido marrón y sonidos de concentración de VolpSound en YouTube y Apple Music, o descarga los packs de audio para usar sin conexión en Gumroad.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="gumroad" data-utm-content="cta" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener"><span aria-hidden="true">🛍️</span> <span data-i18n="eco.gumroad">Tienda Gumroad</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">App Android</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">Web VolpSound</span></a></div></aside>
+<section class="volp-seo" aria-label="Sobre estas herramientas">
+<h2>Calculadora de Cuotas y Amortización Rápida (Gratis)</h2>
+<p>Estima la cuota de un préstamo, crédito o compra a plazos sin abrir una hoja de cálculo. Ingresa monto, tasa anual, plazo y frecuencia de pago para ver la cuota periódica, los intereses totales, el total a pagar y una tabla de amortización cuota por cuota.</p>
+<h2>Cómo funciona</h2><ol><li>Ingresa el monto principal y la tasa anual.</li><li>Elige la frecuencia de pago (mensual, quincenal, semanal o trimestral) y define el plazo en cuotas, años o meses.</li><li>Revisa la cuota estimada, los intereses totales y la tabla de amortización, y copia el resumen.</li></ol>
+<p class="volp-note">Usa amortización francesa (cuota constante en cada periodo). Si la tasa es 0%, el capital se divide en cuotas iguales.</p>
+<h2>Preguntas frecuentes</h2><details><summary>¿Cómo se calcula la cuota?</summary><p>Con la fórmula estándar de cuota constante: cuota = capital × r × (1 + r)^n ÷ ((1 + r)^n − 1), donde r es la tasa por periodo y n el número de cuotas.</p></details><details><summary>¿Puedo ver cuánto pago de intereses en total?</summary><p>Sí. El resumen muestra intereses totales y total a pagar, y la tabla separa cada cuota en capital, interés y saldo restante.</p></details><details><summary>¿Es una cotización bancaria?</summary><p>No. Es una estimación para planificar. Comisiones, seguros, impuestos y la forma de cálculo de cada entidad pueden cambiar la cifra real.</p></details><details><summary>¿Se suben o guardan mis datos?</summary><p>No. Todo se calcula en tu navegador, así que lo que escribes no se envía a ningún servidor.</p></details>
+<h2>Herramientas relacionadas</h2><ul><li><a href="calculadora-precio-hora.html">Calculadora de precio por hora y margen real</a></li><li><a href="cotizador-recibo.html">Generador de cotizaciones y recibos en PDF</a></li><li><a href="calculadora-habitos.html">Calculadora de hábitos y metas acumulativas</a></li></ul>
+</section>
+  <footer>
+    <div class="footer-brand">
+      <span data-i18n="footer.createdBy">Una herramienta gratuita creada por</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+    </div>
+    <p class="footer-desc">
+      Audio funcional, paisajes sonoros y herramientas ligeras para creadores de contenido y profesionales independientes.
+    </p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    const els = ['currency', 'amount', 'annualRate', 'frequency', 'termValue', 'termType'].map(id => document.getElementById(id));
+    const [currencyEl, amountEl, rateEl, freqEl, termValEl, termTypeEl] = els;
+    const tbody = document.getElementById('amortizationBody');
+    const toggleRowsBtn = document.getElementById('toggleRowsBtn');
+
+    let showAllRows = false;
+
+    function formatMoney(val) {
+      return currencyEl.value + Number(val || 0).toLocaleString('es-ES', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getTotalPeriods(periodsPerYear) {
+      const val = Math.max(1, parseInt(termValEl.value, 10) || 1);
+      const type = termTypeEl.value;
+      if (type === 'years') return Math.max(1, Math.round(val * periodsPerYear));
+      if (type === 'months') return Math.max(1, Math.round((val / 12) * periodsPerYear));
+      return val;
+    }
+
+    function calculate() {
+      const symbol = currencyEl.value;
+      document.querySelectorAll('.curr-symbol').forEach(s => s.textContent = symbol);
+
+      const principal = Math.max(0, parseFloat(amountEl.value) || 0);
+      const annualRatePct = Math.max(0, parseFloat(rateEl.value) || 0);
+      const periodsPerYear = parseInt(freqEl.value, 10) || 12;
+      const n = getTotalPeriods(periodsPerYear);
+
+      const periodicRate = (annualRatePct / 100) / periodsPerYear;
+      let installment = 0;
+
+      if (principal > 0) {
+        if (periodicRate === 0) {
+          installment = principal / n;
+        } else {
+          const factor = Math.pow(1 + periodicRate, n);
+          installment = principal * ((periodicRate * factor) / (factor - 1));
+        }
+      }
+
+      let balance = principal;
+      let totalInterest = 0;
+      const rows = [];
+
+      for (let i = 1; i <= n; i++) {
+        const interest = balance * periodicRate;
+        let principalPaid = installment - interest;
+        let payment = installment;
+
+        if (i === n || principalPaid > balance) {
+          principalPaid = balance;
+          payment = principalPaid + interest;
+        }
+
+        balance = Math.max(0, balance - principalPaid);
+        totalInterest += interest;
+
+        rows.push({
+          period: i,
+          payment,
+          principalPaid,
+          interest,
+          balance
+        });
+      }
+
+      const totalPayment = principal + totalInterest;
+      const freqText = freqEl.options[freqEl.selectedIndex].text.split(' ')[0];
+
+      document.getElementById('freqLabel').textContent = freqText;
+      document.getElementById('installmentAmount').textContent = formatMoney(installment);
+      document.getElementById('totalPeriodsSub').textContent = `${n} ${n === 1 ? 'cuota' : 'cuotas'} en total`;
+      document.getElementById('totalInterest').textContent = formatMoney(totalInterest);
+      document.getElementById('totalPayment').textContent = formatMoney(totalPayment);
+
+      renderTable(rows);
+    }
+
+    function renderTable(rows) {
+      const visibleRows = showAllRows ? rows : rows.slice(0, 12);
+      tbody.innerHTML = visibleRows.map(r => `
+        <tr>
+          <td>${r.period}</td>
+          <td>${formatMoney(r.payment)}</td>
+          <td>${formatMoney(r.principalPaid)}</td>
+          <td>${formatMoney(r.interest)}</td>
+          <td>${formatMoney(r.balance)}</td>
+        </tr>
+      `).join('');
+
+      if (rows.length > 12) {
+        toggleRowsBtn.style.display = 'inline-block';
+        toggleRowsBtn.textContent = showAllRows
+          ? 'Mostrar solo primeras 12 cuotas'
+          : `Mostrar todas las cuotas (${rows.length})`;
+      } else {
+        toggleRowsBtn.style.display = 'none';
+      }
+    }
+
+    els.forEach(el => el.addEventListener('input', () => {
+      showAllRows = false;
+      calculate();
+    }));
+
+    toggleRowsBtn.addEventListener('click', () => {
+      showAllRows = !showAllRows;
+      calculate();
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const text = [
+        `💳 RESUMEN DE CUOTAS Y AMORTIZACIÓN`,
+        `• Cuota estimada (${document.getElementById('freqLabel').textContent}): ${document.getElementById('installmentAmount').textContent}`,
+        `• Plazo: ${document.getElementById('totalPeriodsSub').textContent}`,
+        `• Intereses totales: ${document.getElementById('totalInterest').textContent}`,
+        `• Total a pagar: ${document.getElementById('totalPayment').textContent}`,
+        `---`,
+        `Simulado gratis en VolpSound`
+      ].join('\n');
+
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('copyFeedback').classList.add('visible');
+      });
+    });
+
+    calculate();
+  </script>
+</body>
+</html>

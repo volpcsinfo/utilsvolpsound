@@ -1,63 +1,255 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://volpcsinfo.github.io/utilsvolpsound/calculadora-cuotas.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/freelance-hourly-rate-calculator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/freelance-hourly-rate-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-precio-hora.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/freelance-hourly-rate-calculator.html"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://volpcsinfo.github.io/utilsvolpsound/calculadora-habitos.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-precio-hora.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/freelance-hourly-rate-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-precio-hora.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/freelance-hourly-rate-calculator.html"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://volpcsinfo.github.io/utilsvolpsound/calculadora-precio-hora.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/loan-installment-calculator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/loan-installment-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-cuotas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/loan-installment-calculator.html"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://volpcsinfo.github.io/utilsvolpsound/contador-formateador-redes.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-cuotas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/loan-installment-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-cuotas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/loan-installment-calculator.html"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://volpcsinfo.github.io/utilsvolpsound/cotizador-recibo.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/quote-receipt-generator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/quote-receipt-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-recibo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/quote-receipt-generator.html"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://volpcsinfo.github.io/utilsvolpsound/formateador-json-utm.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-recibo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/quote-receipt-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-recibo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/quote-receipt-generator.html"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://volpcsinfo.github.io/utilsvolpsound/generador-hooks-guion.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-hooks-guion.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://volpcsinfo.github.io/utilsvolpsound/generador-portadas.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/generador-hooks-guion.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-hooks-guion.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://volpcsinfo.github.io/utilsvolpsound/generador-tonos.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/cover-thumbnail-maker.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/cover-thumbnail-maker.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-portadas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/cover-thumbnail-maker.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/generador-portadas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/cover-thumbnail-maker.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-portadas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/cover-thumbnail-maker.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/habit-goal-calculator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/habit-goal-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-habitos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/habit-goal-calculator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-habitos.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/habit-goal-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-habitos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/habit-goal-calculator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/online-tone-generator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/online-tone-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-tonos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/online-tone-generator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/generador-tonos.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/online-tone-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-tonos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/online-tone-generator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/focus-timer.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/focus-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/temporizador-enfoque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/focus-timer.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/temporizador-enfoque.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/focus-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/temporizador-enfoque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/focus-timer.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/json-formatter-utm-builder.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/json-formatter-utm-builder.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/formateador-json-utm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/json-formatter-utm-builder.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/formateador-json-utm.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/json-formatter-utm-builder.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/formateador-json-utm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/json-formatter-utm-builder.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/remove-duplicates-list-cleaner.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/remove-duplicates-list-cleaner.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/limpiador-listas-csv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/remove-duplicates-list-cleaner.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/limpiador-listas-csv.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/remove-duplicates-list-cleaner.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/limpiador-listas-csv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/remove-duplicates-list-cleaner.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-ganancia-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-ganancia-ec.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-ganancia-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/whatsapp-quote-generator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/whatsapp-quote-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-whatsapp-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/whatsapp-quote-generator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-whatsapp-ec.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/whatsapp-quote-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-whatsapp-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/whatsapp-quote-generator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/change-discount-promo-calculator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/change-discount-promo-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-vuelto-promos-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/change-discount-promo-calculator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-vuelto-promos-ec.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/change-discount-promo-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-vuelto-promos-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/change-discount-promo-calculator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-promedio-examen-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-promedio-examen-ec.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-promedio-examen-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/study-planner-exam-review.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/study-planner-exam-review.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/organizador-estudio-repaso-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/study-planner-exam-review.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/organizador-estudio-repaso-ec.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/study-planner-exam-review.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/organizador-estudio-repaso-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/study-planner-exam-review.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/application-requirements-checklist.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/application-requirements-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/checklist-tramites-postulacion-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/application-requirements-checklist.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/checklist-tramites-postulacion-ec.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/application-requirements-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/checklist-tramites-postulacion-ec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/application-requirements-checklist.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://volpcsinfo.github.io/utilsvolpsound/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/"/>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://volpcsinfo.github.io/utilsvolpsound/limpiador-listas-csv.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://volpcsinfo.github.io/utilsvolpsound/temporizador-enfoque.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://volpcsinfo.github.io/utilsvolpsound/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/"/>
     <priority>0.8</priority>
   </url>
 </urlset>
