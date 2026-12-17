@@ -6,8 +6,14 @@
     youtube: 'https://youtube.com/@volpsound?sub_confirmation=1',
     android: 'https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp',
     apple: 'https://music.apple.com/es/artist/volpsound/1885946987',
-    gumroad: 'https://volpsound.gumroad.com/'
+    gumroad: 'https://volpsound.gumroad.com/',
+    sampler: 'https://volpsound.gumroad.com/l/free-sampler',
+    long: 'https://volpsound.gumroad.com/l/uoymaj',
+    loops: 'https://volpsound.gumroad.com/l/mlkgtv',
+    color: 'https://volpsound.gumroad.com/l/wnuwyt',
+    notch: 'https://volpsound.gumroad.com/l/oxpgry'
   };
+  var TRACKED_KEYS = ['gumroad', 'sampler', 'long', 'loops', 'color', 'notch', 'web'];
 
   var SUPPORTED_LANGS = [
     { code: 'es', label: 'Español', native: 'Español' },
@@ -117,12 +123,17 @@
       'tool.checklist.title': 'Checklist de Requisitos y Postulaciones',
       'tool.checklist.desc': 'Organiza documentos y fechas límite de tu matrícula, beca o trámite en una lista editable.',
       'eco.title': '🎧 Ecosistema VolpSound y App Android',
-      'eco.desc': 'Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube o lleva VolpTasks en tu dispositivo Android.',
+      'eco.desc': 'Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube, lleva VolpTasks en Android o empieza con el pack de muestra WAV gratis.',
       'eco.web': 'Web VolpSound',
       'eco.youtube': 'YouTube',
       'eco.android': 'App Android',
       'eco.apple': 'Apple Music',
       'eco.gumroad': 'Tienda Gumroad',
+      'eco.sample': 'Pack de muestra WAV gratis',
+      'eco.pack.long': 'Pack WAV de 1h y 3h de ambiente y lluvia ($9)',
+      'eco.pack.loops': 'Pack WAV de loops ambientales ($5)',
+      'eco.pack.color': 'Pack WAV de ruidos de color en loops ($5)',
+      'eco.pack.notch': 'Pack WAV de notch acústico 4–12 kHz ($10)',
       'footer.createdBy': 'Una herramienta gratuita creada por',
       'common.open': 'Abrir herramienta →',
       'hub.badge': 'Suite Gratuita • Ecosistema VolpSound',
@@ -195,12 +206,17 @@
       'tool.checklist.title': 'Application Requirements Checklist',
       'tool.checklist.desc': 'Organize documents and deadlines for your enrollment, scholarship or paperwork in an editable list.',
       'eco.title': '🎧 VolpSound Ecosystem & Android App',
-      'eco.desc': 'Explore soundscapes, listen on Apple Music, subscribe on YouTube, or get VolpTasks on Android.',
+      'eco.desc': 'Explore soundscapes, listen on Apple Music, subscribe on YouTube, get VolpTasks on Android, or start with the free WAV sample pack.',
       'eco.web': 'VolpSound Web',
       'eco.youtube': 'YouTube',
       'eco.android': 'Android App',
       'eco.apple': 'Apple Music',
       'eco.gumroad': 'Gumroad Store',
+      'eco.sample': 'Free WAV sample pack',
+      'eco.pack.long': '1h & 3h ambient & rain WAV pack ($9)',
+      'eco.pack.loops': 'Seamless ambient loops WAV pack ($5)',
+      'eco.pack.color': 'Color noise 60s loops WAV pack ($5)',
+      'eco.pack.notch': '4–12 kHz acoustic notch WAV pack ($10)',
       'footer.createdBy': 'Free tool created by',
       'common.open': 'Open tool →',
       'hub.badge': 'Free Suite • VolpSound Ecosystem',
@@ -645,11 +661,12 @@
   function buildLink(key, el) {
     var url = VOLPSOUND_LINKS[key];
     if (!url) return '';
-    if (key === 'gumroad' || key === 'web') {
+    if (TRACKED_KEYS.indexOf(key) !== -1) {
       var page = (document.body && document.body.getAttribute('data-page')) || 'page';
+      var medium = (el && el.getAttribute('data-utm-content')) || 'link';
       url += (url.indexOf('?') === -1 ? '?' : '&') +
-        'utm_source=volpsound-tools&utm_medium=referral&utm_campaign=' + encodeURIComponent(page) +
-        ((el && el.getAttribute('data-utm-content')) ? '&utm_content=' + encodeURIComponent(el.getAttribute('data-utm-content')) : '');
+        'utm_source=utils&utm_medium=' + encodeURIComponent(medium) +
+        '&utm_campaign=' + encodeURIComponent(page + '_' + SITE_LANG);
     }
     return url;
   }
@@ -807,6 +824,7 @@
     var panelStore = document.createElement('a');
     panelStore.className = 'volp-panel-store';
     panelStore.setAttribute('data-volpsound-link', 'gumroad');
+    panelStore.setAttribute('data-utm-content', 'menu');
     panelStore.href = VOLPSOUND_LINKS.gumroad;
     panelStore.target = '_blank';
     panelStore.rel = 'noopener';
@@ -853,12 +871,13 @@
 
     var store = document.createElement('a');
     store.className = 'volp-store-btn';
-    store.setAttribute('data-volpsound-link', 'gumroad');
+    store.setAttribute('data-volpsound-link', 'sampler');
+    store.setAttribute('data-utm-content', 'header');
     store.setAttribute('aria-label', 'Gumroad');
-    store.href = VOLPSOUND_LINKS.gumroad;
+    store.href = VOLPSOUND_LINKS.sampler;
     store.target = '_blank';
     store.rel = 'noopener';
-    store.innerHTML = '<span aria-hidden="true">🛍️</span><span class="volp-store-text" data-i18n="eco.gumroad">Tienda Gumroad</span>';
+    store.innerHTML = '<span aria-hidden="true">🎁</span><span class="volp-store-text" data-i18n="eco.sample">Pack de muestra WAV gratis</span>';
 
     var right = document.createElement('div');
     right.className = 'volp-right';
@@ -905,7 +924,8 @@
         '<a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" data-i18n="eco.youtube">YouTube</a>' +
         '<a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" data-i18n="eco.android">App Android</a>' +
         '<a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" data-i18n="eco.apple">Apple Music</a>' +
-        '<a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" data-i18n="eco.gumroad">Tienda Gumroad</a>';
+        '<a data-volpsound-link="sampler" data-utm-content="footer" href="https://volpsound.gumroad.com/l/free-sampler" target="_blank" rel="noopener" data-i18n="eco.sample">Pack de muestra WAV gratis</a>' +
+        '<a data-volpsound-link="gumroad" data-utm-content="footer" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" data-i18n="eco.gumroad">Tienda Gumroad</a>';
       footer.appendChild(nav);
     });
   }

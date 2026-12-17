@@ -1,28 +1,50 @@
 #!/usr/bin/env python3
-"""Genera canonical estático, sitemap.xml y robots.txt para el sitio.
-Uso:  python3 generar-seo.py https://USUARIO.github.io/REPOSITORIO/
-Se puede ejecutar varias veces (es idempotente)."""
-import re, sys, glob, os
+"""Regenera sitemap.xml y robots.txt a partir de las páginas reales (raíz EN + carpeta es/).
+
+Uso:  python3 generar-seo.py [https://USUARIO.github.io/REPOSITORIO/]
+
+- NO modifica ninguna página: lee el <link rel="canonical"> y los <link rel="alternate" hreflang>
+  de cada archivo, así que el sitemap siempre coincide con lo que Google verá.
+- Omite 404, google*.html, páginas con noindex y las redirecciones (meta refresh).
+- Es idempotente: puedes ejecutarlo cuantas veces quieras.
+"""
+import glob
+import os
+import re
+import sys
 from datetime import date
 
-if len(sys.argv) != 2 or not sys.argv[1].startswith('http'):
-    sys.exit('Uso: python3 generar-seo.py https://USUARIO.github.io/REPOSITORIO/')
-base = sys.argv[1].rstrip('/') + '/'
+base = (sys.argv[1] if len(sys.argv) > 1 else 'https://volpcsinfo.github.io/utilsvolpsound/').rstrip('/') + '/'
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-pages = sorted(f for f in glob.glob('*.html') if f != '404.html')
-for f in pages:
+
+files = sorted(glob.glob('*.html')) + sorted(glob.glob('es/*.html'))
+entries = []
+for f in files:
+    name = os.path.basename(f)
+    if name == '404.html' or name.startswith('google'):
+        continue
     s = open(f, encoding='utf8').read()
-    url = base if f == 'index.html' else base + f
-    s = re.sub(r'\s*<link rel="canonical"[^>]*>', '', s)
-    s = re.sub(r'\s*<meta property="og:url"[^>]*>', '', s)
-    tags = f'  <link rel="canonical" href="{url}" />\n  <meta property="og:url" content="{url}" />\n'
-    s = s.replace('</head>', tags + '</head>', 1)
-    open(f, 'w', encoding='utf8').write(s)
+    if 'http-equiv="refresh"' in s or re.search(r'<meta[^>]+name="robots"[^>]+noindex', s):
+        continue
+    can = re.search(r'<link rel="canonical" href="([^"]+)"', s)
+    if not can:
+        print('AVISO: sin canonical ->', f)
+        continue
+    alts = re.findall(r'<link rel="alternate" hreflang="([\w-]+)" href="([^"]+)"', s)
+    entries.append((can.group(1), alts, f))
+
 today = date.today().isoformat()
-urls = ''.join(
-    f'  <url>\n    <loc>{base if f == "index.html" else base + f}</loc>\n    <lastmod>{today}</lastmod>\n'
-    f'    <priority>{"1.0" if f == "index.html" else "0.8"}</priority>\n  </url>\n' for f in pages)
-open('sitemap.xml', 'w', encoding='utf8').write(
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+out = ['<?xml version="1.0" encoding="UTF-8"?>',
+       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+for loc, alts, f in entries:
+    out.append('  <url>')
+    out.append(f'    <loc>{loc}</loc>')
+    for lang, href in alts:
+        out.append(f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{href}"/>')
+    out.append(f'    <lastmod>{today}</lastmod>')
+    out.append(f'    <priority>{"1.0" if loc == base else "0.8"}</priority>')
+    out.append('  </url>')
+out.append('</urlset>')
+open('sitemap.xml', 'w', encoding='utf8').write('\n'.join(out) + '\n')
 open('robots.txt', 'w', encoding='utf8').write(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
-print(f'OK: {len(pages)} páginas con canonical, sitemap.xml y robots.txt para {base}')
+print(f'OK: {len(entries)} URLs en sitemap.xml y robots.txt para {base}')
