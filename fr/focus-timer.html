@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-site-lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minuteur de Concentration — VolpSound</title>
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/fr/focus-timer.html" />
+  <meta name="description" content="Minuteur de Concentration — VolpSound — Blocs de travail et pauses structurés avec alertes sonores douces." />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/focus-timer.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/temporizador-enfoque.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/focus-timer.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/focus-timer.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/focus-timer.html" />
+  <link rel="alternate" hreflang="pt" href="https://volpcsinfo.github.io/utilsvolpsound/pt/focus-timer.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/focus-timer.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/focus-timer.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/focus-timer.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/focus-timer.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/focus-timer.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/focus-timer.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/focus-timer.html" />
+  <link rel="alternate" hreflang="el" href="https://volpcsinfo.github.io/utilsvolpsound/el/focus-timer.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/focus-timer.html" />
+  <link rel="alternate" hreflang="sv" href="https://volpcsinfo.github.io/utilsvolpsound/sv/focus-timer.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/focus-timer.html" />
+  <style>
+    :root { --bg:#0f1115; --surface:#181b22; --border:#2b3140; --text:#f1f5f9; --muted:#94a3b8; --accent:#6366f1; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.55; padding:2rem 1.25rem 5rem; }
+    .wrap { max-width:760px; margin:0 auto; }
+    nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:0.75rem; }
+    nav a { color:#a5b4fc; text-decoration:none; font-weight:600; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.75rem; text-align:center; }
+    .digits { font-size:3.5rem; font-weight:800; margin:1rem 0; font-variant-numeric:tabular-nums; color:#38bdf8; }
+    button { padding:0.65rem 1.2rem; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-weight:700; cursor:pointer; margin:0 0.25rem; }
+    button.go { background:var(--accent); border-color:transparent; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="./index.html">← Utilitaires Web VolpSound</a>
+      <div><select aria-label="Language" onchange="if(this.value)location.href=this.value" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:6px 10px;"><option value="../index.html">EN</option><option value="../es/index.html">ES</option><option value="../de/index.html">DE</option><option value="../fr/index.html" selected>FR</option><option value="../it/index.html">IT</option><option value="../pt/index.html">PT</option><option value="../ja/index.html">JA</option><option value="../ko/index.html">KO</option><option value="../zh/index.html">ZH</option><option value="../ru/index.html">RU</option><option value="../ar/index.html">AR</option><option value="../hi/index.html">HI</option><option value="../tr/index.html">TR</option><option value="../el/index.html">EL</option><option value="../nl/index.html">NL</option><option value="../sv/index.html">SV</option></select></div>
+    </nav>
+    <div class="panel">
+      <h1>Minuteur de Concentration</h1>
+      <p style="color:var(--muted);margin-top:0.35rem;">Blocs de travail et pauses structurés avec alertes sonores douces.</p>
+      <div class="digits" id="dig">25:00</div>
+      <div>
+        <button type="button" class="go" id="sp">Start / Pause</button>
+        <button type="button" id="rs">Reset</button>
+      </div>
+    </div>
+    <!-- Contextual CTA below Focus Timer -->
+    <section id="volp-bridge-cta" style="margin:1.75rem 0;padding:1.4rem;border-radius:14px;background:linear-gradient(135deg,#1e1b4b 0%,#0f172a 100%);border:1px solid rgba(99,102,241,0.45);box-shadow:0 10px 28px rgba(0,0,0,0.3);">
+      <span style="display:inline-block;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#38bdf8;margin-bottom:0.4rem;">Plus de concentration</span>
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:0 0 0.45rem 0;">Boostez vos blocs de concentration</h2>
+      <p style="font-size:0.92rem;color:#cbd5e1;margin:0 0 1.1rem 0;max-width:65ch;">Masquage sonore sans publicité et visuels sombres à faible luminosité pour accompagner vos sessions de concentration.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+        <a data-smart-cta="primary" href="https://volpcsinfo.github.io/VolpSoundM/?utm_source=utils&utm_medium=focus_bridge&utm_campaign=focus_fr" target="_blank" rel="noopener" style="display:inline-block;padding:0.65rem 1.15rem;border-radius:9px;background:#38bdf8;color:#0f172a;font-weight:700;text-decoration:none;font-size:0.92rem;">Essayer VolpSound</a>
+        <a href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" style="display:inline-block;padding:0.65rem 1rem;border-radius:9px;color:#94a3b8;text-decoration:none;font-size:0.88rem;font-weight:600;">YouTube →</a>
+      </div>
+    </section>
+
+
+  </div>
+  <script>
+    (function(){
+      var s=1500, t=null, d=document.getElementById('dig');
+      function r(){ d.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+      document.getElementById('sp').addEventListener('click', function(){
+        if(t){ clearInterval(t); t=null; } else { t=setInterval(function(){ if(s>0){s--;r();} else {clearInterval(t);t=null;} },1000); }
+      });
+      document.getElementById('rs').addEventListener('click', function(){ clearInterval(t); t=null; s=1500; r(); });
+    })();
+  </script>
+  <script src="../volp-suite.js"></script>
+</body>
+</html>

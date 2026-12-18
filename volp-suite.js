@@ -23,15 +23,15 @@
     { code: 'it', label: 'Italiano', native: 'Italiano' },
     { code: 'pt', label: 'Português', native: 'Português' },
     { code: 'nl', label: 'Nederlands', native: 'Nederlands' },
+    { code: 'sv', label: 'Svenska', native: 'Svenska' },
     { code: 'tr', label: 'Türkçe', native: 'Türkçe' },
     { code: 'ru', label: 'Русский', native: 'Русский' },
-    { code: 'ko', label: '한국어', native: '한국어' },
-    { code: 'ja', label: '日本語', native: '日本語' },
-    { code: 'pl', label: 'Polski', native: 'Polski' },
-    { code: 'nl-BE', label: 'België (NL)', native: 'België' },
     { code: 'el', label: 'Ελληνικά', native: 'Ελληνικά' },
-    { code: 'de-CH', label: 'Schweiz (DE)', native: 'Schweiz' },
-    { code: 'ar', label: 'العربية', native: 'العربية' }
+    { code: 'ar', label: 'العربية', native: 'العربية' },
+    { code: 'hi', label: 'हिन्दी', native: 'हिन्दी' },
+    { code: 'zh', label: '中文', native: '中文' },
+    { code: 'ja', label: '日本語', native: '日本語' },
+    { code: 'ko', label: '한국어', native: '한국어' }
   ];
 
   var SITE_LANG = document.documentElement.getAttribute('data-site-lang') || 'es';
@@ -123,7 +123,7 @@
       'tool.checklist.title': 'Checklist de Requisitos y Postulaciones',
       'tool.checklist.desc': 'Organiza documentos y fechas límite de tu matrícula, beca o trámite en una lista editable.',
       'eco.title': '🎧 Ecosistema VolpSound y App Android',
-      'eco.desc': 'Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube, lleva VolpTasks en Android o empieza con el pack de muestra WAV gratis.',
+      'eco.desc': 'Explora paisajes sonoros, escucha en Apple Music, suscríbete en YouTube, lleva VolpSound: Notch y Ambiente en Android o empieza con el pack de muestra WAV gratis.',
       'eco.web': 'Web VolpSound',
       'eco.youtube': 'YouTube',
       'eco.android': 'App Android',
@@ -206,7 +206,7 @@
       'tool.checklist.title': 'Application Requirements Checklist',
       'tool.checklist.desc': 'Organize documents and deadlines for your enrollment, scholarship or paperwork in an editable list.',
       'eco.title': '🎧 VolpSound Ecosystem & Android App',
-      'eco.desc': 'Explore soundscapes, listen on Apple Music, subscribe on YouTube, get VolpTasks on Android, or start with the free WAV sample pack.',
+      'eco.desc': 'Explore soundscapes, listen on Apple Music, subscribe on YouTube, get VolpSound: Acoustic Notch on Android, or start with the free WAV sample pack.',
       'eco.web': 'VolpSound Web',
       'eco.youtube': 'YouTube',
       'eco.android': 'Android App',
@@ -244,7 +244,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Listen / CSV',
       'eco.title': '🎧 VolpSound Ökosystem & Android-App',
-      'eco.desc': 'Entdecke Klangwelten, höre auf Apple Music, abonniere auf YouTube oder lade VolpTasks für Android.',
+      'eco.desc': 'Entdecke Klangwelten, höre auf Apple Music, abonniere auf YouTube oder lade VolpSound: Acoustic Notch für Android.',
       'eco.web': 'VolpSound Web',
       'eco.youtube': 'YouTube',
       'eco.android': 'Android-App',
@@ -272,7 +272,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Listes / CSV',
       'eco.title': '🎧 Écosystème VolpSound & App Android',
-      'eco.desc': 'Explorez les paysages sonores, écoutez sur Apple Music, suivez sur YouTube ou installez VolpTasks sur Android.',
+      'eco.desc': 'Explorez les paysages sonores, écoutez sur Apple Music, suivez sur YouTube ou installez VolpSound: Acoustic Notch sur Android.',
       'eco.web': 'Site VolpSound',
       'eco.youtube': 'YouTube',
       'eco.android': 'App Android',
@@ -300,7 +300,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Liste / CSV',
       'eco.title': '🎧 Ecosistema VolpSound & App Android',
-      'eco.desc': 'Scopri paesaggi sonori, ascolta su Apple Music, iscriviti su YouTube o scarica VolpTasks per Android.',
+      'eco.desc': 'Scopri paesaggi sonori, ascolta su Apple Music, iscriviti su YouTube o scarica VolpSound: Acoustic Notch per Android.',
       'eco.web': 'Sito VolpSound',
       'eco.youtube': 'YouTube',
       'eco.android': 'App Android',
@@ -328,7 +328,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Listas / CSV',
       'eco.title': '🎧 Ecossistema VolpSound & App Android',
-      'eco.desc': 'Explore paisagens sonoras, ouça no Apple Music, inscreva-se no YouTube ou baixe o VolpTasks no Android.',
+      'eco.desc': 'Explore paisagens sonoras, ouça no Apple Music, inscreva-se no YouTube ou baixe o VolpSound: Acoustic Notch no Android.',
       'eco.web': 'Site VolpSound',
       'eco.youtube': 'YouTube',
       'eco.android': 'App Android',
@@ -356,7 +356,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Lijsten / CSV',
       'eco.title': '🎧 VolpSound Ecosysteem & Android-App',
-      'eco.desc': 'Ontdek klanklandschappen, luister op Apple Music, abonneer op YouTube of download VolpTasks voor Android.',
+      'eco.desc': 'Ontdek klanklandschappen, luister op Apple Music, abonneer op YouTube of download VolpSound: Acoustic Notch voor Android.',
       'eco.web': 'VolpSound Web',
       'eco.youtube': 'YouTube',
       'eco.android': 'Android-App',
@@ -384,7 +384,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Listeler / CSV',
       'eco.title': '🎧 VolpSound Ekosistemi ve Android Uygulaması',
-      'eco.desc': 'Ses manzaralarını keşfet, Apple Music’te dinle, YouTube’a abone ol veya Android’de VolpTasks’ı kullan.',
+      'eco.desc': 'Ses manzaralarını keşfet, Apple Music’te dinle, YouTube’a abone ol veya Android’de VolpSound: Acoustic Notch uygulamasını kullan.',
       'eco.web': 'VolpSound Web',
       'eco.youtube': 'YouTube',
       'eco.android': 'Android Uygulaması',
@@ -412,7 +412,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Списки / CSV',
       'eco.title': '🎧 Экосистема VolpSound и приложение Android',
-      'eco.desc': 'Слушайте звуковые среды, заходите в Apple Music, подписывайтесь на YouTube или скачайте VolpTasks для Android.',
+      'eco.desc': 'Слушайте звуковые среды, заходите в Apple Music, подписывайтесь на YouTube или скачайте VolpSound: Acoustic Notch для Android.',
       'eco.web': 'Сайт VolpSound',
       'eco.youtube': 'YouTube',
       'eco.android': 'Приложение Android',
@@ -440,7 +440,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': '목록 / CSV',
       'eco.title': '🎧 VolpSound 에코시스템 & Android 앱',
-      'eco.desc': '사운드스케이프를 탐색하고 Apple Music에서 듣거나 YouTube 구독 및 Android용 VolpTasks를 확인하세요.',
+      'eco.desc': '사운드스케이프를 탐색하고 Apple Music에서 듣거나 YouTube 구독 및 Android용 VolpSound: Acoustic Notch를 확인하세요.',
       'eco.web': 'VolpSound 웹',
       'eco.youtube': 'YouTube',
       'eco.android': 'Android 앱',
@@ -468,7 +468,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'リスト / CSV',
       'eco.title': '🎧 VolpSound エコシステム＆Androidアプリ',
-      'eco.desc': 'サウンドスケープの探索、Apple Musicでの再生、YouTube登録、Android向けVolpTasksをご確認ください。',
+      'eco.desc': 'サウンドスケープの探索、Apple Musicでの再生、YouTube登録、Android向けVolpSound: Acoustic Notchをご確認ください。',
       'eco.web': 'VolpSound Web',
       'eco.youtube': 'YouTube',
       'eco.android': 'Androidアプリ',
@@ -496,7 +496,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Listy / CSV',
       'eco.title': '🎧 Ekosystem VolpSound i aplikacja Android',
-      'eco.desc': 'Odkrywaj pejzaże dźwiękowe, słuchaj w Apple Music, subskrybuj YouTube lub pobierz VolpTasks na Androida.',
+      'eco.desc': 'Odkrywaj pejzaże dźwiękowe, słuchaj w Apple Music, subskrybuj YouTube lub pobierz VolpSound: Acoustic Notch na Androida.',
       'eco.web': 'Strona VolpSound',
       'eco.youtube': 'YouTube',
       'eco.android': 'Aplikacja Android',
@@ -524,7 +524,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Lijsten / CSV',
       'eco.title': '🎧 VolpSound Ecosysteem & Android-App',
-      'eco.desc': 'Ontdek klanklandschappen, luister op Apple Music, abonneer op YouTube of haal VolpTasks voor Android.',
+      'eco.desc': 'Ontdek klanklandschappen, luister op Apple Music, abonneer op YouTube of haal VolpSound: Acoustic Notch voor Android.',
       'eco.web': 'VolpSound Web',
       'eco.youtube': 'YouTube',
       'eco.android': 'Android-App',
@@ -552,7 +552,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Λίστες / CSV',
       'eco.title': '🎧 Οικοσύστημα VolpSound & Εφαρμογή Android',
-      'eco.desc': 'Εξερευνήστε ηχητικά τοπία, ακούστε στο Apple Music, εγγραφείτε στο YouTube ή κατεβάστε το VolpTasks για Android.',
+      'eco.desc': 'Εξερευνήστε ηχητικά τοπία, ακούστε στο Apple Music, εγγραφείτε στο YouTube ή κατεβάστε το VolpSound: Acoustic Notch για Android.',
       'eco.web': 'Ιστοσελίδα VolpSound',
       'eco.youtube': 'YouTube',
       'eco.android': 'Εφαρμογή Android',
@@ -580,7 +580,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'Listen / CSV',
       'eco.title': '🎧 VolpSound Ökosystem & Android-App',
-      'eco.desc': 'Entdecke Klangwelten, höre auf Apple Music, abonniere auf YouTube oder lade VolpTasks für Android.',
+      'eco.desc': 'Entdecke Klangwelten, höre auf Apple Music, abonniere auf YouTube oder lade VolpSound: Acoustic Notch für Android.',
       'eco.web': 'VolpSound Web',
       'eco.youtube': 'YouTube',
       'eco.android': 'Android-App',
@@ -608,7 +608,7 @@
       'nav.json': 'JSON / UTM',
       'nav.csv': 'قوائم / CSV',
       'eco.title': '🎧 منظومة VolpSound وتطبيق أندرويد',
-      'eco.desc': 'استكشف المقاطع الصوتية، استمع على Apple Music، اشترك في يوتيوب أو احصل على VolpTasks لأندرويد.',
+      'eco.desc': 'استكشف المقاطع الصوتية، استمع على Apple Music، اشترك في يوتيوب أو احصل على VolpSound: Acoustic Notch لأندرويد.',
       'eco.web': 'موقع VolpSound',
       'eco.youtube': 'يوتيوب',
       'eco.android': 'تطبيق أندرويد',
@@ -619,6 +619,90 @@
       'hub.title': 'جميع الأدوات في مكان واحد',
       'hub.subtitle': 'أدوات سريعة في المتصفح للمستقلين والتسعير والبيانات والتركيز وصناعة المحتوى.',
       'hub.search': 'ابحث عن أداة (مثل الأقساط، عرض السعر، السعر، CSV، JSON...)'
+    },
+    sv: {
+      "lang.label": "Språk",
+      "nav.hub": "Start",
+      "nav.tools": "Verktyg",
+      "nav.hourly": "Timpris",
+      "nav.installments": "Avbetalningar",
+      "nav.quote": "Offert / PDF",
+      "nav.hooks": "Hooks & manus",
+      "nav.covers": "PNG-omslag",
+      "nav.social": "Sociala texter",
+      "nav.habits": "Vanor",
+      "nav.tones": "Tongenerator",
+      "nav.focus": "Fokustimer",
+      "nav.json": "JSON / UTM",
+      "nav.csv": "Listor / CSV",
+      "eco.title": "🎧 VolpSound-ekosystem & Android-app",
+      "eco.desc": "Utforska ljudlandskap, lyssna på Apple Music, prenumerera på YouTube eller skaffa VolpSound: Acoustic Notch på Android.",
+      "eco.web": "VolpSound Webb",
+      "eco.youtube": "YouTube",
+      "eco.android": "Android-app",
+      "eco.apple": "Apple Music",
+      "eco.gumroad": "Gumroad-butik",
+      "footer.createdBy": "Ett gratisverktyg skapat av",
+      "common.open": "Öppna verktyget →",
+      "hub.title": "Alla verktyg på ett ställe",
+      "hub.subtitle": "Snabba webbverktyg för frilansare, kalkyler, data, fokus och innehåll.",
+      "hub.search": "Sök verktyg (t.ex. avbetalningar, offert, timpris, CSV, JSON...)"
+    },
+    hi: {
+      "lang.label": "भाषा",
+      "nav.hub": "होम",
+      "nav.tools": "टूल्स",
+      "nav.hourly": "प्रति घंटा दर",
+      "nav.installments": "किश्तें",
+      "nav.quote": "कोटेशन / PDF",
+      "nav.hooks": "हुक और स्क्रिप्ट",
+      "nav.covers": "PNG कवर",
+      "nav.social": "सोशल टेक्स्ट",
+      "nav.habits": "आदतें",
+      "nav.tones": "टोन जनरेटर",
+      "nav.focus": "फ़ोकस टाइमर",
+      "nav.json": "JSON / UTM",
+      "nav.csv": "सूची / CSV",
+      "eco.title": "🎧 VolpSound इकोसिस्टम और Android ऐप",
+      "eco.desc": "साउंडस्केप खोजें, Apple Music पर सुनें, YouTube पर सब्सक्राइब करें या Android पर VolpSound: Acoustic Notch पाएँ।",
+      "eco.web": "VolpSound वेब",
+      "eco.youtube": "YouTube",
+      "eco.android": "Android ऐप",
+      "eco.apple": "Apple Music",
+      "eco.gumroad": "Gumroad स्टोर",
+      "footer.createdBy": "द्वारा बनाया गया निःशुल्क टूल",
+      "common.open": "टूल खोलें →",
+      "hub.title": "सभी टूल एक ही जगह",
+      "hub.subtitle": "फ्रीलांसरों, गणना, डेटा, फ़ोकस और कंटेंट के लिए तेज़ ब्राउज़र टूल।",
+      "hub.search": "टूल खोजें (जैसे किश्तें, कोटेशन, प्रति घंटा दर, CSV, JSON...)"
+    },
+    zh: {
+      "lang.label": "语言",
+      "nav.hub": "首页",
+      "nav.tools": "工具",
+      "nav.hourly": "时薪",
+      "nav.installments": "分期",
+      "nav.quote": "报价 / PDF",
+      "nav.hooks": "开场钩子与脚本",
+      "nav.covers": "PNG 封面",
+      "nav.social": "社交文案",
+      "nav.habits": "习惯",
+      "nav.tones": "音调生成器",
+      "nav.focus": "专注计时器",
+      "nav.json": "JSON / UTM",
+      "nav.csv": "列表 / CSV",
+      "eco.title": "🎧 VolpSound 生态与 Android 应用",
+      "eco.desc": "探索声音景观，在 Apple Music 收听，订阅 YouTube，或在 Android 上获取 VolpSound: Acoustic Notch。",
+      "eco.web": "VolpSound 网站",
+      "eco.youtube": "YouTube",
+      "eco.android": "Android 应用",
+      "eco.apple": "Apple Music",
+      "eco.gumroad": "Gumroad 商店",
+      "footer.createdBy": "免费工具，创建者",
+      "common.open": "打开工具 →",
+      "hub.title": "所有工具，一站式",
+      "hub.subtitle": "适用于自由职业者、计算、数据、专注和内容创作的快速浏览器工具。",
+      "hub.search": "搜索工具（如分期、报价、时薪、CSV、JSON…）"
     }
   };
 
@@ -639,8 +723,9 @@
       if (!raw) continue;
       var lower = raw.toLowerCase();
 
-      if (lower === 'nl-be' || lower === 'wa-be') return 'nl-BE';
-      if (lower === 'de-ch' || lower === 'fr-ch' || lower === 'it-ch' || lower === 'rm-ch') return 'de-CH';
+      if (lower === 'nl-be' || lower === 'wa-be') return 'nl';
+      if (lower === 'de-ch') return 'de';
+      if (lower === 'zh-tw' || lower === 'zh-hk' || lower === 'zh-hans' || lower === 'zh-hant') return 'zh';
 
       var base = lower.split('-')[0];
       var match = SUPPORTED_LANGS.find(function (l) {
@@ -655,6 +740,8 @@
     var saved = null;
     try { saved = localStorage.getItem('volpsound_lang'); } catch (e) {}
     var pick = (saved && COMMON_TRANSLATIONS[saved]) ? saved : detectDeviceLanguage();
+    // Localized pages (de/, fr/, sv/...) always keep their own language; only the en/es roots follow the device language.
+    if (SITE_LANG !== 'en' && SITE_LANG !== 'es') return SITE_LANG;
     return (pick === 'en' || pick === 'es') ? SITE_LANG : pick;
   }
 
@@ -698,8 +785,11 @@
     var dict = COMMON_TRANSLATIONS[code];
     var esDict = COMMON_TRANSLATIONS[SITE_LANG] || COMMON_TRANSLATIONS.es;
 
-    document.documentElement.lang = code;
-    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    // Keep the page's real language/direction for crawlers and screen readers; only the UI chrome is translated.
+    if (code === SITE_LANG) {
+      document.documentElement.lang = code;
+      document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    }
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
@@ -854,6 +944,11 @@
     langSelect.addEventListener('change', function () {
       var v = langSelect.value;
       try { localStorage.setItem('volpsound_lang', v); } catch (e) {}
+      var alt = document.querySelector('link[rel="alternate"][hreflang="' + v + '"]');
+      if (alt && alt.href && alt.href.split('#')[0] !== location.href.split('#')[0].split('?')[0]) {
+        location.href = alt.href;
+        return;
+      }
       var isHome = pageFile() === 'index.html';
       if (v === 'es' && SITE_LANG === 'en') {
         location.href = 'es/' + (isHome ? '' : esFile(pageFile()));
@@ -959,4 +1054,56 @@
   ensureGumroadButtons();
   applyLinks();
   applyLanguage(getSavedOrDetectedLanguage());
+})();
+
+
+// VolpSound Smart CTA routing.
+// Android -> Google Play (with UTM referrer). iOS / desktop keep the static Gumroad + Apple Music buttons.
+// Only elements marked data-smart-cta are touched (tone generator and focus timer bridges): no floating bar,
+// so creator and calculator tools are never interrupted. Labels are localized for all 16 site languages.
+(function initSmartCTARouting() {
+  var LBL = {"en": ["Get on Google Play", "Offline Pack (Gumroad)"], "es": ["Descargar en Google Play", "Pack Offline (Gumroad)"], "de": ["Bei Google Play laden", "Offline-Pack (Gumroad)"], "fr": ["Télécharger sur Google Play", "Pack hors ligne (Gumroad)"], "it": ["Scarica su Google Play", "Pack offline (Gumroad)"], "pt": ["Baixar no Google Play", "Pacote offline (Gumroad)"], "nl": ["Downloaden op Google Play", "Offline pakket (Gumroad)"], "tr": ["Google Play’den indir", "Çevrimdışı paket (Gumroad)"], "ru": ["Скачать в Google Play", "Офлайн-пакет (Gumroad)"], "ko": ["Google Play에서 받기", "오프라인 팩 (Gumroad)"], "ja": ["Google Playで入手", "オフラインパック (Gumroad)"], "el": ["Λήψη στο Google Play", "Πακέτο Offline (Gumroad)"], "ar": ["احصل عليه من Google Play", "حزمة أوفلاين (Gumroad)"], "zh": ["在 Google Play 下载", "离线包 (Gumroad)"], "hi": ["Google Play पर पाएं", "ऑफ़लाइन पैक (Gumroad)"], "sv": ["Hämta på Google Play", "Offlinepaket (Gumroad)"]};
+  var ua = (navigator.userAgent || navigator.vendor || window.opera || "").toLowerCase();
+  var isAndroid = /android/i.test(ua);
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var root = document.documentElement;
+  var lang = (root.getAttribute("data-site-lang") || root.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+  var L = LBL[lang] || LBL.en;
+
+  var playBase = "https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp";
+  var page = (document.body && document.body.getAttribute("data-page")) || "page";
+  var referrer = encodeURIComponent("utm_source=utils&utm_medium=web&utm_campaign=smart_cta_" + page + "_" + lang);
+  var playUrl = playBase + "&referrer=" + referrer;
+  var gumroadUrl = "https://volpsound.gumroad.com/?utm_source=utils&utm_medium=web&utm_campaign=smart_cta_" + page + "_" + lang;
+  var appleUrl = "https://music.apple.com/es/artist/volpsound/1885946987";
+  var youtubeUrl = "https://youtube.com/@volpsound?sub_confirmation=1";
+
+  window.VOLPSOUND_SMART_CTA = {
+    device: isAndroid ? "android" : (isIOS ? "ios" : "desktop"),
+    primaryUrl: isAndroid ? playUrl : gumroadUrl,
+    secondaryUrl: isAndroid ? gumroadUrl : appleUrl,
+    youtubeUrl: youtubeUrl, playUrl: playUrl, gumroadUrl: gumroadUrl, appleUrl: appleUrl
+  };
+
+  function applyToDOM() {
+    // Tag every Play link with the UTM referrer so installs can be attributed.
+    document.querySelectorAll('a[href*="play.google.com/store/apps/details?id=com.volpcs.volptasksapp"]').forEach(function (a) {
+      if (a.href.indexOf("referrer=") === -1) a.href = playUrl;
+    });
+    if (!isAndroid) return; // static markup already holds the right desktop / iOS buttons
+    document.querySelectorAll("[data-smart-cta='primary']").forEach(function (el) {
+      el.setAttribute("href", playUrl);
+      el.textContent = L[0];
+    });
+    document.querySelectorAll("[data-smart-cta='secondary']").forEach(function (el) {
+      el.setAttribute("href", gumroadUrl);
+      el.textContent = L[1];
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyToDOM);
+  } else {
+    applyToDOM();
+  }
 })();

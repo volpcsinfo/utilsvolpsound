@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr" data-site-lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generatore di Toni Online — VolpSound</title>
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/it/online-tone-generator.html" />
+  <meta name="description" content="Generatore di Toni Online — VolpSound — Genera frequenze esatte (20 Hz – 20 kHz) direttamente nel browser." />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/online-tone-generator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-tonos.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/online-tone-generator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/online-tone-generator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/online-tone-generator.html" />
+  <link rel="alternate" hreflang="pt" href="https://volpcsinfo.github.io/utilsvolpsound/pt/online-tone-generator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/online-tone-generator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/online-tone-generator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/online-tone-generator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/online-tone-generator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/online-tone-generator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/online-tone-generator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/online-tone-generator.html" />
+  <link rel="alternate" hreflang="el" href="https://volpcsinfo.github.io/utilsvolpsound/el/online-tone-generator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/online-tone-generator.html" />
+  <link rel="alternate" hreflang="sv" href="https://volpcsinfo.github.io/utilsvolpsound/sv/online-tone-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/online-tone-generator.html" />
+  <style>
+    :root { --bg:#0f1115; --surface:#181b22; --border:#2b3140; --text:#f1f5f9; --muted:#94a3b8; --accent:#6366f1; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.55; padding:2rem 1.25rem 5rem; }
+    .wrap { max-width:760px; margin:0 auto; }
+    nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:0.75rem; }
+    nav a { color:#a5b4fc; text-decoration:none; font-weight:600; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.5rem; }
+    h1 { font-size:1.6rem; margin-bottom:0.35rem; }
+    .sub { color:var(--muted); font-size:0.92rem; margin-bottom:1.25rem; }
+    .freq { font-size:2.1rem; font-weight:800; color:#38bdf8; margin-bottom:0.5rem; }
+    input[type=range] { width:100%; accent-color:var(--accent); margin:0.6rem 0 1rem; }
+    .row { display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; }
+    select, button { padding:0.6rem 1rem; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-weight:600; cursor:pointer; }
+    button.play { background:var(--accent); border-color:transparent; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="./index.html">← Utilità Web VolpSound</a>
+      <div><select aria-label="Language" onchange="if(this.value)location.href=this.value" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:6px 10px;"><option value="../index.html">EN</option><option value="../es/index.html">ES</option><option value="../de/index.html">DE</option><option value="../fr/index.html">FR</option><option value="../it/index.html" selected>IT</option><option value="../pt/index.html">PT</option><option value="../ja/index.html">JA</option><option value="../ko/index.html">KO</option><option value="../zh/index.html">ZH</option><option value="../ru/index.html">RU</option><option value="../ar/index.html">AR</option><option value="../hi/index.html">HI</option><option value="../tr/index.html">TR</option><option value="../el/index.html">EL</option><option value="../nl/index.html">NL</option><option value="../sv/index.html">SV</option></select></div>
+    </nav>
+    <div class="panel">
+      <h1>Generatore di Toni Online</h1>
+      <p class="sub">Genera frequenze esatte (20 Hz – 20 kHz) direttamente nel browser.</p>
+      <div class="freq"><span id="fVal">440</span> Hz</div>
+      <input type="range" id="fSlider" min="20" max="20000" value="440" />
+      <div class="row">
+        <select id="wType">
+          <option value="sine">Sine</option>
+          <option value="triangle">Triangle</option>
+          <option value="sawtooth">Sawtooth</option>
+          <option value="square">Square</option>
+        </select>
+        <button type="button" class="play" id="tBtn">Play / Stop</button>
+      </div>
+      <p class="volp-safe-note" style="margin:0.75rem 0 0;font-size:0.82rem;color:#94a3b8;">🎧 Mantieni il volume basso e confortevole. Interrompi se avverti fastidio.</p>
+    </div>
+
+    
+    <!-- Contextual CTA below Tone Generator player -->
+    <section id="volp-bridge-cta" style="margin:1.75rem 0;padding:1.4rem;border-radius:14px;background:linear-gradient(135deg,#1e1b4b 0%,#0f172a 100%);border:1px solid rgba(99,102,241,0.45);box-shadow:0 10px 28px rgba(0,0,0,0.3);">
+      <span style="display:inline-block;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#38bdf8;margin-bottom:0.4rem;">Passo Consigliato</span>
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:0 0 0.45rem 0;">Usa il Filtro Notch Acustico Offline</h2>
+      <p style="font-size:0.92rem;color:#cbd5e1;margin:0 0 1.1rem 0;max-width:65ch;">Riproduzione in background, profili Q personalizzati e mascheramento sonoro sicuro.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+        <a data-smart-cta="primary" href="https://volpsound.gumroad.com/?utm_source=utils_tone_bridge&utm_medium=web&utm_campaign=smart_cta" target="_blank" rel="noopener" style="display:inline-block;padding:0.65rem 1.15rem;border-radius:9px;background:#38bdf8;color:#0f172a;font-weight:700;text-decoration:none;font-size:0.92rem;">Pack Offline / Desktop (Gumroad)</a>
+        <a data-smart-cta="secondary" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" style="display:inline-block;padding:0.65rem 1.1rem;border-radius:9px;background:rgba(255,255,255,0.08);color:#f8fafc;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,0.2);font-size:0.92rem;">Ascolta su Apple Music</a>
+        <a href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" style="display:inline-block;padding:0.65rem 1rem;border-radius:9px;color:#94a3b8;text-decoration:none;font-size:0.88rem;font-weight:600;">YouTube →</a>
+      </div>
+    </section>
+
+  </div>
+  <script>
+    (function(){
+      var ctx, osc, gain, playing=false;
+      var sl=document.getElementById('fSlider'), fv=document.getElementById('fVal'), wt=document.getElementById('wType'), btn=document.getElementById('tBtn');
+      sl.addEventListener('input', function(){ fv.textContent=sl.value; if(osc&&ctx) osc.frequency.setTargetAtTime(+sl.value, ctx.currentTime, 0.02); });
+      wt.addEventListener('change', function(){ if(osc) osc.type=wt.value; });
+      btn.addEventListener('click', function(){
+        if(!playing){
+          ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+          if(ctx.state==='suspended') ctx.resume();
+          osc=ctx.createOscillator(); gain=ctx.createGain();
+          osc.type=wt.value; osc.frequency.value=+sl.value; gain.gain.value=0.12;
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(); playing=true;
+        } else {
+          try{osc.stop();osc.disconnect();}catch(e){} osc=null; playing=false;
+        }
+      });
+    })();
+  </script>
+  <script src="../volp-suite.js"></script>
+</body>
+</html>
