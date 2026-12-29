@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenera sitemap.xml y robots.txt a partir de las páginas reales (raíz EN + carpeta es/).
+"""Regenera sitemap.xml y robots.txt a partir de las páginas reales (raíz EN + carpetas de idioma).
 
 Uso:  python3 generar-seo.py [https://USUARIO.github.io/REPOSITORIO/]
 
@@ -17,7 +17,7 @@ from datetime import date
 base = (sys.argv[1] if len(sys.argv) > 1 else 'https://volpcsinfo.github.io/utilsvolpsound/').rstrip('/') + '/'
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-files = sorted(glob.glob('*.html')) + sorted(glob.glob('es/*.html'))
+files = sorted(glob.glob('*.html')) + sorted(glob.glob('*/*.html'))
 entries = []
 for f in files:
     name = os.path.basename(f)

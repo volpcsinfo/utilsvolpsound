@@ -5,7 +5,7 @@
     web: 'https://volpcsinfo.github.io/VolpSoundM/',
     youtube: 'https://youtube.com/@volpsound?sub_confirmation=1',
     android: 'https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp',
-    apple: 'https://music.apple.com/es/artist/volpsound/1885946987',
+    apple: 'https://music.apple.com/artist/volpsound/1885946987',
     gumroad: 'https://volpsound.gumroad.com/',
     sampler: 'https://volpsound.gumroad.com/l/free-sampler',
     long: 'https://volpsound.gumroad.com/l/uoymaj',
@@ -47,12 +47,12 @@
     'temporizador-enfoque.html': 'focus-timer.html',
     'formateador-json-utm.html': 'json-formatter-utm-builder.html',
     'limpiador-listas-csv.html': 'remove-duplicates-list-cleaner.html',
-    'calculadora-ganancia-ec.html': 'selling-price-profit-calculator.html',
-    'cotizador-whatsapp-ec.html': 'whatsapp-quote-generator.html',
-    'calculadora-vuelto-promos-ec.html': 'change-discount-promo-calculator.html',
-    'calculadora-promedio-examen-ec.html': 'final-exam-grade-calculator.html',
-    'organizador-estudio-repaso-ec.html': 'study-planner-exam-review.html',
-    'checklist-tramites-postulacion-ec.html': 'application-requirements-checklist.html'
+    'calculadora-ganancia.html': 'selling-price-profit-calculator.html',
+    'cotizador-whatsapp.html': 'whatsapp-quote-generator.html',
+    'calculadora-vuelto-promos.html': 'change-discount-promo-calculator.html',
+    'calculadora-promedio-examen.html': 'final-exam-grade-calculator.html',
+    'organizador-estudio-repaso.html': 'study-planner-exam-review.html',
+    'checklist-tramites-postulacion.html': 'application-requirements-checklist.html'
   };
   function enFile(f) { return FILE_MAP[f] || f; }
   function esFile(f) {
@@ -69,12 +69,12 @@
     { href: 'generador-hooks-guion.html', id: 'hooks', i18n: 'nav.hooks', fallback: 'Hooks & Guion', group: 'work' },
     { href: 'generador-portadas.html', id: 'covers', i18n: 'nav.covers', fallback: 'Portadas PNG', group: 'work' },
     { href: 'contador-formateador-redes.html', id: 'social', i18n: 'nav.social', fallback: 'Texto Redes', group: 'work' },
-    { href: 'calculadora-ganancia-ec.html', id: 'sale', i18n: 'nav.sale', fallback: 'Precio y Ganancia', group: 'shop' },
-    { href: 'cotizador-whatsapp-ec.html', id: 'whatsapp', i18n: 'nav.whatsapp', fallback: 'Cotizador WhatsApp', group: 'shop' },
-    { href: 'calculadora-vuelto-promos-ec.html', id: 'change', i18n: 'nav.change', fallback: 'Vuelto y Promos', group: 'shop' },
-    { href: 'calculadora-promedio-examen-ec.html', id: 'grades', i18n: 'nav.grades', fallback: 'Promedio y Examen', group: 'study' },
-    { href: 'organizador-estudio-repaso-ec.html', id: 'study', i18n: 'nav.study', fallback: 'Plan de Estudio', group: 'study' },
-    { href: 'checklist-tramites-postulacion-ec.html', id: 'checklist', i18n: 'nav.checklist', fallback: 'Checklist Trámites', group: 'study' },
+    { href: 'calculadora-ganancia.html', id: 'sale', i18n: 'nav.sale', fallback: 'Precio y Ganancia', group: 'shop' },
+    { href: 'cotizador-whatsapp.html', id: 'whatsapp', i18n: 'nav.whatsapp', fallback: 'Cotizador WhatsApp', group: 'shop' },
+    { href: 'calculadora-vuelto-promos.html', id: 'change', i18n: 'nav.change', fallback: 'Vuelto y Promos', group: 'shop' },
+    { href: 'calculadora-promedio-examen.html', id: 'grades', i18n: 'nav.grades', fallback: 'Promedio y Examen', group: 'study' },
+    { href: 'organizador-estudio-repaso.html', id: 'study', i18n: 'nav.study', fallback: 'Plan de Estudio', group: 'study' },
+    { href: 'checklist-tramites-postulacion.html', id: 'checklist', i18n: 'nav.checklist', fallback: 'Checklist Trámites', group: 'study' },
     { href: 'calculadora-habitos.html', id: 'habits', i18n: 'nav.habits', fallback: 'Hábitos', group: 'utils' },
     { href: 'generador-tonos.html', id: 'tones', i18n: 'nav.tones', fallback: 'Tonos Hz', group: 'utils' },
     { href: 'temporizador-enfoque.html', id: 'focus', i18n: 'nav.focus', fallback: 'Enfoque', group: 'utils' },
@@ -1018,7 +1018,7 @@
         '<a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" data-i18n="eco.web">Web VolpSound</a>' +
         '<a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" data-i18n="eco.youtube">YouTube</a>' +
         '<a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" data-i18n="eco.android">App Android</a>' +
-        '<a data-volpsound-link="apple" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" data-i18n="eco.apple">Apple Music</a>' +
+        '<a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" data-i18n="eco.apple">Apple Music</a>' +
         '<a data-volpsound-link="sampler" data-utm-content="footer" href="https://volpsound.gumroad.com/l/free-sampler" target="_blank" rel="noopener" data-i18n="eco.sample">Pack de muestra WAV gratis</a>' +
         '<a data-volpsound-link="gumroad" data-utm-content="footer" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" data-i18n="eco.gumroad">Tienda Gumroad</a>';
       footer.appendChild(nav);
@@ -1075,7 +1075,7 @@
   var referrer = encodeURIComponent("utm_source=utils&utm_medium=web&utm_campaign=smart_cta_" + page + "_" + lang);
   var playUrl = playBase + "&referrer=" + referrer;
   var gumroadUrl = "https://volpsound.gumroad.com/?utm_source=utils&utm_medium=web&utm_campaign=smart_cta_" + page + "_" + lang;
-  var appleUrl = "https://music.apple.com/es/artist/volpsound/1885946987";
+  var appleUrl = "https://music.apple.com/artist/volpsound/1885946987";
   var youtubeUrl = "https://youtube.com/@volpsound?sub_confirmation=1";
 
   window.VOLPSOUND_SMART_CTA = {
@@ -1090,7 +1090,19 @@
     document.querySelectorAll('a[href*="play.google.com/store/apps/details?id=com.volpcs.volptasksapp"]').forEach(function (a) {
       if (a.href.indexOf("referrer=") === -1) a.href = playUrl;
     });
-    if (!isAndroid) return; // static markup already holds the right desktop / iOS buttons
+    if (isIOS) { // the app is Android-only: Apple Music first, Gumroad second (swaps the localized static labels)
+      var p = document.querySelector("[data-smart-cta='primary']");
+      var q = document.querySelector("[data-smart-cta='secondary']");
+      if (p && q) {
+        var gumroadText = p.textContent;
+        p.textContent = q.textContent;
+        p.setAttribute("href", appleUrl);
+        q.textContent = gumroadText;
+        q.setAttribute("href", gumroadUrl);
+      }
+      return;
+    }
+    if (!isAndroid) return; // static markup already holds the right desktop buttons
     document.querySelectorAll("[data-smart-cta='primary']").forEach(function (el) {
       el.setAttribute("href", playUrl);
       el.textContent = L[0];
