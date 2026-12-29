@@ -71,7 +71,7 @@
       <p style="font-size:0.92rem;color:#cbd5e1;margin:0 0 1.1rem 0;max-width:65ch;">バックグラウンド再生、Q値カスタマイズ、安全な音量でのサウンドマスキングに対応。</p>
       <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
         <a data-smart-cta="primary" href="https://volpsound.gumroad.com/?utm_source=utils_tone_bridge&utm_medium=web&utm_campaign=smart_cta" target="_blank" rel="noopener" style="display:inline-block;padding:0.65rem 1.15rem;border-radius:9px;background:#38bdf8;color:#0f172a;font-weight:700;text-decoration:none;font-size:0.92rem;">オフライン / PCパック (Gumroad)</a>
-        <a data-smart-cta="secondary" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener" style="display:inline-block;padding:0.65rem 1.1rem;border-radius:9px;background:rgba(255,255,255,0.08);color:#f8fafc;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,0.2);font-size:0.92rem;">Apple Musicで聴く</a>
+        <a data-smart-cta="secondary" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" style="display:inline-block;padding:0.65rem 1.1rem;border-radius:9px;background:rgba(255,255,255,0.08);color:#f8fafc;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,0.2);font-size:0.92rem;">Apple Musicで聴く</a>
         <a href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" style="display:inline-block;padding:0.65rem 1rem;border-radius:9px;color:#94a3b8;text-decoration:none;font-size:0.88rem;font-weight:600;">YouTube →</a>
       </div>
     </section>
@@ -85,6 +85,7 @@
       wt.addEventListener('change', function(){ if(osc) osc.type=wt.value; });
       btn.addEventListener('click', function(){
         if(!playing){
+          if(navigator.audioSession) navigator.audioSession.type='playback'; // iOS
           ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
           if(ctx.state==='suspended') ctx.resume();
           osc=ctx.createOscillator(); gain=ctx.createGain();
