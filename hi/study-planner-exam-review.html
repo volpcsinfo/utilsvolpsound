@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="hi" data-site-lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --green: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.ok { color: var(--green); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--green); font-size: 0.86rem; font-weight: 600; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .notice-box {
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      color: #dbeafe;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .done strong { text-decoration: line-through; color: var(--muted); }
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>स्टडी प्लानर: परीक्षा से पहले के दिनों में टॉपिक बाँटें | VolpSound</title>
+  <meta name="description" content="मुफ़्त स्टडी प्लानर: अपने टॉपिक परीक्षा से पहले बचे दिनों में बाँटें, प्रगति चिह्नित करें और रिविज़न प्लान कॉपी करें। आपके ब्राउज़र में सेव।" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/hi/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/organizador-estudio-repaso.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/study-planner-exam-review.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="स्टडी प्लानर: परीक्षा से पहले के दिनों में टॉपिक बाँटें | VolpSound" />
+  <meta property="og:description" content="मुफ़्त स्टडी प्लानर: अपने टॉपिक परीक्षा से पहले बचे दिनों में बाँटें, प्रगति चिह्नित करें और रिविज़न प्लान कॉपी करें। आपके ब्राउज़र में सेव।" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/hi/study-planner-exam-review.html" />
+  <meta property="og:locale" content="hi_IN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="स्टडी प्लानर: परीक्षा से पहले के दिनों में टॉपिक बाँटें | VolpSound" />
+  <meta name="twitter:description" content="मुफ़्त स्टडी प्लानर: अपने टॉपिक परीक्षा से पहले बचे दिनों में बाँटें, प्रगति चिह्नित करें और रिविज़न प्लान कॉपी करें। आपके ब्राउज़र में सेव।" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"टॉपिक-वार स्टडी और रिविज़न प्लानर","url":"https://volpcsinfo.github.io/utilsvolpsound/hi/study-planner-exam-review.html","description":"मुफ़्त स्टडी प्लानर: अपने टॉपिक परीक्षा से पहले बचे दिनों में बाँटें, प्रगति चिह्नित करें और रिविज़न प्लान कॉपी करें। आपके ब्राउज़र में सेव।","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"hi","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"टूल","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"टॉपिक-वार स्टडी और रिविज़न प्लानर","item":"https://volpcsinfo.github.io/utilsvolpsound/hi/study-planner-exam-review.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"परीक्षा की पढ़ाई की योजना कैसे बनाएँ?","acceptedAnswer":{"@type":"Answer","text":"बचे दिन गिनें, हर टॉपिक या यूनिट लिखें, उन्हें दिनों में बाँटें और आखिरी दिन मॉक टेस्ट व रिविज़न के लिए रखें। प्लानर बँटवारा आपके लिए करता है।"}},{"@type":"Question","name":"सुझाया गया दिन कैसे तय होता है?","acceptedAnswer":{"@type":"Answer","text":"टॉपिक आपकी सूची के क्रम में, दर्ज किए दिनों पर बराबर बाँटे जाते हैं, इसलिए पहले टॉपिक पहले दिनों में आते हैं।"}},{"@type":"Question","name":"क्या मैं अपना प्लान साझा कर सकता हूँ?","acceptedAnswer":{"@type":"Answer","text":"हाँ। “स्टडी प्लान कॉपी करें” एक टेक्स्ट चेकलिस्ट बनाता है जिसे आप WhatsApp, नोट्स या ईमेल में पेस्ट कर सकते हैं।"}},{"@type":"Question","name":"मेरा डेटा कहाँ सेव होता है?","acceptedAnswer":{"@type":"Answer","text":"केवल आपके ब्राउज़र में (आपके डिवाइस की लोकल स्टोरेज)। सर्वर पर कुछ नहीं भेजा जाता, पर ब्राउज़र डेटा साफ़ करने पर यह मिट जाएगा।"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="study">
+  <div class="container">
+    <header>
+      <h1>टॉपिक-वार स्टडी और रिविज़न प्लानर</h1>
+      <p>अपना सिलेबस परीक्षा से पहले के दिनों में बाँटें और बिना झंझट रिविज़न ट्रैक करें।</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="विद्यार्थियों के लिए टूल">
+      <a href="final-exam-grade-calculator.html">1. ग्रेड और फ़ाइनल परीक्षा</a>
+      <a href="study-planner-exam-review.html" class="active">2. स्टडी प्लानर</a>
+      <a href="application-requirements-checklist.html">3. दस्तावेज़ चेकलिस्ट</a>
+      <a href="index.html">और टूल</a>
+    </nav>
+
+    <section class="card">
+      <h2>1. लक्ष्य और उपलब्ध दिन</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="e-materia">विषय या परीक्षा</label>
+          <input type="text" id="e-materia" placeholder="जैसे: एनाटॉमी / प्रवेश परीक्षा" />
+        </div>
+        <div class="field">
+          <label for="e-dias">पढ़ने के लिए उपलब्ध दिन</label>
+          <input type="number" id="e-dias" min="1" max="365" value="7" />
+        </div>
+        <div class="field">
+          <label for="e-minutos">रोज़ पढ़ाई के मिनट</label>
+          <input type="number" id="e-minutos" min="15" max="720" step="15" value="90" />
+        </div>
+      </div>
+
+      <h2 style="margin-top: 18px;">2. रिविज़न के टॉपिक या यूनिट जोड़ें</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="e-tema">टॉपिक / अध्याय</label>
+          <input type="text" id="e-tema" placeholder="जैसे: यूनिट 1: मुख्य अवधारणाएँ और अभ्यास" />
+        </div>
+        <div class="field">
+          <label for="e-dificultad">प्राथमिकता</label>
+          <select id="e-dificultad">
+            <option value="High">उच्च (ज़्यादा रिविज़न चाहिए)</option>
+            <option value="Medium" selected>मध्यम</option>
+            <option value="Low">कम (झटपट रिविज़न)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-agregar">+ टॉपिक जोड़ें</button>
+        <button class="btn btn-secondary" id="btn-limpiar">सिलेबस साफ़ करें</button>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">बाकी टॉपिक</div>
+          <div class="value" id="res-pendientes">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">सुझाई गई रफ़्तार</div>
+          <div class="value warn" id="res-ritmo">0 टॉपिक/दिन</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">पूरी हुई प्रगति</div>
+          <div class="value ok" id="res-progreso">0%</div>
+        </div>
+      </div>
+
+      <div class="items-list" id="lista-temas"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-copiar">स्टडी प्लान कॉपी करें</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound ऑडियो"><p class="volp-cta-title">पढ़ते समय ध्यान नहीं लगता? ब्राउन नॉइज़ और फ़ोकस साउंड आज़माएँ</p><p class="volp-cta-text">YouTube और Apple Music पर सुनें, या ऑफ़लाइन पढ़ाई के लिए Gumroad से VolpSound ऑडियो पैक डाउनलोड करें। मुफ़्त WAV सैंपल पैक से शुरू करें।</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=study_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">मुफ़्त WAV सैंपल पैक</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=study_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1 घंटे और 3 घंटे का एम्बिएंट और बारिश WAV पैक ($9)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android ऐप</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound वेबसाइट</span></a></div></aside>
+<section class="volp-seo" aria-label="इन टूल के बारे में">
+<h2>टॉपिक-वार स्टडी और रिविज़न प्लानर</h2>
+<p>लंबे सिलेबस को दिन-वार रिविज़न प्लान में बदलें। उपलब्ध दिन दर्ज करें, प्राथमिकता के साथ टॉपिक जोड़ें, और प्लानर हर टॉपिक को सुझाया दिन देता है, प्रति दिन टॉपिक की रफ़्तार दिखाता है और टिक करने पर प्रगति ट्रैक करता है।</p>
+<h2>यह कैसे काम करता है</h2><ol><li>विषय या परीक्षा, उपलब्ध दिन और रोज़ पढ़ाई के मिनट दर्ज करें।</li><li>हर टॉपिक या यूनिट को प्राथमिकता (उच्च, मध्यम या कम) के साथ जोड़ें।</li><li>पूरे होने पर टॉपिक पर टिक लगाएँ, प्रगति देखें और साझा या सेव करने के लिए प्लान कॉपी करें।</li></ol>
+<p class="volp-note">टॉपिक आपकी सूची के क्रम में उपलब्ध दिनों पर बराबर बाँटे जाते हैं। रोज़ के मिनट कॉपी किए प्लान में याद दिलाने के लिए शामिल होते हैं और कार्यक्रम नहीं बदलते।</p>
+<h2>अक्सर पूछे जाने वाले सवाल</h2><details><summary>परीक्षा की पढ़ाई की योजना कैसे बनाएँ?</summary><p>बचे दिन गिनें, हर टॉपिक या यूनिट लिखें, उन्हें दिनों में बाँटें और आखिरी दिन मॉक टेस्ट व रिविज़न के लिए रखें। प्लानर बँटवारा आपके लिए करता है।</p></details><details><summary>सुझाया गया दिन कैसे तय होता है?</summary><p>टॉपिक आपकी सूची के क्रम में, दर्ज किए दिनों पर बराबर बाँटे जाते हैं, इसलिए पहले टॉपिक पहले दिनों में आते हैं।</p></details><details><summary>क्या मैं अपना प्लान साझा कर सकता हूँ?</summary><p>हाँ। “स्टडी प्लान कॉपी करें” एक टेक्स्ट चेकलिस्ट बनाता है जिसे आप WhatsApp, नोट्स या ईमेल में पेस्ट कर सकते हैं।</p></details><details><summary>मेरा डेटा कहाँ सेव होता है?</summary><p>केवल आपके ब्राउज़र में (आपके डिवाइस की लोकल स्टोरेज)। सर्वर पर कुछ नहीं भेजा जाता, पर ब्राउज़र डेटा साफ़ करने पर यह मिट जाएगा।</p></details>
+<h2>मिलते-जुलते टूल</h2><ul><li><a href="final-exam-grade-calculator.html">वेटेड ग्रेड और फ़ाइनल परीक्षा स्कोर कैलकुलेटर</a></li><li><a href="focus-timer.html">फ़ोकस और ब्रेक इंटरवल टाइमर</a></li><li><a href="online-tone-generator.html">ऑनलाइन टोन जनरेटर (Hz फ़्रीक्वेंसी)</a></li></ul>
+</section>
+  <footer>
+      मुफ़्त सेल्फ़-सर्विस टूल। गणनाएँ, योजनाएँ और सूचियाँ केवल संदर्भ के लिए हैं और पूरी तरह आपके दर्ज डेटा पर निर्भर हैं। यह किसी शैक्षणिक संस्थान या सरकारी निकाय का प्रतिनिधित्व नहीं करता और इसमें व्यक्तिगत सलाह या वन-टू-वन सहायता शामिल नहीं है। आपका डेटा केवल आपके ब्राउज़र में सेव होता है।
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_estudio_v1";
+      const elMateria = document.getElementById("e-materia");
+      const elDias = document.getElementById("e-dias");
+      const elMinutos = document.getElementById("e-minutos");
+      const elTema = document.getElementById("e-tema");
+      const elDif = document.getElementById("e-dificultad");
+
+      const listaEl = document.getElementById("lista-temas");
+      const resPend = document.getElementById("res-pendientes");
+      const resRitmo = document.getElementById("res-ritmo");
+      const resProg = document.getElementById("res-progreso");
+
+      let state = {
+        materia: "",
+        dias: 7,
+        minutos: 90,
+        temas: [
+          { titulo: "टॉपिक 1: सामान्य सारांश और बुनियादी फ़ॉर्मूले", dif: "High", hecho: false },
+          { titulo: "टॉपिक 2: परीक्षा जैसे प्रश्न हल करना", dif: "High", hecho: false },
+          { titulo: "टॉपिक 3: समयबद्ध मॉक टेस्ट और रिविज़न", dif: "Medium", hecho: false }
+        ]
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && Array.isArray(saved.temas)) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elMateria.value = state.materia;
+      elDias.value = state.dias;
+      elMinutos.value = state.minutos;
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function render() {
+        state.materia = elMateria.value;
+        state.dias = Math.max(1, parseInt(elDias.value, 10) || 1);
+        state.minutos = Math.max(15, parseInt(elMinutos.value, 10) || 60);
+
+        listaEl.innerHTML = "";
+        let hechos = 0;
+
+        state.temas.forEach((t, idx) => {
+          if (t.hecho) hechos++;
+          const diaAsignado = Math.min(state.dias, Math.floor((idx * state.dias) / Math.max(1, state.temas.length)) + 1);
+          const row = document.createElement("div");
+          row.className = "item-row" + (t.hecho ? " पूरे" : "");
+          row.innerHTML = `
+            <div class="item-info" style="display:flex;align-items:center;gap:10px;">
+              <input type="checkbox" ${t.hecho ? "checked" : ""} style="width:18px;height:18px;cursor:pointer;" />
+              <div>
+                <strong>${escapeHtml(t.titulo)}</strong>
+                <span>सुझाया गया दिन: दिन ${diaAsignado} • प्राथमिकता: ${(document.querySelector('option[value="'+t.dif+'"]')||{textContent:t.dif}).textContent.split(/ ?[(（]/)[0]}</span>
+              </div>
+            </div>
+            <button class="btn btn-danger">हटाएँ</button> `;
+          row.querySelector("input").addEventListener("change", (ev) => {
+            state.temas[idx].hecho = ev.target.checked;
+            render();
+          });
+          row.querySelector("button").addEventListener("click", () => {
+            state.temas.splice(idx, 1);
+            render();
+          });
+          listaEl.appendChild(row);
+        });
+
+        const total = state.temas.length;
+        const pendientes = total - hechos;
+        const ritmo = pendientes > 0 ? (pendientes / state.dias).toFixed(1) : "0";
+        const pct = total > 0 ? Math.round((hechos / total) * 100) : 0;
+
+        resPend.textContent = String(pendientes);
+        resRitmo.textContent = `${ritmo} टॉपिक/दिन`;
+        resProg.textContent = `${pct}%`;
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const titulo = elTema.value.trim();
+        if (!titulo) { elTema.focus(); return; }
+        state.temas.push({ titulo, dif: elDif.value, hecho: false });
+        elTema.value = "";
+        render();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.temas = [];
+        render();
+      });
+
+      [elMateria, elDias, elMinutos].forEach(el => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const titulo = state.materia.trim() ? `*स्टडी प्लान: ${state.materia.trim()}*` : "*स्टडी और रिविज़न प्लान*";
+        const lineas = state.temas.map((t, i) => `${t.hecho ? "[x]" : "[ ]"} ${i + 1}. ${t.titulo} (${(document.querySelector('option[value="'+t.dif+'"]')||{textContent:t.dif}).textContent.split(/ ?[(（]/)[0]})`);
+        const txt = [titulo, `समय-सीमा: ${state.dias} दिन (${state.minutos} मिनट/दिन)`, "", ...lineas].join("\n");
+        navigator.clipboard?.writeText(txt);
+        const toast = document.getElementById("toast");
+        toast.textContent = "प्लान क्लिपबोर्ड पर कॉपी हो गया";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

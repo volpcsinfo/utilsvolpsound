@@ -1,0 +1,401 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 4: generador-hooks-guion.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="ko" data-site-lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('hookscript-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../tailwind.css" />
+  <title>Reels·TikTok·Threads용 영상 훅·대본 생성기 | VolpSound</title>
+  <meta name="description" content="무료 훅·대본 구조 생성기: 숏폼 영상, 스레드, 캐러셀, 튜토리얼 중에서 고르고 주제를 입력해 바로 채워 쓰는 훅과 개요를 복사하세요." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ko/hook-script-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-hooks-guion.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/hook-script-generator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/hook-script-generator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/hook-script-generator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/hook-script-generator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/hook-script-generator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/hook-script-generator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/hook-script-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Reels·TikTok·Threads용 영상 훅·대본 생성기 | VolpSound" />
+  <meta property="og:description" content="무료 훅·대본 구조 생성기: 숏폼 영상, 스레드, 캐러셀, 튜토리얼 중에서 고르고 주제를 입력해 바로 채워 쓰는 훅과 개요를 복사하세요." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ko/hook-script-generator.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Reels·TikTok·Threads용 영상 훅·대본 생성기 | VolpSound" />
+  <meta name="twitter:description" content="무료 훅·대본 구조 생성기: 숏폼 영상, 스레드, 캐러셀, 튜토리얼 중에서 고르고 주제를 입력해 바로 채워 쓰는 훅과 개요를 복사하세요." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"HookScript Studio: 훅·대본 구조 생성기","url":"https://volpcsinfo.github.io/utilsvolpsound/ko/hook-script-generator.html","description":"무료 훅·대본 구조 생성기: 숏폼 영상, 스레드, 캐러셀, 튜토리얼 중에서 고르고 주제를 입력해 바로 채워 쓰는 훅과 개요를 복사하세요.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"도구","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"HookScript Studio: 훅·대본 구조 생성기","item":"https://volpcsinfo.github.io/utilsvolpsound/ko/hook-script-generator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"숏폼 영상의 훅이란 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"훅은 영상의 첫 1~3초 또는 게시물의 첫 줄로, 사람들이 계속 보거나 읽게 만드는 약속이나 질문입니다."}},{"@type":"Question","name":"어떤 형식을 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"숏폼 영상(30~60초), 글 스레드, 7장 캐러셀, 긴 튜토리얼 개요를 지원합니다."}},{"@type":"Question","name":"AI를 사용하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 검증된 훅 패턴에 주제와 대상 독자를 결합하므로 결과가 즉시 나오고 예측 가능합니다. 자신의 말투에 맞게 다듬어 쓰세요."}},{"@type":"Question","name":"내 데이터가 업로드되거나 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 처리는 브라우저에서 이루어지므로 입력한 내용은 어떤 서버로도 전송되지 않습니다."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="hooks" class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 flex flex-col antialiased">
+
+  <header class="border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-sm shrink-0">HS</div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">HookScript Studio</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">복사해서 바로 채워 쓰는 훅·대본 구조 생성기</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-random" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🎲 랜덤 주제</button>
+        <button id="btn-theme" type="button" aria-label="테마 전환" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-6 flex flex-col gap-5">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">🎬 1. 형식 선택</h2>
+            <span id="badge-format-duration" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300">30~60초 · 빠른 시선 유지</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-format="short" class="format-btn text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/30">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">📱 숏폼 영상</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-indigo-600 text-white">Reels/TikTok</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">3초 훅 + 문제 + 가치 + CTA</p>
+            </button>
+            <button type="button" data-format="thread" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🧵 글 스레드</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">X / Threads</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">훅 게시물 + 핵심 + 요약</p>
+            </button>
+            <button type="button" data-format="carousel" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🖼️ 캐러셀</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">IG / LinkedIn</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">저장하고 싶은 구조화된 7장</p>
+            </button>
+            <button type="button" data-format="tutorial" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🎓 튜토리얼</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">YouTube</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">결과 + 준비물 + 단계</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-3">🎯 2. 주제와 목표 정하기</h2>
+          <div class="space-y-3">
+            <div>
+              <label for="input-topic" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">콘텐츠의 핵심 주제</label>
+              <input id="input-topic" type="text" value="품질 저하 없이 영상 더 빨리 편집하기" class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="input-audience" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">누구를 위한 콘텐츠인가요?</label>
+                <input id="input-audience" type="text" value="콘텐츠 크리에이터" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70" />
+              </div>
+              <div>
+                <label for="select-cta" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">행동 유도(CTA)</label>
+                <select id="select-cta" class="w-full px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <option value="save">나중에 적용하도록 저장</option>
+                  <option value="comment">키워드 댓글 남기기</option>
+                  <option value="follow">더 많은 팁을 위해 팔로우</option>
+                  <option value="link">프로필 링크 / 자료로 이동</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-angle="actionable" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">⚡ 실행 단계</button>
+              <button type="button" data-angle="mistakes" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🚫 흔한 실수</button>
+              <button type="button" data-angle="story" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">📖 전과 후</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">🪝 3. 훅 선택(첫 3초)</h2>
+            <button id="btn-shuffle-hooks" type="button" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">↻ 새 아이디어</button>
+          </div>
+          <div id="hooks-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-6 flex flex-col gap-5 lg:sticky lg:top-20">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">📝 바로 채워 쓰는 기본 구조</h2>
+              <p id="script-metrics" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">0단어 · 약 0초</p>
+            </div>
+            <button id="btn-regenerate" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">↻ 초기화</button>
+          </div>
+          <div class="p-4 sm:p-5">
+            <textarea id="script-output" rows="15" class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 text-xs sm:text-[13.5px] leading-relaxed"></textarea>
+            <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <button id="btn-copy-clean" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">✂️ 본문만 복사</button>
+              <button id="btn-copy-script" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600">📋 전체 구조 복사</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/40 to-violet-50/60 dark:from-slate-900 dark:via-indigo-950/25 dark:to-violet-950/30 p-4 sm:p-5 shadow-xs">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="eco.title">🎧 VolpSound 생태계 &amp; Android 앱</span>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">대본을 쓰거나 영상을 편집 중인가요?</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300" data-i18n="eco.desc">사운드스케이프를 둘러보고, Apple Music에서 듣고, YouTube를 구독하거나 Android용 VolpSound: Acoustic Notch를 받아 보세요.</p>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700" data-i18n="eco.web">VolpSound 웹</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.android">Android 앱</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.gumroad">Gumroad 스토어</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <aside class="volp-cta-box" aria-label="VolpSound 오디오"><p class="volp-cta-title">콘텐츠를 만들고 있나요? 잔잔한 배경 사운드와 함께 편집하고 글을 쓰세요</p><p class="volp-cta-text">YouTube와 Apple Music에서 VolpSound의 브라운 노이즈와 앰비언트 사운드스케이프를 들어 보거나, 긴 편집 작업을 위해 Gumroad에서 오디오 팩을 받아 보세요. 무료 WAV 샘플 팩으로 시작해 보세요.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=hooks_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">무료 WAV 샘플 팩</span></a><a data-volpsound-link="loops" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=hooks_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.loops">끊김 없는 앰비언트 루프 WAV 팩($5)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 앱</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 웹</span></a></div></aside>
+<section class="volp-seo" aria-label="이 도구들 소개">
+<h2>HookScript Studio: 훅·대본 구조 생성기</h2>
+<p>영상이나 게시물을 어떻게 시작할지 막막한가요? 형식(숏폼 영상, 글 스레드, 캐러셀, 튜토리얼)을 고르고 주제와 대상 독자를 입력하면, 훅 아이디어와 바로 채워 쓰는 대본 개요를 한 번의 클릭으로 복사할 수 있습니다.</p>
+<h2>사용 방법</h2><ol><li>형식을 선택하세요: 숏폼 영상(Reels/TikTok/Shorts), 스레드, 캐러셀, 튜토리얼.</li><li>주제와 대상 독자를 입력하고, 훅 방향(실행 단계, 흔한 실수, 전/후)과 행동 유도 문구를 고르세요.</li><li>훅을 선택하고 개요를 수정한 뒤, 제목 줄을 포함하거나 빼고 복사하세요.</li></ol>
+<p class="volp-note">훅은 AI가 생성한 글이 아니라 주제를 넣어 만드는 빈칸 템플릿이므로, 즉시 나오고 페이지가 로드된 뒤에는 오프라인에서도 작동합니다.</p>
+<h2>자주 묻는 질문</h2><details><summary>숏폼 영상의 훅이란 무엇인가요?</summary><p>훅은 영상의 첫 1~3초 또는 게시물의 첫 줄로, 사람들이 계속 보거나 읽게 만드는 약속이나 질문입니다.</p></details><details><summary>어떤 형식을 지원하나요?</summary><p>숏폼 영상(30~60초), 글 스레드, 7장 캐러셀, 긴 튜토리얼 개요를 지원합니다.</p></details><details><summary>AI를 사용하나요?</summary><p>아니요. 검증된 훅 패턴에 주제와 대상 독자를 결합하므로 결과가 즉시 나오고 예측 가능합니다. 자신의 말투에 맞게 다듬어 쓰세요.</p></details><details><summary>내 데이터가 업로드되거나 저장되나요?</summary><p>아니요. 모든 처리는 브라우저에서 이루어지므로 입력한 내용은 어떤 서버로도 전송되지 않습니다.</p></details>
+<h2>관련 도구</h2><ul><li><a href="cover-thumbnail-maker.html">커버·썸네일·캐러셀 메이커(PNG)</a></li><li><a href="social-media-character-counter.html">SNS 글자 수 세기·텍스트 서식 정리</a></li><li><a href="focus-timer.html">집중·휴식 인터벌 타이머</a></li></ul>
+</section>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-6 bg-white/50 dark:bg-slate-900/40 text-center text-xs">
+    <p><span data-i18n="footer.createdBy">무료 도구 제작:</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">VolpSound</a></p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const FORMAT_META = {
+        short: "30~60초 · 빠른 시선 유지(Reels / TikTok / Shorts)",
+        thread: "게시물 5~7개 · 쉬운 읽기(X / Threads)",
+        carousel: "슬라이드 7장 · 높은 저장률(Instagram / LinkedIn)",
+        tutorial: "3~8분 · 명확한 단계별 설명(YouTube / 긴 영상)"
+      };
+      const CTA_TEXTS = {
+        save: "적용할 때 바로 꺼내 볼 수 있게 저장해 두세요.",
+        comment: "\"[키워드]\"라고 댓글을 남기면 전체 템플릿을 보내 드릴게요.",
+        follow: "군더더기 없는 [TOPIC] 실전 노하우를 더 보려면 팔로우하세요.",
+        link: "전체 도구는 프로필 링크에 있습니다."
+      };
+      const HOOK_TEMPLATES = {
+        actionable: [
+          { tag: "직접적인 호기심", text: "{topic}: 비싼 도구 없이 가장 빠른 방법" },
+          { tag: "구체적인 약속", text: "{audience}를 위한 {topic}, 간단한 3단계:" },
+          { tag: "실전 비법", text: "{topic}에 대해 아무도 알려 주지 않지만, 오늘 결과를 바꿀 수 있는 것:" },
+          { tag: "검증된 지름길", text: "{topic}, 처음부터 다시 시작한다면 저는 딱 이렇게 합니다:" },
+          { tag: "즉각적인 대비", text: "{topic}에 몇 시간씩 낭비하지 마세요. 대신 이 3분 시스템을 써 보세요:" }
+        ],
+        mistakes: [
+          { tag: "실수 주의", text: "{topic}, 결과를 망치는 눈에 안 띄는 실수 3가지:" },
+          { tag: "오해와 진실", text: "{topic}, 계속 이렇게 하면 자신도 모르게 성장이 느려집니다:" },
+          { tag: "빠른 진단", text: "{topic}, 막힌 느낌인가요? 아마 2번 실수를 하고 있을 거예요:" },
+          { tag: "직접 해결", text: "{topic}, 모두가 틀리는 부분(그리고 5분 안에 고치는 법):" },
+          { tag: "불편한 진실", text: "{topic}에서 {audience}가 실패하는 진짜 이유:" }
+        ],
+        story: [
+          { tag: "변화", text: "{topic}, 쩔쩔매던 제가 단 하나의 변화로 익숙해졌습니다:" },
+          { tag: "전과 후", text: "{topic}: 6개월 전 방식 vs. 시간을 절반으로 줄인 지금 방식" },
+          { tag: "배운 교훈", text: "{topic}, 시작하기 전에 누가 이걸 알려 줬더라면:" },
+          { tag: "실제 사례", text: "{topic}: 5가지 방법을 시험했고 효과가 있던 건 이것뿐이었습니다" },
+          { tag: "전환점", text: "{topic}, 결과를 몇 배로 늘린 작은 변화:" }
+        ]
+      };
+      const RANDOM_TOPICS = [
+        { topic: "품질 저하 없이 영상 더 빨리 편집하기", audience: "콘텐츠 크리에이터" },
+        { topic: "2시간 연속 깊은 집중 유지하기", audience: "창업가와 크리에이터" },
+        { topic: "첫 3초에 시청자를 사로잡는 대본 쓰기", audience: "Reels·TikTok 크리에이터" },
+        { topic: "집에서 녹화한 영상의 음질 개선하기", audience: "유튜버와 팟캐스터" }
+      ];
+      const state = {
+        format: 'short',
+        angle: 'actionable',
+        topic: "품질 저하 없이 영상 더 빨리 편집하기",
+        audience: "콘텐츠 크리에이터",
+        cta: 'save',
+        selectedHookIdx: 0,
+        hookOffset: 0
+      };
+      const badgeFormatDuration = document.getElementById('badge-format-duration');
+      const inputTopic = document.getElementById('input-topic');
+      const inputAudience = document.getElementById('input-audience');
+      const selectCta = document.getElementById('select-cta');
+      const hooksList = document.getElementById('hooks-list');
+      const scriptOutput = document.getElementById('script-output');
+      const scriptMetrics = document.getElementById('script-metrics');
+
+      function getResolvedHooks() {
+        const topicClean = state.topic.trim() || "핵심 주제";
+        const audienceClean = state.audience.trim() || 'creators';
+        const pool = HOOK_TEMPLATES[state.angle] || HOOK_TEMPLATES.actionable;
+        const rotated = [];
+        for (let i = 0; i < pool.length; i++) {
+          const item = pool[(i + state.hookOffset) % pool.length];
+          rotated.push({
+            tag: item.tag,
+            text: item.text.replace(/\{topic\}/g, topicClean).replace(/\{audience\}/g, audienceClean)
+          });
+        }
+        return rotated;
+      }
+
+      function buildStructureText() {
+        const hooks = getResolvedHooks();
+        const chosenHook = (hooks[state.selectedHookIdx] || hooks[0]).text;
+        const topicClean = state.topic.trim() || "[내 주제]";
+        const audienceClean = state.audience.trim() || 'creators';
+        const ctaLine = (CTA_TEXTS[state.cta] || CTA_TEXTS.save).replace('[TOPIC]', topicClean);
+
+        if (state.format === 'short') {
+          return `=== 🎬 숏폼 영상 대본(30-60초) ===
+
+🪝 [0:00 - 0:03] 훅:
+"${chosenHook}"
+
+⚡ [0:03 - 0:10] 문제:
+대부분의 ${audienceClean}는 [흔한 실수] 때문에 여기서 막힙니다.
+
+💡 [0:10 - 0:40] 핵심 3가지:
+• 1단계: [행동 #1]
+• 2단계: [행동 #2]
+• 3단계: [행동 #3]
+
+🎯 [0:40 - 0:50] CTA:
+${ctaLine}`;
+        }
+        if (state.format === 'thread') {
+          return `=== 🧵 글 스레드 ===
+
+1/4 [훅]
+${chosenHook}
+
+2/4 [본문]
+• [요점 1]
+• [요점 2]
+• [요점 3]
+
+3/4 [예시]
+[${topicClean} 관련 실제 사례]
+
+4/4 [CTA]
+${ctaLine}`;
+        }
+        if (state.format === 'carousel') {
+          return `=== 🖼️ 캐러셀(7장) ===
+
+슬라이드 1: ${chosenHook}
+슬라이드 2: [문제]
+슬라이드 3: [핵심 1]
+슬라이드 4: [핵심 2]
+슬라이드 5: [핵심 3]
+슬라이드 6: [체크리스트]
+슬라이드 7: ${ctaLine}`;
+        }
+        return `=== 🎓 튜토리얼 ===
+
+1. 훅:
+"${chosenHook}"
+
+2. 단계:
+• 1단계: [준비]
+• 2단계: [실행]
+• 3단계: [최적화]
+
+3. 마무리:
+${ctaLine}`;
+      }
+
+      function renderHooksList() {
+        const hooks = getResolvedHooks();
+        hooksList.innerHTML = hooks.map((h, idx) => {
+          const active = idx === state.selectedHookIdx;
+          return '<button type="button" data-hook-idx="' + idx + '" class="w-full text-left p-3 rounded-xl border ' +
+            (active ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/35' : 'border-slate-200 dark:border-slate-800') + '">' +
+            '<span class="text-[10px] font-bold uppercase text-indigo-600 dark:text-indigo-400">' + h.tag + '</span>' +
+            '<p class="text-xs sm:text-[13px] font-medium mt-0.5">"' + h.text + '"</p></button>';
+        }).join('');
+      }
+
+      function updateScriptMetrics() {
+        const text = scriptOutput.value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const seconds = Math.round((words / 150) * 60);
+        scriptMetrics.textContent = `${words}단어 · 읽는 데 약 ${seconds}초`;
+      }
+
+      function refreshAll() {
+        badgeFormatDuration.textContent = FORMAT_META[state.format] || '';
+        renderHooksList();
+        scriptOutput.value = buildStructureText();
+        updateScriptMetrics();
+      }
+
+      document.querySelectorAll('.format-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.format = btn.getAttribute('data-format');
+        refreshAll();
+      }));
+      document.querySelectorAll('.angle-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.angle = btn.getAttribute('data-angle');
+        state.selectedHookIdx = 0;
+        refreshAll();
+      }));
+      hooksList.addEventListener('click', e => {
+        const item = e.target.closest('[data-hook-idx]');
+        if (!item) return;
+        state.selectedHookIdx = Number(item.getAttribute('data-hook-idx'));
+        refreshAll();
+      });
+      document.getElementById('btn-shuffle-hooks').addEventListener('click', () => {
+        state.hookOffset = (state.hookOffset + 1) % 5;
+        refreshAll();
+      });
+      inputTopic.addEventListener('input', () => { state.topic = inputTopic.value; refreshAll(); });
+      inputAudience.addEventListener('input', () => { state.audience = inputAudience.value; refreshAll(); });
+      selectCta.addEventListener('change', () => { state.cta = selectCta.value; refreshAll(); });
+      document.getElementById('btn-regenerate').addEventListener('click', refreshAll);
+
+      let randomIdx = 0;
+      document.getElementById('btn-random').addEventListener('click', () => {
+        randomIdx = (randomIdx + 1) % RANDOM_TOPICS.length;
+        state.topic = RANDOM_TOPICS[randomIdx].topic;
+        state.audience = RANDOM_TOPICS[randomIdx].audience;
+        inputTopic.value = state.topic;
+        inputAudience.value = state.audience;
+        refreshAll();
+      });
+
+      document.getElementById('btn-copy-script').addEventListener('click', () => navigator.clipboard.writeText(scriptOutput.value));
+      document.getElementById('btn-copy-clean').addEventListener('click', () => {
+        const clean = scriptOutput.value.split('\n').filter(l => !l.trim().startsWith('===')).join('\n').trim();
+        navigator.clipboard.writeText(clean);
+      });
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('hookscript-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>

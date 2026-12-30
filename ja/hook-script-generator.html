@@ -1,0 +1,401 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 4: generador-hooks-guion.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="ja" data-site-lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('hookscript-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../tailwind.css" />
+  <title>Reels・TikTok・Threads向けフック＆台本ジェネレーター | VolpSound</title>
+  <meta name="description" content="無料のフック＆台本構成ジェネレーター。ショート動画、スレッド、カルーセル、チュートリアルを選んでテーマを入力し、穴埋めするだけのフックと構成をコピーできます。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ja/hook-script-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-hooks-guion.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/hook-script-generator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/hook-script-generator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/hook-script-generator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/hook-script-generator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/hook-script-generator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/hook-script-generator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/hook-script-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Reels・TikTok・Threads向けフック＆台本ジェネレーター | VolpSound" />
+  <meta property="og:description" content="無料のフック＆台本構成ジェネレーター。ショート動画、スレッド、カルーセル、チュートリアルを選んでテーマを入力し、穴埋めするだけのフックと構成をコピーできます。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ja/hook-script-generator.html" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Reels・TikTok・Threads向けフック＆台本ジェネレーター | VolpSound" />
+  <meta name="twitter:description" content="無料のフック＆台本構成ジェネレーター。ショート動画、スレッド、カルーセル、チュートリアルを選んでテーマを入力し、穴埋めするだけのフックと構成をコピーできます。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"HookScript Studio：フック＆台本構成ジェネレーター","url":"https://volpcsinfo.github.io/utilsvolpsound/ja/hook-script-generator.html","description":"無料のフック＆台本構成ジェネレーター。ショート動画、スレッド、カルーセル、チュートリアルを選んでテーマを入力し、穴埋めするだけのフックと構成をコピーできます。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ツール","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"HookScript Studio：フック＆台本構成ジェネレーター","item":"https://volpcsinfo.github.io/utilsvolpsound/ja/hook-script-generator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ショート動画の「フック」とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"フックとは、動画の最初の1～3秒や投稿の1行目のことで、続きを見たり読んだりしたくなる約束や問いかけです。"}},{"@type":"Question","name":"どの形式に対応していますか？","acceptedAnswer":{"@type":"Answer","text":"ショート動画（30～60秒）、テキストのスレッド、7枚のカルーセル、長めのチュートリアル構成です。"}},{"@type":"Question","name":"AIを使っていますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。実績あるフックの型にテーマと対象者を組み合わせるため、結果はすぐに得られ予測可能です。ご自身の言い回しに合わせて編集してください。"}},{"@type":"Question","name":"データはアップロードや保存されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。すべてブラウザ内で処理されるため、入力内容がサーバーに送信されることはありません。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="hooks" class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 flex flex-col antialiased">
+
+  <header class="border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-sm shrink-0">HS</div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">HookScript Studio</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">コピーして穴埋めできるフック＆台本構成ジェネレーター</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-random" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🎲 ランダムなテーマ</button>
+        <button id="btn-theme" type="button" aria-label="テーマを切り替え" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-6 flex flex-col gap-5">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">🎬 1. 形式を選ぶ</h2>
+            <span id="badge-format-duration" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300">30～60秒 · 素早く引きつける</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-format="short" class="format-btn text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/30">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">📱 ショート動画</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-indigo-600 text-white">Reels/TikTok</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">3秒フック＋課題＋価値＋CTA</p>
+            </button>
+            <button type="button" data-format="thread" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🧵 テキストスレッド</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">X / Threads</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">冒頭フック＋ポイント＋まとめ</p>
+            </button>
+            <button type="button" data-format="carousel" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🖼️ カルーセル</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">IG / LinkedIn</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">保存したくなる7枚構成</p>
+            </button>
+            <button type="button" data-format="tutorial" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🎓 チュートリアル</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">YouTube</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">完成形＋必要なもの＋手順</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-3">🎯 2. テーマと目的を決める</h2>
+          <div class="space-y-3">
+            <div>
+              <label for="input-topic" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">コンテンツのメインテーマ</label>
+              <input id="input-topic" type="text" value="画質を落とさず動画を速く編集する" class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="input-audience" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">誰向けですか？</label>
+                <input id="input-audience" type="text" value="コンテンツクリエイター" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70" />
+              </div>
+              <div>
+                <label for="select-cta" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">行動喚起（CTA）</label>
+                <select id="select-cta" class="w-full px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <option value="save">保存してあとで実践</option>
+                  <option value="comment">キーワードをコメント</option>
+                  <option value="follow">フォローして他のコツもチェック</option>
+                  <option value="link">プロフィールのリンク・資料へ</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-angle="actionable" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">⚡ 実践ステップ</button>
+              <button type="button" data-angle="mistakes" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🚫 よくある失敗</button>
+              <button type="button" data-angle="story" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">📖 ビフォー・アフター</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">🪝 3. フックを選ぶ（最初の3秒）</h2>
+            <button id="btn-shuffle-hooks" type="button" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">↻ 別の案</button>
+          </div>
+          <div id="hooks-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-6 flex flex-col gap-5 lg:sticky lg:top-20">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">📝 穴埋め式の基本構成</h2>
+              <p id="script-metrics" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">0語 · 約0秒</p>
+            </div>
+            <button id="btn-regenerate" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">↻ リセット</button>
+          </div>
+          <div class="p-4 sm:p-5">
+            <textarea id="script-output" rows="15" class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 text-xs sm:text-[13.5px] leading-relaxed"></textarea>
+            <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <button id="btn-copy-clean" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">✂️ 本文のみコピー</button>
+              <button id="btn-copy-script" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600">📋 構成全体をコピー</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/40 to-violet-50/60 dark:from-slate-900 dark:via-indigo-950/25 dark:to-violet-950/30 p-4 sm:p-5 shadow-xs">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="eco.title">🎧 VolpSoundエコシステム＆Androidアプリ</span>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">台本作成や動画編集の最中ですか？</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300" data-i18n="eco.desc">サウンドスケープを探索し、Apple Musicで聴き、YouTubeでチャンネル登録、AndroidではVolpSound: Acoustic Notchを入手できます。</p>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700" data-i18n="eco.web">VolpSound Web</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.android">Androidアプリ</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.gumroad">Gumroadストア</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <aside class="volp-cta-box" aria-label="VolpSound オーディオ"><p class="volp-cta-title">コンテンツ制作中ですか？落ち着いた背景音で編集や執筆を</p><p class="volp-cta-text">長時間の編集には、YouTubeとApple MusicでVolpSoundのブラウンノイズや環境サウンドスケープを試すか、Gumroadでオーディオパックを入手できます。まずは無料のWAVサンプルパックからどうぞ。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=hooks_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">無料WAVサンプルパック</span></a><a data-volpsound-link="loops" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=hooks_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.loops">シームレス環境音ループWAVパック（$5）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Androidアプリ</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound Web</span></a></div></aside>
+<section class="volp-seo" aria-label="これらのツールについて">
+<h2>HookScript Studio：フック＆台本構成ジェネレーター</h2>
+<p>動画や投稿の出だしに悩んでいませんか？形式（ショート動画、テキストスレッド、カルーセル、チュートリアル）を選んでテーマと対象者を入力すると、フック案と穴埋め式の台本構成が表示され、ワンクリックでコピーできます。</p>
+<h2>使い方</h2><ol><li>形式を選びます：ショート動画（Reels/TikTok/Shorts）、スレッド、カルーセル、チュートリアル。</li><li>テーマと対象者を入力し、フックの切り口（実践ステップ、よくある失敗、ビフォー・アフター）と行動喚起を選びます。</li><li>フックを選んで構成を編集し、見出し行あり・なしを選んでコピーします。</li></ol>
+<p class="volp-note">フックはテーマを当てはめる穴埋めテンプレートで、AI生成文ではありません。すぐに表示され、ページ読み込み後はオフラインでも使えます。</p>
+<h2>よくある質問</h2><details><summary>ショート動画の「フック」とは何ですか？</summary><p>フックとは、動画の最初の1～3秒や投稿の1行目のことで、続きを見たり読んだりしたくなる約束や問いかけです。</p></details><details><summary>どの形式に対応していますか？</summary><p>ショート動画（30～60秒）、テキストのスレッド、7枚のカルーセル、長めのチュートリアル構成です。</p></details><details><summary>AIを使っていますか？</summary><p>いいえ。実績あるフックの型にテーマと対象者を組み合わせるため、結果はすぐに得られ予測可能です。ご自身の言い回しに合わせて編集してください。</p></details><details><summary>データはアップロードや保存されますか？</summary><p>いいえ。すべてブラウザ内で処理されるため、入力内容がサーバーに送信されることはありません。</p></details>
+<h2>関連ツール</h2><ul><li><a href="cover-thumbnail-maker.html">カバー・サムネイル・カルーセル作成ツール（PNG）</a></li><li><a href="social-media-character-counter.html">SNS文字数カウンター＆テキスト整形ツール</a></li><li><a href="focus-timer.html">集中・休憩インターバルタイマー</a></li></ul>
+</section>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-6 bg-white/50 dark:bg-slate-900/40 text-center text-xs">
+    <p><span data-i18n="footer.createdBy">無料ツール　制作：</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">VolpSound</a></p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const FORMAT_META = {
+        short: "30～60秒 · 素早く引きつける（Reels / TikTok / Shorts）",
+        thread: "5～7投稿 · 読みやすい（X / Threads）",
+        carousel: "7枚 · 保存されやすい（Instagram / LinkedIn）",
+        tutorial: "3～8分 · わかりやすい手順解説（YouTube / 長尺動画）"
+      };
+      const CTA_TEXTS = {
+        save: "いざ実践するときにすぐ見返せるよう、保存しておきましょう。",
+        comment: "「[キーワード]」とコメントすれば、完全版テンプレートをお送りします。",
+        follow: "[TOPIC] に関する実践的な仕組みをもっと知りたい方はフォローを。余計な話はしません。",
+        link: "完全版ツールはプロフィールのリンクからどうぞ。"
+      };
+      const HOOK_TEMPLATES = {
+        actionable: [
+          { tag: "好奇心を直撃", text: "{topic}ための最速の方法（高価なツールは不要）：" },
+          { tag: "具体的な約束", text: "{audience}が3つの簡単なステップで{topic}方法：" },
+          { tag: "実践的な裏ワザ", text: "{topic}方法について誰も教えてくれないけれど、今日から結果が変わるかもしれないこと：" },
+          { tag: "実証済みの近道", text: "ゼロから{topic}なら、私は絶対にこうします：" },
+          { tag: "一瞬でわかる対比", text: "{topic}ために何時間も無駄にするのはやめて、この3分の仕組みを使いましょう：" }
+        ],
+        mistakes: [
+          { tag: "失敗注意報", text: "{topic}とき、知らないうちに結果を台無しにしている3つのミス：" },
+          { tag: "思い込みと現実", text: "{topic}ためにこれを続けていると、気づかないうちに成長が遅くなります：" },
+          { tag: "クイック診断", text: "{topic}つもりが行き詰まっていませんか？おそらくミス2をしています：" },
+          { tag: "ズバリ解決", text: "{topic}ときにみんなが間違えていること（そして5分以内で直す方法）：" },
+          { tag: "耳の痛い真実", text: "{audience}が{topic}ことに失敗する本当の理由：" }
+        ],
+        story: [
+          { tag: "変化のストーリー", text: "{topic}ことに苦労していた私が、たった一つの変更で使いこなせるようになりました：" },
+          { tag: "ビフォー vs アフター", text: "半年前の{topic}ときのやり方と、半分の時間で済む今のやり方：" },
+          { tag: "学んだ教訓", text: "{topic}ことに挑戦する前に、誰かに教えてほしかったこと：" },
+          { tag: "実例", text: "{topic}ために5つの方法を試して、効果があったのはこれだけでした：" },
+          { tag: "転機", text: "{topic}ときの成果を何倍にもした小さな調整：" }
+        ]
+      };
+      const RANDOM_TOPICS = [
+        { topic: "画質を落とさず動画を速く編集する", audience: "コンテンツクリエイター" },
+        { topic: "2時間ぶっ通しで深い集中を保つ", audience: "起業家とクリエイター" },
+        { topic: "最初の3秒で視聴者をつかむ台本を書く", audience: "Reels・TikTokクリエイター" },
+        { topic: "自宅で撮った動画の音質を改善する", audience: "YouTuberとポッドキャスター" }
+      ];
+      const state = {
+        format: 'short',
+        angle: 'actionable',
+        topic: "画質を落とさず動画を速く編集する",
+        audience: "コンテンツクリエイター",
+        cta: 'save',
+        selectedHookIdx: 0,
+        hookOffset: 0
+      };
+      const badgeFormatDuration = document.getElementById('badge-format-duration');
+      const inputTopic = document.getElementById('input-topic');
+      const inputAudience = document.getElementById('input-audience');
+      const selectCta = document.getElementById('select-cta');
+      const hooksList = document.getElementById('hooks-list');
+      const scriptOutput = document.getElementById('script-output');
+      const scriptMetrics = document.getElementById('script-metrics');
+
+      function getResolvedHooks() {
+        const topicClean = state.topic.trim() || "メインテーマに取り組む";
+        const audienceClean = state.audience.trim() || 'creators';
+        const pool = HOOK_TEMPLATES[state.angle] || HOOK_TEMPLATES.actionable;
+        const rotated = [];
+        for (let i = 0; i < pool.length; i++) {
+          const item = pool[(i + state.hookOffset) % pool.length];
+          rotated.push({
+            tag: item.tag,
+            text: item.text.replace(/\{topic\}/g, topicClean).replace(/\{audience\}/g, audienceClean)
+          });
+        }
+        return rotated;
+      }
+
+      function buildStructureText() {
+        const hooks = getResolvedHooks();
+        const chosenHook = (hooks[state.selectedHookIdx] || hooks[0]).text;
+        const topicClean = state.topic.trim() || "[あなたのテーマ]";
+        const audienceClean = state.audience.trim() || 'creators';
+        const ctaLine = (CTA_TEXTS[state.cta] || CTA_TEXTS.save).replace('[TOPIC]', topicClean);
+
+        if (state.format === 'short') {
+          return `=== 🎬 ショート動画の台本（30～60秒） ===
+
+🪝 [0:00 - 0:03] フック：
+"${chosenHook}"
+
+⚡ [0:03 - 0:10] 課題：
+多くの${audienceClean}がここでつまずくのは、[よくある失敗]が原因です。
+
+💡 [0:10 - 0:40] 3つのカギ：
+• ステップ1：[アクション #1]
+• ステップ2：[アクション #2]
+• ステップ3：[アクション #3]
+
+🎯 [0:40 - 0:50] CTA：
+${ctaLine}`;
+        }
+        if (state.format === 'thread') {
+          return `=== 🧵 テキストスレッド ===
+
+1/4 [フック]
+${chosenHook}
+
+2/4 [本文]
+• [ポイント1]
+• [ポイント2]
+• [ポイント3]
+
+3/4 [具体例]
+[「${topicClean}」に関する実例]
+
+4/4 [CTA]
+${ctaLine}`;
+        }
+        if (state.format === 'carousel') {
+          return `=== 🖼️ カルーセル（7枚） ===
+
+スライド1：${chosenHook}
+スライド2：[課題]
+スライド3：[カギ1]
+スライド4：[カギ2]
+スライド5：[カギ3]
+スライド6：[チェックリスト]
+スライド7：${ctaLine}`;
+        }
+        return `=== 🎓 チュートリアル ===
+
+1. フック：
+"${chosenHook}"
+
+2. 手順：
+• ステップ1：[準備]
+• ステップ2：[実行]
+• ステップ3：[最適化]
+
+3. まとめ：
+${ctaLine}`;
+      }
+
+      function renderHooksList() {
+        const hooks = getResolvedHooks();
+        hooksList.innerHTML = hooks.map((h, idx) => {
+          const active = idx === state.selectedHookIdx;
+          return '<button type="button" data-hook-idx="' + idx + '" class="w-full text-left p-3 rounded-xl border ' +
+            (active ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/35' : 'border-slate-200 dark:border-slate-800') + '">' +
+            '<span class="text-[10px] font-bold uppercase text-indigo-600 dark:text-indigo-400">' + h.tag + '</span>' +
+            '<p class="text-xs sm:text-[13px] font-medium mt-0.5">"' + h.text + '"</p></button>';
+        }).join('');
+      }
+
+      function updateScriptMetrics() {
+        const text = scriptOutput.value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const seconds = Math.round((words / 150) * 60);
+        scriptMetrics.textContent = `${words}語 · 読了約${seconds}秒`;
+      }
+
+      function refreshAll() {
+        badgeFormatDuration.textContent = FORMAT_META[state.format] || '';
+        renderHooksList();
+        scriptOutput.value = buildStructureText();
+        updateScriptMetrics();
+      }
+
+      document.querySelectorAll('.format-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.format = btn.getAttribute('data-format');
+        refreshAll();
+      }));
+      document.querySelectorAll('.angle-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.angle = btn.getAttribute('data-angle');
+        state.selectedHookIdx = 0;
+        refreshAll();
+      }));
+      hooksList.addEventListener('click', e => {
+        const item = e.target.closest('[data-hook-idx]');
+        if (!item) return;
+        state.selectedHookIdx = Number(item.getAttribute('data-hook-idx'));
+        refreshAll();
+      });
+      document.getElementById('btn-shuffle-hooks').addEventListener('click', () => {
+        state.hookOffset = (state.hookOffset + 1) % 5;
+        refreshAll();
+      });
+      inputTopic.addEventListener('input', () => { state.topic = inputTopic.value; refreshAll(); });
+      inputAudience.addEventListener('input', () => { state.audience = inputAudience.value; refreshAll(); });
+      selectCta.addEventListener('change', () => { state.cta = selectCta.value; refreshAll(); });
+      document.getElementById('btn-regenerate').addEventListener('click', refreshAll);
+
+      let randomIdx = 0;
+      document.getElementById('btn-random').addEventListener('click', () => {
+        randomIdx = (randomIdx + 1) % RANDOM_TOPICS.length;
+        state.topic = RANDOM_TOPICS[randomIdx].topic;
+        state.audience = RANDOM_TOPICS[randomIdx].audience;
+        inputTopic.value = state.topic;
+        inputAudience.value = state.audience;
+        refreshAll();
+      });
+
+      document.getElementById('btn-copy-script').addEventListener('click', () => navigator.clipboard.writeText(scriptOutput.value));
+      document.getElementById('btn-copy-clean').addEventListener('click', () => {
+        const clean = scriptOutput.value.split('\n').filter(l => !l.trim().startsWith('===')).join('\n').trim();
+        navigator.clipboard.writeText(clean);
+      });
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('hookscript-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>

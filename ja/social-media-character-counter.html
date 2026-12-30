@@ -1,0 +1,159 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 6: contador-formateador-redes.html                            -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="ja" data-site-lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <script>
+    try {
+      var saved = localStorage.getItem('socialtext-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../tailwind.css" />
+  <title>Instagram・X・LinkedIn対応 文字数カウンター＆テキスト整形 | VolpSound</title>
+  <meta name="description" content="SNS向けの無料文字数・単語数カウンター。Instagram、LinkedIn、X、Threads、TikTok、YouTubeの上限を確認し、余分な空白や空行を整理できます。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ja/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Instagram・X・LinkedIn対応 文字数カウンター＆テキスト整形 | VolpSound" />
+  <meta property="og:description" content="SNS向けの無料文字数・単語数カウンター。Instagram、LinkedIn、X、Threads、TikTok、YouTubeの上限を確認し、余分な空白や空行を整理できます。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ja/social-media-character-counter.html" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Instagram・X・LinkedIn対応 文字数カウンター＆テキスト整形 | VolpSound" />
+  <meta name="twitter:description" content="SNS向けの無料文字数・単語数カウンター。Instagram、LinkedIn、X、Threads、TikTok、YouTubeの上限を確認し、余分な空白や空行を整理できます。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SocialText Studio：SNS文字数カウンター＆整形ツール","url":"https://volpcsinfo.github.io/utilsvolpsound/ja/social-media-character-counter.html","description":"SNS向けの無料文字数・単語数カウンター。Instagram、LinkedIn、X、Threads、TikTok、YouTubeの上限を確認し、余分な空白や空行を整理できます。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ツール","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"SocialText Studio：SNS文字数カウンター＆整形ツール","item":"https://volpcsinfo.github.io/utilsvolpsound/ja/social-media-character-counter.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Instagramのキャプションは何文字まで入力できますか？","acceptedAnswer":{"@type":"Answer","text":"このツールは、Instagramのキャプションの上限として2,200文字を基準に確認します。"}},{"@type":"Question","name":"整理ボタンは何をしますか？","acceptedAnswer":{"@type":"Answer","text":"行末の空白を削除し、連続する空白をまとめ、3行以上の空行を1行にします。"}},{"@type":"Question","name":"絵文字は正しく数えられますか？","acceptedAnswer":{"@type":"Answer","text":"テキストをコードポイントに分割し、絵文字1つを1文字として数えます。SNSによっては一部の絵文字やリンクの数え方が異なります。"}},{"@type":"Question","name":"データはアップロードや保存されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。すべてブラウザ内で処理されるため、入力内容がサーバーに送信されることはありません。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="social" class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 min-h-screen flex flex-col antialiased">
+
+  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-black text-sm">ST</div>
+        <div>
+          <h1 class="font-bold text-sm text-slate-900 dark:text-white">SocialText Studio</h1>
+          <p class="text-[10px] text-slate-500">VolpSound</p>
+        </div>
+      </div>
+      <button id="btn-theme" type="button" aria-label="テーマを切り替え" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-base">🌓</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+    <div class="grid lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 space-y-4">
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+          <div class="flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 dark:border-slate-800">
+            <button data-clean="magic" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600">✨ ワンタッチ整理</button>
+            <button id="btn-sample" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700">例を読み込む</button>
+            <button id="btn-clear" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-rose-600">クリア</button>
+          </div>
+          <textarea id="editor" rows="12" placeholder="Instagram、LinkedIn、X、TikTok用のテキストをここに貼り付けるか入力…" class="block w-full resize-y p-4 text-sm sm:text-base leading-relaxed bg-transparent focus:outline-none"></textarea>
+          <div class="flex items-center justify-between p-3 border-t border-slate-200 dark:border-slate-800">
+            <span id="stats-line" class="text-xs font-mono text-slate-500">0文字 · 0語</span>
+            <button id="btn-copy" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700">📋 整えたテキストをコピー</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="lg:col-span-2 space-y-4">
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <h2 class="text-sm font-bold mb-2.5">SNS別の文字数上限</h2>
+          <div id="limits-container" class="space-y-1.5 text-xs"></div>
+        </section>
+
+        <section class="rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/40 to-violet-50/60 dark:from-slate-900 dark:via-indigo-950/25 dark:to-violet-950/30 p-4 shadow-sm">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="eco.title">🎧 VolpSoundエコシステム＆Androidアプリ</span>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-300" data-i18n="eco.desc">サウンドスケープを探索し、Apple Musicで聴き、YouTubeでチャンネル登録、AndroidではVolpSound: Acoustic Notchを入手できます。</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-indigo-600" data-i18n="eco.web">VolpSound Web</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.android">Androidアプリ</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.gumroad">Gumroadストア</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <aside class="volp-cta-box" aria-label="VolpSound オーディオ"><p class="volp-cta-title">コンテンツ制作中ですか？落ち着いた背景音で編集や執筆を</p><p class="volp-cta-text">長時間の編集には、YouTubeとApple MusicでVolpSoundのブラウンノイズや環境サウンドスケープを試すか、Gumroadでオーディオパックを入手できます。まずは無料のWAVサンプルパックからどうぞ。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=social_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">無料WAVサンプルパック</span></a><a data-volpsound-link="loops" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=social_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.loops">シームレス環境音ループWAVパック（$5）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Androidアプリ</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound Web</span></a></div></aside>
+<section class="volp-seo" aria-label="これらのツールについて">
+<h2>SocialText Studio：SNS文字数カウンター＆整形ツール</h2>
+<p>キャプションや投稿を貼り付けると、文字数と単語数、各SNSの上限との比較がわかります。ワンクリック整理で二重の空白や余分な空行を取り除き、公開前に文章を整えられます。</p>
+<h2>使い方</h2><ol><li>エディターにテキストを貼り付けるか入力します。</li><li>文字数・単語数と上限表を確認します：Instagram 2,200、LinkedIn 3,000、X 280、Threads 500、TikTok 4,000、YouTube説明欄 5,000。</li><li>整理ボタンで空白を整え、整えたテキストをコピーします。</li></ol>
+<p class="volp-note">表示される上限は作成時点でツールに組み込んだ値です。各サービスで変更される場合があるため、公開前にご確認ください。</p>
+<h2>よくある質問</h2><details><summary>Instagramのキャプションは何文字まで入力できますか？</summary><p>このツールは、Instagramのキャプションの上限として2,200文字を基準に確認します。</p></details><details><summary>整理ボタンは何をしますか？</summary><p>行末の空白を削除し、連続する空白をまとめ、3行以上の空行を1行にします。</p></details><details><summary>絵文字は正しく数えられますか？</summary><p>テキストをコードポイントに分割し、絵文字1つを1文字として数えます。SNSによっては一部の絵文字やリンクの数え方が異なります。</p></details><details><summary>データはアップロードや保存されますか？</summary><p>いいえ。すべてブラウザ内で処理されるため、入力内容がサーバーに送信されることはありません。</p></details>
+<h2>関連ツール</h2><ul><li><a href="hook-script-generator.html">フック＆台本構成ジェネレーター</a></li><li><a href="cover-thumbnail-maker.html">カバー・サムネイル・カルーセル作成ツール（PNG）</a></li><li><a href="remove-duplicates-list-cleaner.html">リストクリーナー：重複削除＆CSV/TXT書き出し</a></li></ul>
+</section>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-8 bg-white/50 dark:bg-slate-900/40 text-center text-xs">
+    <p><span data-i18n="footer.createdBy">無料ツール　制作：</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">VolpSound</a></p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const NETS = [
+        { name: 'Instagram', limit: 2200 },
+        { name: 'LinkedIn', limit: 3000 },
+        { name: 'X (Twitter)', limit: 280 },
+        { name: 'Threads', limit: 500 },
+        { name: 'TikTok', limit: 4000 },
+        { name: "YouTube説明欄", limit: 5000 }
+      ];
+      const editor = document.getElementById('editor');
+      function updateAll() {
+        const text = editor.value;
+        const chars = Array.from(text).length;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        document.getElementById('stats-line').textContent = `${chars.toLocaleString('en-US')}文字 · ${words.toLocaleString('en-US')}語`;
+        document.getElementById('limits-container').innerHTML = NETS.map(n => {
+          const over = chars > n.limit;
+          return `<div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800"><span class="font-medium">${n.name}</span><span class="${over ? 'text-rose-600 font-bold' : 'text-slate-500'}">${chars}/${n.limit}</span></div>`;
+        }).join('');
+      }
+      editor.addEventListener('input', updateAll);
+      document.querySelector('[data-clean="magic"]').addEventListener('click', () => {
+        editor.value = editor.value.replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/ {2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+        updateAll();
+      });
+      document.getElementById('btn-sample').addEventListener('click', () => {
+        editor.value = "VolpSoundで、わかりやすく一貫したコンテンツを。投稿前に各SNSの上限を確認しましょう。";
+        updateAll();
+      });
+      document.getElementById('btn-clear').addEventListener('click', () => { editor.value = ''; updateAll(); });
+      document.getElementById('btn-copy').addEventListener('click', () => navigator.clipboard.writeText(editor.value));
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('socialtext-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+      updateAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko" data-site-lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --green: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.ok { color: var(--green); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--green); font-size: 0.86rem; font-weight: 600; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .notice-box {
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      color: #dbeafe;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .done strong { text-decoration: line-through; color: var(--muted); }
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>학습 플래너: 시험까지 남은 날에 단원 나누기 | VolpSound</title>
+  <meta name="description" content="무료 학습 플래너: 시험까지 남은 날에 단원을 나누고, 진도를 표시하고, 복습 계획을 복사하세요. 브라우저에 저장됩니다." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ko/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/organizador-estudio-repaso.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/study-planner-exam-review.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="학습 플래너: 시험까지 남은 날에 단원 나누기 | VolpSound" />
+  <meta property="og:description" content="무료 학습 플래너: 시험까지 남은 날에 단원을 나누고, 진도를 표시하고, 복습 계획을 복사하세요. 브라우저에 저장됩니다." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ko/study-planner-exam-review.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="학습 플래너: 시험까지 남은 날에 단원 나누기 | VolpSound" />
+  <meta name="twitter:description" content="무료 학습 플래너: 시험까지 남은 날에 단원을 나누고, 진도를 표시하고, 복습 계획을 복사하세요. 브라우저에 저장됩니다." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"단원별 학습·복습 플래너","url":"https://volpcsinfo.github.io/utilsvolpsound/ko/study-planner-exam-review.html","description":"무료 학습 플래너: 시험까지 남은 날에 단원을 나누고, 진도를 표시하고, 복습 계획을 복사하세요. 브라우저에 저장됩니다.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"도구","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"단원별 학습·복습 플래너","item":"https://volpcsinfo.github.io/utilsvolpsound/ko/study-planner-exam-review.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"시험 공부 계획은 어떻게 세우나요?","acceptedAnswer":{"@type":"Answer","text":"남은 날을 세고, 모든 주제나 단원을 적어 그 기간에 나눈 뒤, 마지막 며칠은 모의고사와 복습에 남겨 두세요. 나누는 일은 플래너가 해 줍니다."}},{"@type":"Question","name":"권장 날짜는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"목록 순서대로 입력한 일수에 고르게 배분하므로, 앞의 주제가 앞 날짜에 배정됩니다."}},{"@type":"Question","name":"계획을 공유할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. “학습 계획 복사”를 누르면 WhatsApp, 메모, 이메일에 붙여넣을 수 있는 텍스트 체크리스트가 만들어집니다."}},{"@type":"Question","name":"내 데이터는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"브라우저(기기의 로컬 저장소)에만 저장됩니다. 서버로 전송되지 않지만, 브라우저 데이터를 지우면 함께 삭제됩니다."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="study">
+  <div class="container">
+    <header>
+      <h1>단원별 학습·복습 플래너</h1>
+      <p>시험까지 남은 날에 범위를 나누고 복습 진도를 편하게 관리하세요.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="학생용 도구">
+      <a href="final-exam-grade-calculator.html">1. 성적·기말고사</a>
+      <a href="study-planner-exam-review.html" class="active">2. 학습 플래너</a>
+      <a href="application-requirements-checklist.html">3. 서류 체크리스트</a>
+      <a href="index.html">도구 더 보기</a>
+    </nav>
+
+    <section class="card">
+      <h2>1. 목표와 가능 일수</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="e-materia">과목 또는 시험</label>
+          <input type="text" id="e-materia" placeholder="예: 해부학 / 입학시험" />
+        </div>
+        <div class="field">
+          <label for="e-dias">공부 가능 일수</label>
+          <input type="number" id="e-dias" min="1" max="365" value="7" />
+        </div>
+        <div class="field">
+          <label for="e-minutos">하루 공부 시간(분)</label>
+          <input type="number" id="e-minutos" min="15" max="720" step="15" value="90" />
+        </div>
+      </div>
+
+      <h2 style="margin-top: 18px;">2. 복습할 주제나 단원 추가</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="e-tema">주제 / 챕터</label>
+          <input type="text" id="e-tema" placeholder="예: 1단원: 핵심 개념과 연습문제" />
+        </div>
+        <div class="field">
+          <label for="e-dificultad">우선순위</label>
+          <select id="e-dificultad">
+            <option value="High">높음(복습이 더 필요)</option>
+            <option value="Medium" selected>보통</option>
+            <option value="Low">낮음(빠른 복습)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-agregar">+ 주제 추가</button>
+        <button class="btn btn-secondary" id="btn-limpiar">범위 비우기</button>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">남은 주제</div>
+          <div class="value" id="res-pendientes">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">권장 속도</div>
+          <div class="value warn" id="res-ritmo">하루 0개 주제</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">진도율</div>
+          <div class="value ok" id="res-progreso">0%</div>
+        </div>
+      </div>
+
+      <div class="items-list" id="lista-temas"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-copiar">학습 계획 복사</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound 오디오"><p class="volp-cta-title">공부할 때 집중이 어렵나요? 브라운 노이즈와 집중용 사운드를 들어 보세요</p><p class="volp-cta-text">YouTube와 Apple Music에서 듣거나, 오프라인 공부용으로 Gumroad에서 VolpSound 오디오 팩을 내려받으세요. 무료 WAV 샘플 팩으로 시작해 보세요.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=study_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">무료 WAV 샘플 팩</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=study_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1시간·3시간 앰비언트 &amp; 빗소리 WAV 팩($9)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 앱</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 웹</span></a></div></aside>
+<section class="volp-seo" aria-label="이 도구들 소개">
+<h2>단원별 학습·복습 플래너</h2>
+<p>긴 시험 범위를 날짜별 복습 계획으로 바꿔 보세요. 가능한 일수를 입력하고 우선순위와 함께 주제를 추가하면, 플래너가 각 주제에 권장 날짜를 지정하고 하루당 주제 수를 보여 주며 체크할 때마다 진도를 기록합니다.</p>
+<h2>사용 방법</h2><ol><li>과목 또는 시험, 가능 일수, 하루 공부 시간을 입력하세요.</li><li>주제나 단원을 우선순위(높음, 보통, 낮음)와 함께 추가하세요.</li><li>끝낸 주제를 체크해 진도를 확인하고, 계획을 복사해 공유하거나 저장하세요.</li></ol>
+<p class="volp-note">주제는 나열한 순서대로 가능 일수에 고르게 배분됩니다. 하루 공부 시간은 복사한 계획에 참고용으로 표시되며 일정은 바꾸지 않습니다.</p>
+<h2>자주 묻는 질문</h2><details><summary>시험 공부 계획은 어떻게 세우나요?</summary><p>남은 날을 세고, 모든 주제나 단원을 적어 그 기간에 나눈 뒤, 마지막 며칠은 모의고사와 복습에 남겨 두세요. 나누는 일은 플래너가 해 줍니다.</p></details><details><summary>권장 날짜는 어떻게 계산하나요?</summary><p>목록 순서대로 입력한 일수에 고르게 배분하므로, 앞의 주제가 앞 날짜에 배정됩니다.</p></details><details><summary>계획을 공유할 수 있나요?</summary><p>네. “학습 계획 복사”를 누르면 WhatsApp, 메모, 이메일에 붙여넣을 수 있는 텍스트 체크리스트가 만들어집니다.</p></details><details><summary>내 데이터는 어디에 저장되나요?</summary><p>브라우저(기기의 로컬 저장소)에만 저장됩니다. 서버로 전송되지 않지만, 브라우저 데이터를 지우면 함께 삭제됩니다.</p></details>
+<h2>관련 도구</h2><ul><li><a href="final-exam-grade-calculator.html">가중 평균 성적·기말고사 점수 계산기</a></li><li><a href="focus-timer.html">집중·휴식 인터벌 타이머</a></li><li><a href="online-tone-generator.html">온라인 톤 생성기(Hz 주파수)</a></li></ul>
+</section>
+  <footer>
+      직접 사용하는 무료 도구입니다. 계산, 계획, 목록은 참고용이며 전적으로 입력한 데이터에 따라 달라집니다. 교육 기관이나 공식 기관을 대표하지 않으며, 맞춤 조언이나 1:1 지원을 포함하지 않습니다. 데이터는 브라우저에만 저장됩니다.
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_estudio_v1";
+      const elMateria = document.getElementById("e-materia");
+      const elDias = document.getElementById("e-dias");
+      const elMinutos = document.getElementById("e-minutos");
+      const elTema = document.getElementById("e-tema");
+      const elDif = document.getElementById("e-dificultad");
+
+      const listaEl = document.getElementById("lista-temas");
+      const resPend = document.getElementById("res-pendientes");
+      const resRitmo = document.getElementById("res-ritmo");
+      const resProg = document.getElementById("res-progreso");
+
+      let state = {
+        materia: "",
+        dias: 7,
+        minutos: 90,
+        temas: [
+          { titulo: "주제 1: 전체 요약과 기본 공식", dif: "High", hecho: false },
+          { titulo: "주제 2: 시험 유형 문제 풀이", dif: "High", hecho: false },
+          { titulo: "주제 3: 시간 제한 모의고사와 복습", dif: "Medium", hecho: false }
+        ]
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && Array.isArray(saved.temas)) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elMateria.value = state.materia;
+      elDias.value = state.dias;
+      elMinutos.value = state.minutos;
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function render() {
+        state.materia = elMateria.value;
+        state.dias = Math.max(1, parseInt(elDias.value, 10) || 1);
+        state.minutos = Math.max(15, parseInt(elMinutos.value, 10) || 60);
+
+        listaEl.innerHTML = "";
+        let hechos = 0;
+
+        state.temas.forEach((t, idx) => {
+          if (t.hecho) hechos++;
+          const diaAsignado = Math.min(state.dias, Math.floor((idx * state.dias) / Math.max(1, state.temas.length)) + 1);
+          const row = document.createElement("div");
+          row.className = "item-row" + (t.hecho ? " 완료" : "");
+          row.innerHTML = `
+            <div class="item-info" style="display:flex;align-items:center;gap:10px;">
+              <input type="checkbox" ${t.hecho ? "checked" : ""} style="width:18px;height:18px;cursor:pointer;" />
+              <div>
+                <strong>${escapeHtml(t.titulo)}</strong>
+                <span>권장 날짜: ${diaAsignado}일차 • 우선순위: ${(document.querySelector('option[value="'+t.dif+'"]')||{textContent:t.dif}).textContent.split(/ ?[(（]/)[0]}</span>
+              </div>
+            </div>
+            <button class="btn btn-danger">삭제</button>
+          `;
+          row.querySelector("input").addEventListener("change", (ev) => {
+            state.temas[idx].hecho = ev.target.checked;
+            render();
+          });
+          row.querySelector("button").addEventListener("click", () => {
+            state.temas.splice(idx, 1);
+            render();
+          });
+          listaEl.appendChild(row);
+        });
+
+        const total = state.temas.length;
+        const pendientes = total - hechos;
+        const ritmo = pendientes > 0 ? (pendientes / state.dias).toFixed(1) : "0";
+        const pct = total > 0 ? Math.round((hechos / total) * 100) : 0;
+
+        resPend.textContent = String(pendientes);
+        resRitmo.textContent = `하루 ${ritmo}개 주제`;
+        resProg.textContent = `${pct}%`;
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const titulo = elTema.value.trim();
+        if (!titulo) { elTema.focus(); return; }
+        state.temas.push({ titulo, dif: elDif.value, hecho: false });
+        elTema.value = "";
+        render();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.temas = [];
+        render();
+      });
+
+      [elMateria, elDias, elMinutos].forEach(el => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const titulo = state.materia.trim() ? `*학습 계획: ${state.materia.trim()}*` : "*학습·복습 계획*";
+        const lineas = state.temas.map((t, i) => `${t.hecho ? "[x]" : "[ ]"} ${i + 1}. ${t.titulo} (${(document.querySelector('option[value="'+t.dif+'"]')||{textContent:t.dif}).textContent.split(/ ?[(（]/)[0]})`);
+        const txt = [titulo, `남은 기간: ${state.dias}일(하루 ${state.minutos}분)`, "", ...lineas].join("\n");
+        navigator.clipboard?.writeText(txt);
+        const toast = document.getElementById("toast");
+        toast.textContent = "계획을 클립보드에 복사했습니다";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

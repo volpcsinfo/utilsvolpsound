@@ -1,0 +1,202 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 7: calculadora-habitos.html                                   -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="ko" data-site-lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <style>
+    :root { --bg: #0f1115; --surface: #181b22; --surface-2: #1f2430; --border: #2b3140; --text: #f1f5f9; --text-muted: #94a3b8; --accent: #6366f1; --success: #10b981; --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 1.85rem 1.25rem; width: 100%; flex: 1; }
+    header { text-align: center; margin-bottom: 2rem; }
+    .badge { display: inline-block; background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.32); padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.65rem; }
+    h1 { font-size: clamp(1.65rem, 3.8vw, 2.3rem); font-weight: 800; margin-bottom: 0.45rem; }
+    header p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.38rem; color: #e2e8f0; }
+    input, select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 0.68rem 0.85rem; font-size: 0.95rem; font-weight: 600; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .horizon-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .horizon-btn { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); border-radius: 9px; padding: 0.55rem; font-weight: 700; cursor: pointer; }
+    .horizon-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .summary-hero { background: linear-gradient(145deg, #1d222e, #13161e); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; margin-bottom: 1.1rem; }
+    .summary-total { font-size: clamp(2.1rem, 5vw, 2.9rem); font-weight: 800; color: var(--success); margin: 0.2rem 0; }
+    .chart-container { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.95rem; margin-bottom: 1.1rem; }
+    svg#progressChart { width: 100%; height: 200px; display: block; }
+    .volp-card { margin-top: 1.25rem; background: var(--volp-gradient); border: 1px solid rgba(129, 140, 248, 0.32); border-radius: 14px; padding: 1.25rem; }
+    .volp-card h2 { font-size: 1.03rem; color: #fff; margin: 0.3rem 0; }
+    .volp-card p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.9rem; }
+    .volp-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .volp-btn { text-decoration: none; padding: 0.48rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .volp-btn.primary { background: #fff; color: #1e1b4b; }
+    footer { border-top: 1px solid var(--border); padding: 1.85rem 1.25rem; text-align: center; margin-top: 2.5rem; background: #0b0d10; font-size: 0.85rem; }
+    footer a { color: #818cf8; text-decoration: none; }
+  </style>
+  <title>습관·목표 계산기 – 30일·90일·365일 예측 | VolpSound</title>
+  <meta name="description" content="무료 습관·목표 계산기: 매일 또는 매주의 노력이 30일, 90일, 365일 동안 얼마나 쌓이는지 간단한 그래프로 확인하세요." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ko/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-habitos.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/habit-goal-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/habit-goal-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="습관·목표 계산기 – 30일·90일·365일 예측 | VolpSound" />
+  <meta property="og:description" content="무료 습관·목표 계산기: 매일 또는 매주의 노력이 30일, 90일, 365일 동안 얼마나 쌓이는지 간단한 그래프로 확인하세요." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ko/habit-goal-calculator.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="습관·목표 계산기 – 30일·90일·365일 예측 | VolpSound" />
+  <meta name="twitter:description" content="무료 습관·목표 계산기: 매일 또는 매주의 노력이 30일, 90일, 365일 동안 얼마나 쌓이는지 간단한 그래프로 확인하세요." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"습관·목표 예측 계산기(30일, 90일, 365일)","url":"https://volpcsinfo.github.io/utilsvolpsound/ko/habit-goal-calculator.html","description":"무료 습관·목표 계산기: 매일 또는 매주의 노력이 30일, 90일, 365일 동안 얼마나 쌓이는지 간단한 그래프로 확인하세요.","applicationCategory":"LifestyleApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"도구","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"습관·목표 예측 계산기(30일, 90일, 365일)","item":"https://volpcsinfo.github.io/utilsvolpsound/ko/habit-goal-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"매일 하는 습관의 총량은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"하루 분량에 일수를 곱하고 시작값을 더합니다. 예를 들어 하루 30분씩 90일이면 2,700분입니다."}},{"@type":"Question","name":"주간 목표도 추적할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 빈도를 주간으로 바꾸면 선택한 기간에 걸쳐 주간 분량을 반영합니다."}},{"@type":"Question","name":"빼먹은 날도 반영하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 매일 또는 매주 계획을 지켰을 때의 결과를 보여 줍니다. 보수적으로 추정하려면 분량을 조금 낮게 입력하세요."}},{"@type":"Question","name":"내 데이터가 업로드되거나 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 처리는 브라우저에서 이루어지므로 입력한 내용은 어떤 서버로도 전송되지 않습니다."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="habits">
+
+  <div class="container">
+    <header>
+      <span class="badge">📈 꾸준함과 예측 • 30일, 90일, 365일</span>
+      <h1>습관·목표 예측 계산기(30일, 90일, 365일)</h1>
+      <p>매일 또는 매주의 목표가 30일, 90일, 365일 뒤 어디까지 가는지 명확한 그래프로 확인하세요.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="form-group">
+          <label for="habitName">습관 또는 목표 이름</label>
+          <input type="text" id="habitName" value="게시 / 연습 / 저축" />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="goalAmount">목표 분량</label>
+            <input type="number" id="goalAmount" value="30" min="0" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="cadence">빈도</label>
+            <select id="cadence">
+              <option value="daily" selected>매일</option>
+              <option value="weekly">매주</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="unitLabel">단위</label>
+            <input type="text" id="unitLabel" value="분" maxlength="14" />
+          </div>
+          <div class="form-group">
+            <label for="startAmount">시작값</label>
+            <input type="number" id="startAmount" value="0" min="0" step="1" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label>예측 기간</label>
+          <div class="horizon-pills">
+            <button type="button" class="horizon-btn" data-days="30">30일</button>
+            <button type="button" class="horizon-btn active" data-days="90">90일</button>
+            <button type="button" class="horizon-btn" data-days="365">365일</button>
+          </div>
+        </div>
+      </section>
+
+      <div>
+        <section class="card">
+          <div class="summary-hero">
+            <div id="summaryLabel" style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">90일 누적 합계</div>
+            <div class="summary-total" id="totalAccumulated">2,700분</div>
+            <div id="dailyAverageSub" style="font-size: 0.88rem; color: #cbd5e1;">하루 평균 30분</div>
+          </div>
+          <div class="chart-container">
+            <svg id="progressChart" viewBox="0 0 600 200" preserveAspectRatio="none">
+              <path id="areaPath" fill="rgba(99, 102, 241, 0.25)"></path>
+              <path id="linePath" fill="none" stroke="#818cf8" stroke-width="3"></path>
+            </svg>
+          </div>
+        </section>
+
+        <aside class="volp-card">
+          <span style="font-size: 0.72rem; text-transform: uppercase; color: #a5b4fc; font-weight: 700;" data-i18n="eco.title">🎧 VolpSound 생태계 &amp; Android 앱</span>
+          <h2>매일의 습관을 만들고 있나요?</h2>
+          <p data-i18n="eco.desc">사운드스케이프를 둘러보고, Apple Music에서 듣고, YouTube를 구독하거나 Android용 VolpSound: Acoustic Notch를 받아 보세요.</p>
+          <div class="volp-links">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">VolpSound 웹</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">Android 앱</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Gumroad 스토어</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="VolpSound 오디오"><p class="volp-cta-title">단순한 톤 이상을 원하시나요? VolpSound의 전체 사운드스케이프를 만나 보세요</p><p class="volp-cta-text">YouTube와 Apple Music에서 앰비언트 사운드, 브라운 노이즈, 집중용 오디오를 듣거나, Gumroad에서 전체 오디오 팩을 내려받으세요. 무료 WAV 샘플 팩으로 시작해 보세요.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=habits_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">무료 WAV 샘플 팩</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=habits_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1시간·3시간 앰비언트 &amp; 빗소리 WAV 팩($9)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 앱</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 웹</span></a></div></aside>
+<section class="volp-seo" aria-label="이 도구들 소개">
+<h2>습관·목표 예측 계산기(30일, 90일, 365일)</h2>
+<p>작은 노력도 매일 쌓이면 커집니다. 습관이나 목표, 매일 또는 매주 하는 분량, 시작값을 입력하면 30일, 90일, 365일 뒤의 누적 합계를 명확한 그래프로 보여 줍니다.</p>
+<h2>사용 방법</h2><ol><li>습관이나 목표의 이름을 정하고, 하루 또는 한 주의 분량을 분, 쪽, 달러 같은 단위와 함께 입력하세요.</li><li>이미 진행한 분량이 있다면 시작값을 추가하세요.</li><li>30일, 90일, 365일 중 기간을 골라 합계와 하루 평균을 확인하세요.</li></ol>
+<p class="volp-note">예측은 선형 방식입니다. 시작값에 하루 또는 주간 분량을 기간만큼 곱해 더하며, 복리나 빼먹은 날은 반영하지 않습니다.</p>
+<h2>자주 묻는 질문</h2><details><summary>매일 하는 습관의 총량은 어떻게 계산하나요?</summary><p>하루 분량에 일수를 곱하고 시작값을 더합니다. 예를 들어 하루 30분씩 90일이면 2,700분입니다.</p></details><details><summary>주간 목표도 추적할 수 있나요?</summary><p>네. 빈도를 주간으로 바꾸면 선택한 기간에 걸쳐 주간 분량을 반영합니다.</p></details><details><summary>빼먹은 날도 반영하나요?</summary><p>아니요. 매일 또는 매주 계획을 지켰을 때의 결과를 보여 줍니다. 보수적으로 추정하려면 분량을 조금 낮게 입력하세요.</p></details><details><summary>내 데이터가 업로드되거나 저장되나요?</summary><p>아니요. 모든 처리는 브라우저에서 이루어지므로 입력한 내용은 어떤 서버로도 전송되지 않습니다.</p></details>
+<h2>관련 도구</h2><ul><li><a href="focus-timer.html">집중·휴식 인터벌 타이머</a></li><li><a href="final-exam-grade-calculator.html">가중 평균 성적·기말고사 점수 계산기</a></li><li><a href="online-tone-generator.html">온라인 톤 생성기(Hz 주파수)</a></li></ul>
+</section>
+  <footer>
+    <span data-i18n="footer.createdBy">무료 도구 제작:</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    let activeDays = 90;
+    function updateCalculation() {
+      const goal = Math.max(0, parseFloat(document.getElementById('goalAmount').value) || 0);
+      const start = Math.max(0, parseFloat(document.getElementById('startAmount').value) || 0);
+      const cadence = document.getElementById('cadence').value;
+      const unit = document.getElementById('unitLabel').value.trim();
+
+      const valAt = d => cadence === 'weekly' ? start + (d / 7) * goal : start + d * goal;
+      const total = valAt(activeDays);
+      document.getElementById('summaryLabel').textContent = `${activeDays}일 누적 합계`;
+      document.getElementById('totalAccumulated').textContent = `${Number(total).toLocaleString('en-US', { maximumFractionDigits: 1 })} ${unit}`.trim();
+      document.getElementById('dailyAverageSub').textContent = `하루 평균 ${Number(total / activeDays).toLocaleString('en-US', { maximumFractionDigits: 1 })} ${unit}`.trim();
+
+      const maxVal = Math.max(total, 1);
+      const pts = [];
+      for (let i = 0; i <= 30; i++) {
+        const d = (i / 30) * activeDays;
+        const x = 10 + (i / 30) * 580;
+        const y = 185 - ((valAt(d) / maxVal) * 165);
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+      document.getElementById('linePath').setAttribute('d', 'M ' + pts.join(' L '));
+      document.getElementById('areaPath').setAttribute('d', 'M 10,185 L ' + pts.join(' L ') + ' L 590,185 Z');
+    }
+    document.querySelectorAll('.horizon-btn').forEach(btn => btn.addEventListener('click', () => {
+      activeDays = parseInt(btn.dataset.days, 10);
+      document.querySelectorAll('.horizon-btn').forEach(b => b.classList.toggle('active', b === btn));
+      updateCalculation();
+    }));
+    ['goalAmount', 'cadence', 'unitLabel', 'startAmount'].forEach(id => document.getElementById(id).addEventListener('input', updateCalculation));
+    updateCalculation();
+  </script>
+</body>
+</html>

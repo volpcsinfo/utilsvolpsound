@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko" data-site-lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.neutral { color: var(--blue); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .preview-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+      margin-top: 14px;
+    }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .nav-tools, .no-print, .ecosystem, footer { display: none !important; }
+      .card { border: none; background: #fff; padding: 0; }
+      .preview-box {
+        background: #fff;
+        color: #000;
+        border: 1px solid #ccc;
+        font-family: Arial, sans-serif;
+        font-size: 12pt;
+      }
+    }
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>WhatsApp 견적서 생성기 – 복사 또는 PDF 인쇄 | VolpSound</title>
+  <meta name="description" content="달러 견적서, 주문서, 프로포마를 빠르게 만들어 WhatsApp 서식으로 복사하거나 브라우저에서 PDF로 인쇄하세요. 무료, 가입 불필요." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ko/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-whatsapp.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/whatsapp-quote-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="WhatsApp 견적서 생성기 – 복사 또는 PDF 인쇄 | VolpSound" />
+  <meta property="og:description" content="달러 견적서, 주문서, 프로포마를 빠르게 만들어 WhatsApp 서식으로 복사하거나 브라우저에서 PDF로 인쇄하세요. 무료, 가입 불필요." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ko/whatsapp-quote-generator.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="WhatsApp 견적서 생성기 – 복사 또는 PDF 인쇄 | VolpSound" />
+  <meta name="twitter:description" content="달러 견적서, 주문서, 프로포마를 빠르게 만들어 WhatsApp 서식으로 복사하거나 브라우저에서 PDF로 인쇄하세요. 무료, 가입 불필요." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"WhatsApp 견적서·프로포마 생성기","url":"https://volpcsinfo.github.io/utilsvolpsound/ko/whatsapp-quote-generator.html","description":"달러 견적서, 주문서, 프로포마를 빠르게 만들어 WhatsApp 서식으로 복사하거나 브라우저에서 PDF로 인쇄하세요. 무료, 가입 불필요.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"도구","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"WhatsApp 견적서·프로포마 생성기","item":"https://volpcsinfo.github.io/utilsvolpsound/ko/whatsapp-quote-generator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"WhatsApp으로 견적서를 어떻게 보내나요?","acceptedAnswer":{"@type":"Answer","text":"품목을 추가하고 “WhatsApp용 복사”를 누른 뒤 대화창에 붙여넣으세요. 굵은 줄은 WhatsApp 서식으로 표시됩니다."}},{"@type":"Question","name":"견적서를 PDF로 저장할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. “인쇄 / PDF 저장”을 클릭하고 브라우저 인쇄 창에서 대상으로 “PDF로 저장”을 선택하세요."}},{"@type":"Question","name":"공식 세금계산서인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 참고용 간이 견적서 또는 프로포마입니다. 세무상 유효한 문서는 해당 국가의 규정을 따르세요."}},{"@type":"Question","name":"내 데이터는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"브라우저(기기의 로컬 저장소)에만 저장됩니다. 서버로 전송되지 않지만, 브라우저 데이터를 지우면 함께 삭제됩니다."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="whatsapp">
+  <div class="container">
+    <header>
+      <h1>WhatsApp 견적서·프로포마 생성기</h1>
+      <p>상품을 추가하고 전체 할인이나 배송비를 적용한 뒤, WhatsApp용 요약을 복사하거나 인쇄 / PDF로 저장하세요.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="소상공인용 도구">
+      <a href="selling-price-profit-calculator.html">1. 가격·수익</a>
+      <a href="whatsapp-quote-generator.html" class="active">2. WhatsApp·인쇄용 견적</a>
+      <a href="change-discount-promo-calculator.html">3. 거스름돈·행사</a>
+      <a href="index.html">도구 더 보기</a>
+    </nav>
+
+    <section class="card">
+      <div class="no-print">
+        <h2>견적 정보</h2>
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <div class="field">
+            <label for="w-negocio">사업체명 또는 이름(선택)</label>
+            <input type="text" id="w-negocio" placeholder="예: 북부상점 / 컨설팅" />
+          </div>
+          <div class="field">
+            <label for="w-cliente">고객(선택)</label>
+            <input type="text" id="w-cliente" placeholder="예: 홍길동" />
+          </div>
+          <div class="field">
+            <label for="w-fecha">날짜</label>
+            <input type="date" id="w-fecha" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="w-item-nombre">상품 또는 서비스</label>
+            <input type="text" id="w-item-nombre" placeholder="예: 선크림 / 12개들이 상자" />
+          </div>
+          <div class="field">
+            <label for="w-item-cant">수량</label>
+            <input type="number" id="w-item-cant" min="1" step="1" value="1" />
+          </div>
+          <div class="field">
+            <label for="w-item-precio">단가($)</label>
+            <input type="number" id="w-item-precio" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="field">
+            <label for="w-desc-global">전체 할인(%)</label>
+            <input type="number" id="w-desc-global" min="0" max="100" step="0.1" value="0" />
+          </div>
+          <div class="field">
+            <label for="w-envio">배송 / 배달비($)</label>
+            <input type="number" id="w-envio" min="0" step="0.01" value="0.00" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="btn-agregar">+ 품목 추가</button>
+          <button class="btn btn-secondary" id="btn-limpiar">목록 비우기</button>
+        </div>
+
+        <div class="items-list" id="lista-items"></div>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">품목 소계</div>
+          <div class="value neutral" id="w-subtotal">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">할인 / 배송비</div>
+          <div class="value warn" id="w-ajuste">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">최종 합계(USD)</div>
+          <div class="value" id="w-total">$0.00</div>
+        </div>
+      </div>
+
+      <div class="preview-box" id="w-preview"></div>
+
+      <div class="btn-row no-print">
+        <button class="btn" id="btn-copiar">WhatsApp용 복사</button>
+        <button class="btn btn-secondary" id="btn-imprimir">인쇄 / PDF 저장</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound 오디오"><p class="volp-cta-title">가게를 운영 중인가요? 잔잔한 배경 사운드와 함께 판매를 정리하세요</p><p class="volp-cta-text">주문을 관리하는 동안 YouTube와 Apple Music에서 VolpSound의 앰비언트 사운드와 브라운 노이즈를 듣거나, Gumroad에서 오디오 팩을 내려받으세요. 무료 WAV 샘플 팩으로 시작해 보세요.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=whatsapp_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">무료 WAV 샘플 팩</span></a><a data-volpsound-link="color" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=whatsapp_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.color">컬러 노이즈 60초 루프 WAV 팩($5)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 앱</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 웹</span></a></div></aside>
+<section class="volp-seo" aria-label="이 도구들 소개">
+<h2>WhatsApp 견적서·프로포마 생성기</h2>
+<p>깔끔한 견적서나 주문 요약을 몇 초 만에 만드세요. 수량과 단가를 넣어 상품을 추가하고 전체 할인이나 배송비를 적용한 뒤, WhatsApp식 굵은 글씨 서식으로 복사하거나 인쇄해 PDF로 저장하세요.</p>
+<h2>사용 방법</h2><ol><li>사업체명, 고객, 날짜를 입력하세요(모두 선택 사항).</li><li>각 상품이나 서비스를 수량·단가와 함께 추가한 뒤, 필요하면 전체 할인과 배송비를 설정하세요.</li><li>“WhatsApp용 복사”를 눌러 채팅에 붙여넣거나 “인쇄 / PDF 저장”을 사용하세요.</li></ol>
+<p class="volp-note">미리보기는 WhatsApp이 인식하는 굵은 글씨 서식인 *별표*를 사용합니다. 합계는 소계 − 할인 + 배송비로 계산합니다.</p>
+<h2>자주 묻는 질문</h2><details><summary>WhatsApp으로 견적서를 어떻게 보내나요?</summary><p>품목을 추가하고 “WhatsApp용 복사”를 누른 뒤 대화창에 붙여넣으세요. 굵은 줄은 WhatsApp 서식으로 표시됩니다.</p></details><details><summary>견적서를 PDF로 저장할 수 있나요?</summary><p>네. “인쇄 / PDF 저장”을 클릭하고 브라우저 인쇄 창에서 대상으로 “PDF로 저장”을 선택하세요.</p></details><details><summary>공식 세금계산서인가요?</summary><p>아니요. 참고용 간이 견적서 또는 프로포마입니다. 세무상 유효한 문서는 해당 국가의 규정을 따르세요.</p></details><details><summary>내 데이터는 어디에 저장되나요?</summary><p>브라우저(기기의 로컬 저장소)에만 저장됩니다. 서버로 전송되지 않지만, 브라우저 데이터를 지우면 함께 삭제됩니다.</p></details>
+<h2>관련 도구</h2><ul><li><a href="selling-price-profit-calculator.html">판매가·마진 계산기(USD)</a></li><li><a href="change-discount-promo-calculator.html">거스름돈·할인·3x2 행사 계산기</a></li><li><a href="quote-receipt-generator.html">견적서·영수증 생성기(PDF 저장)</a></li></ul>
+</section>
+  <footer>
+      직접 사용하는 무료 도구입니다. 계산과 서식은 참고용이며 전적으로 입력한 값에 따라 달라집니다. 회계·재무·세무 자문이 아니며 맞춤 지원을 포함하지 않습니다. 데이터는 브라우저에만 저장됩니다.
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_cotizador_ws_v1";
+      const elNegocio = document.getElementById("w-negocio");
+      const elCliente = document.getElementById("w-cliente");
+      const elFecha = document.getElementById("w-fecha");
+      const elItemNombre = document.getElementById("w-item-nombre");
+      const elItemCant = document.getElementById("w-item-cant");
+      const elItemPrecio = document.getElementById("w-item-precio");
+      const elDescGlobal = document.getElementById("w-desc-global");
+      const elEnvio = document.getElementById("w-envio");
+
+      const listaEl = document.getElementById("lista-items");
+      const subtotalEl = document.getElementById("w-subtotal");
+      const ajusteEl = document.getElementById("w-ajuste");
+      const totalEl = document.getElementById("w-total");
+      const previewEl = document.getElementById("w-preview");
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+      let state = { negocio: "", cliente: "", fecha: todayIso, descGlobal: 0, envio: 0, items: [] };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elNegocio.value = state.negocio;
+      elCliente.value = state.cliente;
+      elFecha.value = state.fecha || todayIso;
+      elDescGlobal.value = state.descGlobal;
+      elEnvio.value = state.envio;
+
+      function money(n) { return "$" + (Number.isFinite(n) ? n.toFixed(2) : "0.00"); }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function render() {
+        state.negocio = elNegocio.value;
+        state.cliente = elCliente.value;
+        state.fecha = elFecha.value;
+        state.descGlobal = Math.min(100, Math.max(0, parseFloat(elDescGlobal.value) || 0));
+        state.envio = Math.max(0, parseFloat(elEnvio.value) || 0);
+
+        listaEl.innerHTML = "";
+        let subtotal = 0;
+
+        state.items.forEach((it, idx) => {
+          const line = it.cant * it.precio;
+          subtotal += line;
+          const row = document.createElement("div");
+          row.className = "item-row";
+          row.innerHTML = `
+            <div class="item-info">
+              <strong>${escapeHtml(it.nombre)}</strong>
+              <span>${it.cant} x ${money(it.precio)} = ${money(line)}</span>
+            </div>
+            <button class="btn btn-danger" data-idx="${idx}">삭제</button>
+          `;
+          row.querySelector("button").addEventListener("click", () => {
+            state.items.splice(idx, 1);
+            render();
+          });
+          listaEl.appendChild(row);
+        });
+
+        const descMonto = subtotal * (state.descGlobal / 100);
+        const total = Math.max(0, subtotal - descMonto + state.envio);
+
+        subtotalEl.textContent = money(subtotal);
+        ajusteEl.textContent = (descMonto > 0 ? `-${money(descMonto)} ` : "") + (state.envio > 0 ? `+${money(state.envio)}` : (descMonto === 0 ? "$0.00" : ""));
+        totalEl.textContent = money(total);
+
+        const titulo = state.negocio.trim() ? `*견적서 - ${state.negocio.trim()}*` : "*견적 / 주문*";
+        const meta = [
+          state.cliente.trim() ? `고객: ${state.cliente.trim()}` : null,
+          state.fecha ? `날짜: ${state.fecha}` : null
+        ].filter(Boolean).join(" | ");
+
+        const lineasItems = state.items.length
+          ? state.items.map(it => `• ${it.cant}x ${it.nombre} (개당 ${money(it.precio)}) = ${money(it.cant * it.precio)}`)
+          : ["• (위에서 상품을 추가하면 견적이 생성됩니다)"];
+
+        const resumen = [
+          `소계: ${money(subtotal)}`,
+          descMonto > 0 ? `할인(${state.descGlobal}%): -${money(descMonto)}` : null,
+          state.envio > 0 ? `배송 / 배달비: ${money(state.envio)}` : null,
+          `*결제 금액: ${money(total)}*`
+        ].filter(Boolean);
+
+        previewEl.textContent = [titulo, meta || null, "", ...lineasItems, "", ...resumen]
+          .filter(v => v !== null)
+          .join("\n");
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const nombre = elItemNombre.value.trim() || "상품";
+        const cant = Math.max(1, parseInt(elItemCant.value, 10) || 1);
+        const precio = Math.max(0, parseFloat(elItemPrecio.value) || 0);
+        if (precio <= 0) { elItemPrecio.focus(); return; }
+        state.items.push({ nombre, cant, precio });
+        elItemNombre.value = "";
+        elItemCant.value = 1;
+        elItemPrecio.value = "";
+        render();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.items = [];
+        render();
+      });
+
+      [elNegocio, elCliente, elFecha, elDescGlobal, elEnvio].forEach(el => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        navigator.clipboard?.writeText(previewEl.textContent);
+        const toast = document.getElementById("toast");
+        toast.textContent = "복사했습니다. WhatsApp에 바로 붙여넣으세요";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      document.getElementById("btn-imprimir").addEventListener("click", () => window.print());
+
+      render();
+    })();
+  </script>
+</body>
+</html>

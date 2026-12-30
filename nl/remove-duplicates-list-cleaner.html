@@ -1,0 +1,156 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 11: limpiador-listas-csv.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="nl" data-site-lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <style>
+    :root { --bg: #0f1115; --surface: #181b22; --surface-2: #1f2430; --border: #2b3140; --text: #f1f5f9; --text-muted: #94a3b8; --accent: #6366f1; --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.85rem 1.25rem; width: 100%; flex: 1; }
+    header { text-align: center; margin-bottom: 2rem; }
+    .badge { display: inline-block; background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.32); padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.65rem; }
+    h1 { font-size: clamp(1.65rem, 3.8vw, 2.3rem); font-weight: 800; margin-bottom: 0.45rem; }
+    header p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem; }
+    textarea { width: 100%; min-height: 280px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; color: var(--text); padding: 0.9rem; font-family: ui-monospace, monospace; margin-bottom: 0.85rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { border: none; border-radius: 10px; padding: 0.7rem 0.95rem; font-size: 0.86rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; }
+    .btn.sec { background: var(--surface-2); border: 1px solid var(--border); }
+    .volp-card { margin-top: 1.25rem; background: var(--volp-gradient); border: 1px solid rgba(129, 140, 248, 0.32); border-radius: 14px; padding: 1.25rem; }
+    .volp-card h2 { font-size: 1.02rem; color: #fff; margin: 0.3rem 0; }
+    .volp-card p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.9rem; }
+    .volp-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .volp-btn { text-decoration: none; padding: 0.48rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .volp-btn.primary { background: #fff; color: #1e1b4b; }
+    footer { border-top: 1px solid var(--border); padding: 1.85rem 1.25rem; text-align: center; margin-top: 2.5rem; background: #0b0d10; font-size: 0.85rem; }
+    footer a { color: #818cf8; text-decoration: none; }
+  </style>
+  <title>Duplicaten uit een lijst verwijderen online &amp; CSV-regels opschonen | VolpSound</title>
+  <meta name="description" content="Gratis online lijstopschoner: verwijder dubbele regels, trim spaties, schrap lege regels, sorteer A–Z en exporteer naar TXT of CSV. 100% in je browser, niets geüpload." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/nl/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/limpiador-listas-csv.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/remove-duplicates-list-cleaner.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Duplicaten uit een lijst verwijderen online &amp; CSV-regels opschonen | VolpSound" />
+  <meta property="og:description" content="Gratis online lijstopschoner: verwijder dubbele regels, trim spaties, schrap lege regels, sorteer A–Z en exporteer naar TXT of CSV. 100% in je browser, niets geüpload." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/nl/remove-duplicates-list-cleaner.html" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Duplicaten uit een lijst verwijderen online &amp; CSV-regels opschonen | VolpSound" />
+  <meta name="twitter:description" content="Gratis online lijstopschoner: verwijder dubbele regels, trim spaties, schrap lege regels, sorteer A–Z en exporteer naar TXT of CSV. 100% in je browser, niets geüpload." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Duplicaten uit een lijst verwijderen & CSV-regels opschonen","url":"https://volpcsinfo.github.io/utilsvolpsound/nl/remove-duplicates-list-cleaner.html","description":"Gratis online lijstopschoner: verwijder dubbele regels, trim spaties, schrap lege regels, sorteer A–Z en exporteer naar TXT of CSV. 100% in je browser, niets geüpload.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"nl","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"Duplicaten uit een lijst verwijderen & CSV-regels opschonen","item":"https://volpcsinfo.github.io/utilsvolpsound/nl/remove-duplicates-list-cleaner.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hoe verwijder ik online duplicaten uit een lijst?","acceptedAnswer":{"@type":"Answer","text":"Plak de lijst met één item per regel en klik op Opschonen. Herhaalde regels worden verwijderd en de eerste blijft behouden."}},{"@type":"Question","name":"Zijn duplicaten hoofdlettergevoelig?","acceptedAnswer":{"@type":"Answer","text":"Nee. “Name@Mail.com” en “name@mail.com” worden als dezelfde regel gezien."}},{"@type":"Question","name":"Wordt mijn lijst ergens geüpload?","acceptedAnswer":{"@type":"Answer","text":"Nee. Het opschonen gebeurt in je browser, waardoor het geschikt is voor privélijsten zoals e-mailadressen."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="csv">
+
+  <div class="container">
+    <header>
+      <span class="badge">🔒 100% privé • Je gegevens verlaten je browser nooit</span>
+      <h1>Duplicaten uit een lijst verwijderen &amp; CSV-regels opschonen</h1>
+      <p>Plak e-mails, codes, namen of CSV-regels; verwijder duplicaten en lege regels, sorteer alfabetisch en exporteer naar <strong>.TXT</strong> of <strong>.CSV</strong>.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <textarea id="inputArea" placeholder="Plak hier je lijst of CSV..."></textarea>
+        <div class="actions">
+          <button type="button" class="btn" id="cleanBtn">✨ Duplicaten &amp; lege regels opschonen</button>
+          <button type="button" class="btn sec" id="sortBtn">↕ Sorteren A–Z</button>
+        </div>
+      </section>
+
+      <div>
+        <section class="card">
+          <textarea id="outputArea" readonly placeholder="Opgeschoond resultaat..."></textarea>
+          <div class="actions">
+            <button type="button" class="btn" id="copyBtn">📋 Resultaat kopiëren</button>
+            <button type="button" class="btn sec" id="dlTxtBtn">⬇ .TXT</button>
+            <button type="button" class="btn sec" id="dlCsvBtn">⬇ .CSV</button>
+          </div>
+        </section>
+
+        <aside class="volp-card">
+          <span style="font-size: 0.72rem; text-transform: uppercase; color: #a5b4fc; font-weight: 700;" data-i18n="eco.title">🎧 VolpSound-ecosysteem &amp; Android-app</span>
+          <h2>Data aan het filteren of aan je projecten aan het werk?</h2>
+          <p data-i18n="eco.desc">Ontdek soundscapes, luister op Apple Music, abonneer je op YouTube of download VolpSound: Acoustic Notch op Android.</p>
+          <div class="volp-links">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">VolpSound-website</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">Android-app</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Gumroad-winkel</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="VolpSound-audio"><p class="volp-cta-title">Uren bezig met data en code? Blijf gefocust met achtergrondgeluid</p><p class="volp-cta-text">Probeer bruine ruis en focus-soundscapes van VolpSound op YouTube en Apple Music, of download audiopakketten op Gumroad. Begin met het gratis WAV-proefpakket.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=csv_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">Gratis WAV-proefpakket</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=csv_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">WAV-pakket ambient &amp; regen, 1u &amp; 3u ($9)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android-app</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound-website</span></a></div></aside>
+<section class="volp-seo" aria-label="Over deze tools">
+<h2>Duplicaten uit een lijst verwijderen &amp; CSV-regels opschonen</h2>
+<p>Plak een lijst met e-mails, codes, namen of CSV-regels en schoon die met één klik op: duplicaten worden verwijderd, spaties getrimd, lege regels geschrapt en, als je wilt, de lijst gesorteerd van A–Z. Kopieer hem daarna of exporteer als TXT of CSV.</p>
+<h2>Zo werkt het</h2><ol><li>Plak je lijst, één item of rij per regel.</li><li>Klik op Duplicaten en lege regels opschonen, of op Sorteren A–Z.</li><li>Kopieer het resultaat of download het als .TXT- of .CSV-bestand.</li></ol>
+<p class="volp-note">Duplicaten worden per hele regel gedetecteerd, ongeacht hoofdletters, en elke regel telt als één item, dus CSV-kolommen worden niet gesplitst.</p>
+<h2>Veelgestelde vragen</h2><details><summary>Hoe verwijder ik online duplicaten uit een lijst?</summary><p>Plak de lijst met één item per regel en klik op Opschonen. Herhaalde regels worden verwijderd en de eerste blijft behouden.</p></details><details><summary>Zijn duplicaten hoofdlettergevoelig?</summary><p>Nee. “Name@Mail.com” en “name@mail.com” worden als dezelfde regel gezien.</p></details><details><summary>Wordt mijn lijst ergens geüpload?</summary><p>Nee. Het opschonen gebeurt in je browser, waardoor het geschikt is voor privélijsten zoals e-mailadressen.</p></details>
+<h2>Verwante tools</h2><ul><li><a href="json-formatter-utm-builder.html">JSON-formatter &amp; UTM-linkbuilder</a></li><li><a href="social-media-character-counter.html">Tekenteller &amp; tekstopmaker voor sociale media</a></li><li><a href="quote-receipt-generator.html">Generator voor offertes &amp; kwitanties (opslaan als PDF)</a></li></ul>
+</section>
+  <footer>
+    <span data-i18n="footer.createdBy">Een gratis tool gemaakt door</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    const inp = document.getElementById('inputArea');
+    const out = document.getElementById('outputArea');
+    function runClean(sortAsc) {
+      let lines = inp.value.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+      const seen = new Set();
+      lines = lines.filter(l => {
+        const k = l.toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k); return true;
+      });
+      if (sortAsc) lines.sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base', numeric: true }));
+      out.value = lines.join('\n');
+    }
+    function downloadFile(name, mime) {
+      if (!out.value) return;
+      const blob = new Blob(['\uFEFF' + out.value], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; a.click();
+      URL.revokeObjectURL(url);
+    }
+    inp.addEventListener('input', () => runClean(false));
+    document.getElementById('cleanBtn').addEventListener('click', () => runClean(false));
+    document.getElementById('sortBtn').addEventListener('click', () => runClean(true));
+    document.getElementById('copyBtn').addEventListener('click', () => navigator.clipboard.writeText(out.value));
+    document.getElementById('dlTxtBtn').addEventListener('click', () => downloadFile('clean-list-volpsound.txt', 'text/plain;charset=utf-8'));
+    document.getElementById('dlCsvBtn').addEventListener('click', () => downloadFile('clean-data-volpsound.csv', 'text/csv;charset=utf-8'));
+  </script>
+</body>
+</html>

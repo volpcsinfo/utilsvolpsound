@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ko" data-site-lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="keywords" content="generador de cotizaciones gratis, hacer recibo pdf online, plantilla cotizacion freelance, presupuesto imprimible pdf" />
+  <meta name="author" content="VolpSound" />
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #1f2430;
+      --border: #2b3140;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --success: #10b981;
+      --danger: #ef4444;
+      --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    .app-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .app-header h1 {
+      font-size: clamp(1.65rem, 3.8vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+
+    .app-header p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .toolbar label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    select, input[type="number"].mini-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    input[type="number"].mini-input {
+      width: 72px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.18s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #282f3e;
+    }
+
+    .invoice-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 2.25rem;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      border: 1px solid #e2e8f0;
+    }
+
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .doc-top {
+        flex-direction: column;
+      }
+      .invoice-sheet {
+        padding: 1.35rem;
+      }
+    }
+
+    .doc-type-input {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 0.15rem 0.35rem;
+      width: 100%;
+      max-width: 300px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .doc-type-input:hover, .doc-type-input:focus {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    @media (max-width: 600px) {
+      .doc-meta {
+        text-align: left;
+      }
+    }
+
+    .meta-row {
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+
+    @media (max-width: 600px) {
+      .meta-row {
+        justify-content: flex-start;
+      }
+    }
+
+    .meta-row input {
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 0.22rem 0.45rem;
+      font-size: 0.85rem;
+      color: #0f172a;
+      background: #f8fafc;
+      width: 135px;
+    }
+
+    .parties {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .parties {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .party-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .party-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .party-box input, .party-box textarea {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #0f172a;
+      font-size: 0.88rem;
+      border-radius: 5px;
+      padding: 0.2rem 0.35rem;
+      margin-bottom: 0.25rem;
+      resize: none;
+    }
+
+    .party-box input.party-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .party-box input:hover, .party-box input:focus,
+    .party-box textarea:hover, .party-box textarea:focus {
+      border-color: #cbd5e1;
+      background: #ffffff;
+      outline: none;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+
+    .items-table th {
+      text-align: left;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 0.65rem 0.6rem;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .items-table th.num, .items-table td.num {
+      text-align: right;
+    }
+
+    .items-table td {
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .items-table input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #0f172a;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.35rem;
+      border-radius: 5px;
+    }
+
+    .items-table input.num-input {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .items-table input:hover, .items-table input:focus {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .row-subtotal {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #0f172a;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .btn-remove {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.2rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    .btn-remove:hover {
+      color: var(--danger);
+      background: #fee2e2;
+    }
+
+    .add-item-wrap {
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-add-item {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 0.48rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add-item:hover {
+      background: #e2e8f0;
+    }
+
+    .doc-bottom {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 650px) {
+      .doc-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .notes-box label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .notes-box textarea {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    .totals-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 0.45rem;
+    }
+
+    .total-line.grand {
+      border-top: 2px solid #cbd5e1;
+      padding-top: 0.65rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .print-feedback {
+      display: none;
+      margin-top: 1rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+
+    .print-feedback.visible {
+      display: block;
+    }
+
+    .print-feedback strong {
+      color: var(--success);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .print-feedback a {
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    .volp-card {
+      background: var(--volp-gradient);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .volp-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a5b4fc;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .volp-card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.45rem;
+    }
+
+    .volp-card p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 0.95rem;
+    }
+
+    .volp-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .volp-btn {
+      text-decoration: none;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background 0.18s;
+    }
+
+    .volp-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .volp-btn.primary {
+      background: #ffffff;
+      color: #1e1b4b;
+      border-color: #ffffff;
+    }
+
+    .volp-btn.primary:hover {
+      background: #e2e8f0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.85rem 1.25rem;
+      text-align: center;
+      margin-top: 2.5rem;
+      background: #0b0d10;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-brand a {
+      color: #818cf8;
+      text-decoration: none;
+    }
+
+    .footer-desc {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      max-width: 540px;
+      margin: 0 auto 0.9rem;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+
+      .no-print,
+      .app-header,
+      .toolbar,
+      .workspace aside,
+      .btn-add-item,
+      .btn-remove,
+      .print-feedback,
+      footer {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .workspace {
+        display: block;
+      }
+
+      .invoice-sheet {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        width: 100%;
+      }
+
+      .items-table th:last-child,
+      .items-table td:last-child {
+        display: none;
+      }
+
+      input, textarea {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      .party-box, .totals-box {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+  <title>무료 견적서·영수증 생성기 – PDF 저장 | VolpSound</title>
+  <meta name="description" content="간단한 견적서, 예상 견적, 결제 영수증을 온라인에서 만드세요. 품목, 수량, 세금을 추가하면 합계가 자동 계산되며, 깔끔한 PDF로 인쇄하거나 저장할 수 있습니다." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ko/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-recibo.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/quote-receipt-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="무료 견적서·영수증 생성기 – PDF 저장 | VolpSound" />
+  <meta property="og:description" content="간단한 견적서, 예상 견적, 결제 영수증을 온라인에서 만드세요. 품목, 수량, 세금을 추가하면 합계가 자동 계산되며, 깔끔한 PDF로 인쇄하거나 저장할 수 있습니다." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ko/quote-receipt-generator.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="무료 견적서·영수증 생성기 – PDF 저장 | VolpSound" />
+  <meta name="twitter:description" content="간단한 견적서, 예상 견적, 결제 영수증을 온라인에서 만드세요. 품목, 수량, 세금을 추가하면 합계가 자동 계산되며, 깔끔한 PDF로 인쇄하거나 저장할 수 있습니다." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"견적서·영수증 PDF 생성기","url":"https://volpcsinfo.github.io/utilsvolpsound/ko/quote-receipt-generator.html","description":"간단한 견적서, 예상 견적, 결제 영수증을 온라인에서 만드세요. 품목, 수량, 세금을 추가하면 합계가 자동 계산되며, 깔끔한 PDF로 인쇄하거나 저장할 수 있습니다.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"도구","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"견적서·영수증 PDF 생성기","item":"https://volpcsinfo.github.io/utilsvolpsound/ko/quote-receipt-generator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"견적서를 PDF로 저장하려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"“인쇄 / PDF 저장”을 클릭하고 브라우저 인쇄 창에서 대상으로 “PDF로 저장”을 선택하세요."}},{"@type":"Question","name":"견적서와 영수증의 차이는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"견적서나 예상 견적은 작업 전에 제안하는 가격을, 영수증은 이미 이루어진 결제를 확인해 줍니다. 이 도구에서 둘 사이를 전환할 수 있습니다."}},{"@type":"Question","name":"세금과 여러 품목을 추가할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 필요한 만큼 품목을 추가하고 세율을 설정하면 소계, 세금, 합계가 자동 계산됩니다."}},{"@type":"Question","name":"내 데이터가 업로드되거나 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 처리는 브라우저에서 이루어지므로 입력한 내용은 어떤 서버로도 전송되지 않습니다."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="quote">
+
+  <div class="container">
+    <header class="app-header">
+      <span class="badge">인쇄용 보기 • PDF 저장</span>
+      <h1 data-i18n="tool.quote.title">견적서·영수증 PDF 생성기</h1>
+      <p data-i18n="tool.quote.desc">합계가 자동 계산되는 간단한 견적서나 영수증을 만들고, 인쇄하거나 보낼 수 있는 깔끔한 PDF로 저장하세요.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <label>
+          유형:
+          <select id="docMode" aria-label="문서 유형">
+            <option value="QUOTE">견적서</option>
+            <option value="PAYMENT RECEIPT">간이 영수증</option>
+            <option value="ESTIMATE">예상 견적서</option>
+          </select>
+        </label>
+
+        <label>
+          통화:
+          <select id="currency" aria-label="통화">
+            <option value="$">$ (USD / CAD / MXN)</option>
+            <option value="€">€ (EUR)</option>
+            <option value="£">£ (GBP)</option>
+          </select>
+        </label>
+
+        <label>
+          세금(%):
+          <input type="number" id="taxRate" class="mini-input" value="0" min="0" max="100" step="0.5" />
+        </label>
+      </div>
+
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-secondary" id="resetBtn">↺ 지우기</button>
+        <button type="button" class="btn btn-primary" id="printBtn">🖨️ 인쇄 / PDF 저장</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <main>
+        <article class="invoice-sheet" id="invoiceSheet">
+          <div class="doc-top">
+            <div>
+              <input type="text" id="docTitle" class="doc-type-input" value="견적서" aria-label="문서 제목" />
+              <div style="font-size: 0.82rem; color: #64748b; margin-top: 0.25rem;">
+                텍스트를 클릭하면 바로 수정할 수 있습니다
+              </div>
+            </div>
+
+            <div class="doc-meta">
+              <div class="meta-row">
+                <span>번호:</span>
+                <input type="text" id="docNumber" value="QUO-001" />
+              </div>
+              <div class="meta-row">
+                <span>날짜:</span>
+                <input type="date" id="docDate" />
+              </div>
+              <div class="meta-row">
+                <span>유효 기한:</span>
+                <input type="text" id="docDue" value="15일" />
+              </div>
+            </div>
+          </div>
+
+          <div class="parties">
+            <div class="party-box">
+              <span class="party-label">보내는 사람(사업체 / 프리랜서)</span>
+              <input type="text" class="party-name" id="fromName" value="이름 또는 스튜디오명" placeholder="이름 또는 브랜드" />
+              <input type="text" id="fromContact" value="email@example.com • @yourhandle" placeholder="이메일, 전화번호 또는 웹사이트" />
+              <textarea id="fromAddress" rows="2" placeholder="도시, 국가 또는 세금 정보">도시 / 국가</textarea>
+            </div>
+
+            <div class="party-box">
+              <span class="party-label">받는 사람(고객)</span>
+              <input type="text" class="party-name" id="toName" value="" placeholder="고객명 또는 회사명" />
+              <input type="text" id="toContact" value="" placeholder="고객 이메일 또는 연락처" />
+              <textarea id="toAddress" rows="2" placeholder="고객 프로젝트 또는 주소"></textarea>
+            </div>
+          </div>
+
+          <table class="items-table" id="itemsTable">
+            <thead>
+              <tr>
+                <th style="width: 48%;">내용 / 품목</th>
+                <th class="num" style="width: 14%;">수량</th>
+                <th class="num" style="width: 18%;">단가</th>
+                <th class="num" style="width: 15%;">소계</th>
+                <th style="width: 5%;" aria-label="삭제"></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+
+          <div class="add-item-wrap">
+            <button type="button" class="btn-add-item" id="addItemBtn">+ 품목 추가</button>
+          </div>
+
+          <div class="doc-bottom">
+            <div class="notes-box">
+              <label for="docNotes">비고, 결제 조건 또는 기타 조건</label>
+              <textarea id="docNotes">착수금 50%, 납품 시 50%. 작업 범위가 늘어나면 가격이 변동될 수 있습니다.</textarea>
+            </div>
+
+            <div class="totals-box">
+              <div class="total-line">
+                <span>소계</span>
+                <strong id="subtotalDisplay">$0.00</strong>
+              </div>
+              <div class="total-line">
+                <span>세금 (<span id="taxLabel">0</span>%)</span>
+                <strong id="taxDisplay">$0.00</strong>
+              </div>
+              <div class="total-line grand">
+                <span>합계</span>
+                <span id="totalDisplay">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="print-feedback" id="printFeedback">
+          <strong>인쇄 보기 준비 완료 — 업무를 마무리하거나 납품을 준비 중인가요?</strong>
+          사운드스케이프와 집중용 기능성 오디오 듣기:
+          <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+          또는 여기에서 확인: <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener">Apple Music</a>.
+        </div>
+      </main>
+
+      <aside class="volp-card">
+        <span class="volp-tag" data-i18n="eco.title">🎧 VolpSound 생태계 &amp; Android 앱</span>
+        <h2>편집, 글쓰기, 견적서 작업 중인가요?</h2>
+        <p data-i18n="eco.desc">사운드스케이프를 둘러보고, Apple Music에서 듣고, YouTube를 구독하거나 Android용 VolpSound: Acoustic Notch를 받아 보세요.</p>
+        <div class="volp-links">
+          <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">VolpSound 웹</a>
+          <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">Android 앱</a>
+          <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+          <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Gumroad 스토어</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="VolpSound 오디오"><p class="volp-cta-title">제안서와 숫자 작업 중인가요? 집중용 사운드를 더해 보세요</p><p class="volp-cta-text">YouTube와 Apple Music에서 VolpSound의 브라운 노이즈와 집중용 사운드를 듣거나, Gumroad에서 오프라인용 오디오 팩을 내려받으세요. 무료 WAV 샘플 팩으로 시작해 보세요.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=quote_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">무료 WAV 샘플 팩</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=quote_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1시간·3시간 앰비언트 &amp; 빗소리 WAV 팩($9)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 앱</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 웹</span></a></div></aside>
+<section class="volp-seo" aria-label="이 도구들 소개">
+<h2>견적서·영수증 PDF 생성기</h2>
+<p>브라우저에서 전문적인 견적서, 예상 견적, 결제 영수증을 만드세요. 텍스트를 클릭해 수정하고, 품목을 원하는 만큼 추가하고, 세율을 설정하면 소계와 합계가 자동으로 갱신됩니다. 그런 다음 인쇄하거나 PDF로 저장하세요.</p>
+<h2>사용 방법</h2><ol><li>문서 유형(견적서, 간이 영수증, 예상 견적서), 통화, 세율을 선택하세요.</li><li>내 정보, 고객 정보, 수량과 단가가 포함된 품목을 입력하세요.</li><li>“인쇄 / PDF 저장”을 사용하고 브라우저 인쇄 창에서 “PDF로 저장”을 선택하세요.</li></ol>
+<p class="volp-note">PDF는 브라우저의 인쇄 기능으로 만들어지므로 업로드되는 것이 없고 계정도 필요 없습니다.</p>
+<h2>자주 묻는 질문</h2><details><summary>견적서를 PDF로 저장하려면 어떻게 하나요?</summary><p>“인쇄 / PDF 저장”을 클릭하고 브라우저 인쇄 창에서 대상으로 “PDF로 저장”을 선택하세요.</p></details><details><summary>견적서와 영수증의 차이는 무엇인가요?</summary><p>견적서나 예상 견적은 작업 전에 제안하는 가격을, 영수증은 이미 이루어진 결제를 확인해 줍니다. 이 도구에서 둘 사이를 전환할 수 있습니다.</p></details><details><summary>세금과 여러 품목을 추가할 수 있나요?</summary><p>네. 필요한 만큼 품목을 추가하고 세율을 설정하면 소계, 세금, 합계가 자동 계산됩니다.</p></details><details><summary>내 데이터가 업로드되거나 저장되나요?</summary><p>아니요. 모든 처리는 브라우저에서 이루어지므로 입력한 내용은 어떤 서버로도 전송되지 않습니다.</p></details>
+<h2>관련 도구</h2><ul><li><a href="freelance-hourly-rate-calculator.html">프리랜서 시간당 단가·프로젝트 가격 계산기</a></li><li><a href="whatsapp-quote-generator.html">WhatsApp 견적서·프로포마 생성기</a></li><li><a href="loan-installment-calculator.html">대출 상환액·상환 일정 계산기</a></li></ul>
+</section>
+  <footer>
+    <div class="footer-brand">
+      <span data-i18n="footer.createdBy">무료 도구 제작:</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+    </div>
+    <p class="footer-desc">
+      콘텐츠 크리에이터, 편집자, 독립 전문가를 위한 기능성 사운드, 앰비언스, 자료.
+    </p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    const itemsBody = document.getElementById('itemsBody');
+    const currencySelect = document.getElementById('currency');
+    const taxRateInput = document.getElementById('taxRate');
+    const docModeSelect = document.getElementById('docMode');
+    const docTitleInput = document.getElementById('docTitle');
+    const docNumberInput = document.getElementById('docNumber');
+    const docDateInput = document.getElementById('docDate');
+
+    docDateInput.value = new Date().toISOString().split('T')[0];
+
+    const defaultItems = [
+      { desc: "메인 결과물 디자인 및 납품", qty: 1, price: 120 },
+      { desc: "수정 및 최종 검토", qty: 2, price: 25 }
+    ];
+
+    function formatMoney(amount) {
+      const symbol = currencySelect.value;
+      return symbol + Number(amount || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function createItemRow(item = { desc: '', qty: 1, price: 0 }) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="text" class="item-desc" value="${escapeHtml(item.desc)}" placeholder="E.g. Video editing, design, consulting..." /></td>
+        <td><input type="number" class="num-input item-qty" value="${item.qty}" min="0" step="0.5" /></td>
+        <td><input type="number" class="num-input item-price" value="${item.price}" min="0" step="0.01" /></td>
+        <td class="num"><span class="row-subtotal">${formatMoney(item.qty * item.price)}</span></td>
+        <td class="num"><button type="button" class="btn-remove" title="Remove item" aria-label="Remove item">✕</button></td>
+      `;
+
+      tr.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', recalculate);
+      });
+
+      tr.querySelector('.btn-remove').addEventListener('click', () => {
+        if (itemsBody.children.length > 1) {
+          tr.remove();
+          recalculate();
+        } else {
+          tr.querySelector('.item-desc').value = '';
+          tr.querySelector('.item-qty').value = 1;
+          tr.querySelector('.item-price').value = 0;
+          recalculate();
+        }
+      });
+
+      itemsBody.appendChild(tr);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function recalculate() {
+      let subtotal = 0;
+
+      itemsBody.querySelectorAll('tr').forEach(tr => {
+        const qty = Math.max(0, parseFloat(tr.querySelector('.item-qty').value) || 0);
+        const price = Math.max(0, parseFloat(tr.querySelector('.item-price').value) || 0);
+        const rowTotal = qty * price;
+        subtotal += rowTotal;
+        tr.querySelector('.row-subtotal').textContent = formatMoney(rowTotal);
+      });
+
+      const taxPct = Math.max(0, parseFloat(taxRateInput.value) || 0);
+      const taxAmount = subtotal * (taxPct / 100);
+      const total = subtotal + taxAmount;
+
+      document.getElementById('taxLabel').textContent = taxPct;
+      document.getElementById('subtotalDisplay').textContent = formatMoney(subtotal);
+      document.getElementById('taxDisplay').textContent = formatMoney(taxAmount);
+      document.getElementById('totalDisplay').textContent = formatMoney(total);
+    }
+
+    docModeSelect.addEventListener('change', () => {
+      const mode = docModeSelect.value;
+      docTitleInput.value = docModeSelect.options[docModeSelect.selectedIndex].text.toLocaleUpperCase();
+      if (mode === 'PAYMENT RECEIPT' && docNumberInput.value.startsWith('QUO-')) {
+        docNumberInput.value = 'REC-001';
+      } else if (mode !== 'PAYMENT RECEIPT' && docNumberInput.value.startsWith('REC-')) {
+        docNumberInput.value = 'QUO-001';
+      }
+    });
+
+    currencySelect.addEventListener('change', recalculate);
+    taxRateInput.addEventListener('input', recalculate);
+
+    document.getElementById('addItemBtn').addEventListener('click', () => {
+      createItemRow({ desc: '', qty: 1, price: 0 });
+      recalculate();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      itemsBody.innerHTML = '';
+      defaultItems.forEach(item => createItemRow(item));
+      document.getElementById('toName').value = '';
+      document.getElementById('toContact').value = '';
+      document.getElementById('toAddress').value = '';
+      taxRateInput.value = 0;
+      recalculate();
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      document.getElementById('printFeedback').classList.add('visible');
+      window.print();
+    });
+
+    defaultItems.forEach(item => createItemRow(item));
+    recalculate();
+  </script>
+</body>
+</html>

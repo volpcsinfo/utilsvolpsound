@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko" data-site-lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --green: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.ok { color: var(--green); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--green); font-size: 0.86rem; font-weight: 600; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .notice-box {
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      color: #dbeafe;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .done strong { text-decoration: line-through; color: var(--muted); }
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>지원 준비물 체크리스트(마감일 관리) | VolpSound</title>
+  <meta name="description" content="등록, 장학금, 공모전, 서류 절차에 필요한 문서·마감일·남은 단계를 관리하는 무료 편집형 체크리스트입니다. 텍스트로 복사할 수 있습니다." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ko/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/checklist-tramites-postulacion.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/application-requirements-checklist.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="지원 준비물 체크리스트(마감일 관리) | VolpSound" />
+  <meta property="og:description" content="등록, 장학금, 공모전, 서류 절차에 필요한 문서·마감일·남은 단계를 관리하는 무료 편집형 체크리스트입니다. 텍스트로 복사할 수 있습니다." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ko/application-requirements-checklist.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="지원 준비물 체크리스트(마감일 관리) | VolpSound" />
+  <meta name="twitter:description" content="등록, 장학금, 공모전, 서류 절차에 필요한 문서·마감일·남은 단계를 관리하는 무료 편집형 체크리스트입니다. 텍스트로 복사할 수 있습니다." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"지원·서류 준비물 체크리스트","url":"https://volpcsinfo.github.io/utilsvolpsound/ko/application-requirements-checklist.html","description":"등록, 장학금, 공모전, 서류 절차에 필요한 문서·마감일·남은 단계를 관리하는 무료 편집형 체크리스트입니다. 텍스트로 복사할 수 있습니다.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"도구","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"지원·서류 준비물 체크리스트","item":"https://volpcsinfo.github.io/utilsvolpsound/ko/application-requirements-checklist.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"지원할 때 어떤 서류를 준비해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"기관마다 다르지만 보통 유효한 신분증, 학력 증명서, 공식 포털의 사용 가능한 계정, 내려받은 접수증이 필요합니다. 항상 공식 모집 요강에서 확인하세요."}},{"@type":"Question","name":"마감일 카운터는 어떻게 작동하나요?","acceptedAnswer":{"@type":"Answer","text":"마감일을 입력하면 남은 일수를 보여 주고, 3일 이하로 남으면 강조하며, 마감이 지나면 “기한 초과”로 표시합니다."}},{"@type":"Question","name":"이 목록은 공식 요건 목록인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 개인용 정리 도구입니다. 공식 요건과 일정은 해당 절차를 운영하는 기관에서만 안내합니다."}},{"@type":"Question","name":"내 데이터는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"브라우저(기기의 로컬 저장소)에만 저장됩니다. 서버로 전송되지 않지만, 브라우저 데이터를 지우면 함께 삭제됩니다."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="checklist">
+  <div class="container">
+    <header>
+      <h1>지원·서류 준비물 체크리스트</h1>
+      <p>등록이나 지원을 마감하기 전에 서류, 디지털 백업, 마감일을 한곳에서 정리하세요.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="학생용 도구">
+      <a href="final-exam-grade-calculator.html">1. 성적·기말고사</a>
+      <a href="study-planner-exam-review.html">2. 학습 플래너</a>
+      <a href="application-requirements-checklist.html" class="active">3. 서류 체크리스트</a>
+      <a href="index.html">도구 더 보기</a>
+    </nav>
+
+    <section class="card">
+      <div class="notice-box">
+        <strong>중요 확인 사항:</strong> 이 도구는 직접 사용하는 정리용 템플릿입니다. 공식 요건, 일정, 링크는 기관이나 모집 요강에 따라 달라지므로, 지원서를 제출하기 전에 항상 해당 공식 포털에서 최신 규정을 확인하세요.
+      </div>
+
+      <h2>1. 지원·절차 정보</h2>
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="field">
+          <label for="t-nombre">절차 / 기관명</label>
+          <input type="text" id="t-nombre" placeholder="예: 대학 지원 / 공모전 / 수강 등록" />
+        </div>
+        <div class="field">
+          <label for="t-fecha">마감일</label>
+          <input type="date" id="t-fecha" />
+        </div>
+      </div>
+
+      <h2>2. 준비물 또는 단계 추가</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="t-item">서류 또는 단계</label>
+          <input type="text" id="t-item" placeholder="예: 증명서 PDF 스캔본 / 접수증" />
+        </div>
+        <div class="field">
+          <label for="t-nota">메모 또는 요구 형식(선택)</label>
+          <input type="text" id="t-nota" placeholder="예: 최대 2MB, 판독 가능, 컬러" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-agregar">+ 준비물 추가</button>
+        <button class="btn btn-secondary" id="btn-plantilla">기본 템플릿 불러오기</button>
+        <button class="btn btn-secondary" id="btn-limpiar">목록 비우기</button>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">준비 완료</div>
+          <div class="value ok" id="res-listos">0 / 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">남은 항목</div>
+          <div class="value warn" id="res-pend">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">마감까지 남은 일수</div>
+          <div class="value" id="res-dias">-</div>
+        </div>
+      </div>
+
+      <div class="items-list" id="lista-req"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-copiar">체크리스트 복사</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound 오디오"><p class="volp-cta-title">서류와 지원서를 준비 중인가요? 집중용 사운드와 함께하세요</p><p class="volp-cta-text">YouTube와 Apple Music에서 VolpSound의 브라운 노이즈와 집중용 사운드를 듣거나, Gumroad에서 오디오 팩을 내려받으세요. 무료 WAV 샘플 팩으로 시작해 보세요.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=checklist_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">무료 WAV 샘플 팩</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=checklist_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1시간·3시간 앰비언트 &amp; 빗소리 WAV 팩($9)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 앱</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 웹</span></a></div></aside>
+<section class="volp-seo" aria-label="이 도구들 소개">
+<h2>지원·서류 준비물 체크리스트</h2>
+<p>수강 등록, 장학금, 공모전 등 어떤 지원이든 마감 전에 모든 서류와 디지털 백업, 마감일을 한곳에 모아 두세요. 필요한 항목을 직접 추가하고 체크하면서 마감까지 며칠 남았는지 확인할 수 있습니다.</p>
+<h2>사용 방법</h2><ol><li>절차 또는 기관 이름과 마감일을 입력하세요.</li><li>기본 템플릿을 불러오거나, 서류나 단계를 하나씩 추가하고 필요하면 요구 형식을 메모하세요.</li><li>준비된 항목을 체크하고, 체크리스트를 텍스트로 복사해 공유하거나 보관하세요.</li></ol>
+<p class="volp-note">직접 사용하는 템플릿입니다. 요건, 일정, 링크는 기관마다 달라지므로 제출 전에 항상 공식 포털에서 최신 규정을 확인하세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>지원할 때 어떤 서류를 준비해야 하나요?</summary><p>기관마다 다르지만 보통 유효한 신분증, 학력 증명서, 공식 포털의 사용 가능한 계정, 내려받은 접수증이 필요합니다. 항상 공식 모집 요강에서 확인하세요.</p></details><details><summary>마감일 카운터는 어떻게 작동하나요?</summary><p>마감일을 입력하면 남은 일수를 보여 주고, 3일 이하로 남으면 강조하며, 마감이 지나면 “기한 초과”로 표시합니다.</p></details><details><summary>이 목록은 공식 요건 목록인가요?</summary><p>아니요. 개인용 정리 도구입니다. 공식 요건과 일정은 해당 절차를 운영하는 기관에서만 안내합니다.</p></details><details><summary>내 데이터는 어디에 저장되나요?</summary><p>브라우저(기기의 로컬 저장소)에만 저장됩니다. 서버로 전송되지 않지만, 브라우저 데이터를 지우면 함께 삭제됩니다.</p></details>
+<h2>관련 도구</h2><ul><li><a href="final-exam-grade-calculator.html">가중 평균 성적·기말고사 점수 계산기</a></li><li><a href="study-planner-exam-review.html">학습 플래너·시험 복습 관리</a></li><li><a href="habit-goal-calculator.html">습관·목표 예측 계산기</a></li></ul>
+</section>
+  <footer>
+      직접 사용하는 무료 도구입니다. 계산, 계획, 목록은 참고용이며 전적으로 입력한 데이터에 따라 달라집니다. 교육 기관이나 공식 기관을 대표하지 않으며, 맞춤 조언이나 1:1 지원을 포함하지 않습니다. 데이터는 브라우저에만 저장됩니다.
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_checklist_tramites_v1";
+      const elNombre = document.getElementById("t-nombre");
+      const elFecha = document.getElementById("t-fecha");
+      const elItem = document.getElementById("t-item");
+      const elNota = document.getElementById("t-nota");
+
+      const listaEl = document.getElementById("lista-req");
+      const resListos = document.getElementById("res-listos");
+      const resPend = document.getElementById("res-pend");
+      const resDias = document.getElementById("res-dias");
+
+      const defaultItems = [
+        { texto: "유효한 신분증(양면, PDF)", nota: "만료일 확인", listo: false },
+        { texto: "백업해 둔 증명서 또는 학위증", nota: "확인 코드 또는 전자서명 검증", listo: false },
+        { texto: "공식 포털의 사용 가능한 아이디와 비밀번호", nota: "마지막 날 전에 접속 테스트", listo: false },
+        { texto: "접수증 / 백업 내려받기 완료", nota: "클라우드와 휴대전화에 사본 저장", listo: false }
+      ];
+
+      let state = { nombre: "", fecha: "", items: defaultItems.slice() };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && Array.isArray(saved.items)) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elNombre.value = state.nombre;
+      elFecha.value = state.fecha;
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function render() {
+        state.nombre = elNombre.value;
+        state.fecha = elFecha.value;
+
+        listaEl.innerHTML = "";
+        let listos = 0;
+
+        state.items.forEach((it, idx) => {
+          if (it.listo) listos++;
+          const row = document.createElement("div");
+          row.className = "item-row" + (it.listo ? " 완료" : "");
+          row.innerHTML = `
+            <div class="item-info" style="display:flex;align-items:center;gap:10px;">
+              <input type="checkbox" ${it.listo ? "checked" : ""} style="width:18px;height:18px;cursor:pointer;" />
+              <div>
+                <strong>${escapeHtml(it.texto)}</strong>
+                <span>${it.nota ? escapeHtml(it.nota) : "추가 메모 없음"}</span>
+              </div>
+            </div>
+            <button class="btn btn-danger">삭제</button>
+          `;
+          row.querySelector("input").addEventListener("change", (ev) => {
+            state.items[idx].listo = ev.target.checked;
+            render();
+          });
+          row.querySelector("button").addEventListener("click", () => {
+            state.items.splice(idx, 1);
+            render();
+          });
+          listaEl.appendChild(row);
+        });
+
+        const total = state.items.length;
+        resListos.textContent = `${listos} / ${total}`;
+        resPend.textContent = String(total - listos);
+
+        if (state.fecha) {
+          const target = new Date(state.fecha + "T23:59:59");
+          const diffDays = Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24));
+          resDias.textContent = diffDays >= 0 ? `${diffDays}일` : "기한 초과";
+          resDias.style.color = diffDays < 0 ? "var(--danger)" : (diffDays <= 3 ? "var(--warn)" : "var(--accent)");
+        } else {
+          resDias.textContent = "날짜 없음";
+          resDias.style.color = "var(--accent)";
+        }
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const texto = elItem.value.trim();
+        if (!texto) { elItem.focus(); return; }
+        state.items.push({ texto, nota: elNota.value.trim(), listo: false });
+        elItem.value = "";
+        elNota.value = "";
+        render();
+      });
+
+      document.getElementById("btn-plantilla").addEventListener("click", () => {
+        state.items = defaultItems.map(x => Object.assign({}, x));
+        render();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.items = [];
+        render();
+      });
+
+      [elNombre, elFecha].forEach(el => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const titulo = state.nombre.trim() ? `*체크리스트: ${state.nombre.trim()}*` : "*준비물 체크리스트*";
+        const lineas = state.items.map(it => `${it.listo ? "[x]" : "[ ]"} ${it.texto}${it.nota ? " (" + it.nota + ")" : ""}`);
+        const txt = [titulo, state.fecha ? `마감일: ${state.fecha}` : null, "", ...lineas].filter(Boolean).join("\n");
+        navigator.clipboard?.writeText(txt);
+        const toast = document.getElementById("toast");
+        toast.textContent = "체크리스트를 복사했습니다";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

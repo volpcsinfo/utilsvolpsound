@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ja" data-site-lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --green: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.ok { color: var(--green); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--green); font-size: 0.86rem; font-weight: 600; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .notice-box {
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      color: #dbeafe;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>期末試験の必要点計算ツール – 何点取ればいい？ | VolpSound</title>
+  <meta name="description" content="途中の成績から加重平均を出し、合格するために期末試験で必要な点数を正確に計算します。10点・20点・100点満点に対応。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ja/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-promedio-examen.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="期末試験の必要点計算ツール – 何点取ればいい？ | VolpSound" />
+  <meta property="og:description" content="途中の成績から加重平均を出し、合格するために期末試験で必要な点数を正確に計算します。10点・20点・100点満点に対応。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ja/final-exam-grade-calculator.html" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="期末試験の必要点計算ツール – 何点取ればいい？ | VolpSound" />
+  <meta name="twitter:description" content="途中の成績から加重平均を出し、合格するために期末試験で必要な点数を正確に計算します。10点・20点・100点満点に対応。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"加重平均と期末試験の必要点計算ツール","url":"https://volpcsinfo.github.io/utilsvolpsound/ja/final-exam-grade-calculator.html","description":"途中の成績から加重平均を出し、合格するために期末試験で必要な点数を正確に計算します。10点・20点・100点満点に対応。","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ツール","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"加重平均と期末試験の必要点計算ツール","item":"https://volpcsinfo.github.io/utilsvolpsound/ja/final-exam-grade-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"期末試験で必要な点数はどう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"各成績に配点比率を掛けて合計し、合格点から引いて、期末試験の比率で割ります。計算は自動で行われます。"}},{"@type":"Question","name":"「満点を超過」とはどういう意味ですか？","acceptedAnswer":{"@type":"Answer","text":"必要な点数が満点を上回っており、現在の比率と成績では計算上合格できないという意味です。"}},{"@type":"Question","name":"10点・20点・100点満点に対応していますか？","acceptedAnswer":{"@type":"Answer","text":"はい。満点を切り替えると合格点はその70%（7.00、14.00、70.00）に設定され、学校の基準に合わせて変更できます。"}},{"@type":"Question","name":"データはどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"お使いのブラウザ内（端末のローカルストレージ）にのみ保存されます。サーバーには一切送信されませんが、ブラウザのデータを消去すると削除されます。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="grades">
+  <div class="container">
+    <header>
+      <h1>加重平均と期末試験の必要点計算ツール</h1>
+      <p>途中の成績とその配点比率を入力すると、合格に必要な期末試験の点数がわかります。</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="学生向けツール">
+      <a href="final-exam-grade-calculator.html" class="active">1. 成績と期末試験</a>
+      <a href="study-planner-exam-review.html">2. 学習プランナー</a>
+      <a href="application-requirements-checklist.html">3. 書類チェックリスト</a>
+      <a href="index.html">その他のツール</a>
+    </nav>
+
+    <section class="card">
+      <h2>1. 評価基準と目標</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="n-escala">満点</label>
+          <select id="n-escala">
+            <option value="10">10点満点（例：7.00で合格）</option>
+            <option value="20">20点満点（例：14.00で合格）</option>
+            <option value="100">100点満点（例：70.00で合格）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="n-meta">合格最低点</label>
+          <input type="number" id="n-meta" step="0.01" min="0" value="7.00" />
+        </div>
+        <div class="field">
+          <label for="n-peso-final">期末試験の比率（%）</label>
+          <input type="number" id="n-peso-final" step="1" min="0" max="100" value="30" />
+        </div>
+      </div>
+
+      <h2 style="margin-top: 18px;">2. 途中の成績 / 確定済みの項目</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="a-nombre">名称（任意）</label>
+          <input type="text" id="a-nombre" placeholder="例：中間試験1 / 課題" />
+        </div>
+        <div class="field">
+          <label for="a-nota">取得点</label>
+          <input type="number" id="a-nota" step="0.01" min="0" placeholder="例：7.5" />
+        </div>
+        <div class="field">
+          <label for="a-peso">比率（%）</label>
+          <input type="number" id="a-peso" step="0.5" min="0" max="100" placeholder="例：35" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-agregar">+ 項目を追加</button>
+        <button class="btn btn-secondary" id="btn-demo">サンプルを読み込む</button>
+        <button class="btn btn-secondary" id="btn-limpiar">成績を消去</button>
+      </div>
+
+      <div class="items-list" id="lista-aportes"></div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">獲得済みの点数（<span id="res-peso-acum">0%</span>)</div>
+          <div class="value" id="res-acumulado">0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">期末試験で必要な点数</div>
+          <div class="value warn" id="res-necesaria">0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">見込み</div>
+          <div class="value ok" id="res-estado">-</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-copiar">共有用の要約をコピー</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound オーディオ"><p class="volp-cta-title">勉強に集中できない？ブラウンノイズや集中用サウンドを試してみませんか</p><p class="volp-cta-text">YouTubeとApple Musicで聴くか、GumroadでVolpSoundのオーディオパックをダウンロードしてオフラインで勉強できます。まずは無料のWAVサンプルパックからどうぞ。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=grades_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">無料WAVサンプルパック</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=grades_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1時間・3時間の環境音＆雨音WAVパック（$9）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Androidアプリ</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound Web</span></a></div></aside>
+<section class="volp-seo" aria-label="これらのツールについて">
+<h2>加重平均と期末試験の必要点計算ツール</h2>
+<p>すでにある成績と各項目の比率を入力すると、獲得済みの点数と、合格点に届くために期末試験で必要な点数がわかります。10点・20点・100点満点に対応しています。</p>
+<h2>使い方</h2><ol><li>評価基準と合格最低点を選び、期末試験の比率を入力します。</li><li>途中の成績や項目を配点比率とともに追加します（サンプルの読み込みも可能）。</li><li>獲得済みの点数、期末試験で必要な点数、そして合格済み・達成可能・満点超過のいずれかを確認します。</li></ol>
+<p class="volp-note">点数＝成績×比率。必要点＝（合格点 − 獲得済みの点数）÷ 期末試験の比率。全項目の比率の合計が100%になるようにしてください。</p>
+<h2>よくある質問</h2><details><summary>期末試験で必要な点数はどう計算しますか？</summary><p>各成績に配点比率を掛けて合計し、合格点から引いて、期末試験の比率で割ります。計算は自動で行われます。</p></details><details><summary>「満点を超過」とはどういう意味ですか？</summary><p>必要な点数が満点を上回っており、現在の比率と成績では計算上合格できないという意味です。</p></details><details><summary>10点・20点・100点満点に対応していますか？</summary><p>はい。満点を切り替えると合格点はその70%（7.00、14.00、70.00）に設定され、学校の基準に合わせて変更できます。</p></details><details><summary>データはどこに保存されますか？</summary><p>お使いのブラウザ内（端末のローカルストレージ）にのみ保存されます。サーバーには一切送信されませんが、ブラウザのデータを消去すると削除されます。</p></details>
+<h2>関連ツール</h2><ul><li><a href="study-planner-exam-review.html">学習プランナーと試験対策オーガナイザー</a></li><li><a href="application-requirements-checklist.html">出願・手続き書類チェックリスト</a></li><li><a href="focus-timer.html">集中・休憩インターバルタイマー</a></li></ul>
+</section>
+  <footer>
+      無料のセルフサービスツールです。計算、計画、リストは参考用であり、入力されたデータのみに基づきます。教育機関や公的機関を代表するものではなく、個別のアドバイスやマンツーマンのサポートは含まれません。データはお使いのブラウザにのみ保存されます。
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_notas_v1";
+      const elEscala = document.getElementById("n-escala");
+      const elMeta = document.getElementById("n-meta");
+      const elPesoFinal = document.getElementById("n-peso-final");
+      const elANombre = document.getElementById("a-nombre");
+      const elANota = document.getElementById("a-nota");
+      const elAPeso = document.getElementById("a-peso");
+
+      const listaEl = document.getElementById("lista-aportes");
+      const resPesoAcum = document.getElementById("res-peso-acum");
+      const resAcumulado = document.getElementById("res-acumulado");
+      const resNecesaria = document.getElementById("res-necesaria");
+      const resEstado = document.getElementById("res-estado");
+
+      let state = {
+        escala: 10,
+        meta: 7,
+        pesoFinal: 30,
+        aportes: [
+          { nombre: "第1回中間試験", nota: 6.8, peso: 35 },
+          { nombre: "第2回中間試験", nota: 7.4, peso: 35 }
+        ]
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && Array.isArray(saved.aportes)) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elEscala.value = String(state.escala);
+      elMeta.value = state.meta;
+      elPesoFinal.value = state.pesoFinal;
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function calcular() {
+        state.escala = parseFloat(elEscala.value) || 10;
+        state.meta = Math.max(0, parseFloat(elMeta.value) || 0);
+        state.pesoFinal = Math.min(100, Math.max(0, parseFloat(elPesoFinal.value) || 0));
+
+        listaEl.innerHTML = "";
+        let puntosAcum = 0;
+        let pesoAcum = 0;
+
+        state.aportes.forEach((ap, idx) => {
+          const aportePuntos = ap.nota * (ap.peso / 100);
+          puntosAcum += aportePuntos;
+          pesoAcum += ap.peso;
+
+          const row = document.createElement("div");
+          row.className = "item-row";
+          row.innerHTML = `
+            <div class="item-info">
+              <strong>${escapeHtml(ap.nombre)}</strong>
+              <span>成績：${ap.nota.toFixed(2)} / ${state.escala} • 比率：${ap.peso}% （${aportePuntos.toFixed(2)}点加算）</span>
+            </div>
+            <button class="btn btn-danger" data-idx="${idx}">削除</button>
+          `;
+          row.querySelector("button").addEventListener("click", () => {
+            state.aportes.splice(idx, 1);
+            calcular();
+          });
+          listaEl.appendChild(row);
+        });
+
+        resPesoAcum.textContent = pesoAcum.toFixed(0) + "%";
+        resAcumulado.textContent = `${puntosAcum.toFixed(2)} / ${state.escala}`;
+
+        const faltante = state.meta - puntosAcum;
+        if (state.pesoFinal <= 0) {
+          resNecesaria.textContent = "N/A";
+          resEstado.textContent = puntosAcum >= state.meta ? "合格済み" : `${Math.max(0, faltante).toFixed(2)}点不足`;
+          resEstado.style.color = puntosAcum >= state.meta ? "var(--green)" : "var(--danger)";
+        } else {
+          const notaReq = faltante / (state.pesoFinal / 100);
+          if (notaReq <= 0) {
+            resNecesaria.textContent = "0.00";
+            resEstado.textContent = "すでに合格圏";
+            resEstado.style.color = "var(--green)";
+          } else if (notaReq <= state.escala) {
+            resNecesaria.textContent = `${notaReq.toFixed(2)} / ${state.escala}`;
+            resEstado.textContent = "達成可能";
+            resEstado.style.color = "var(--warn)";
+          } else {
+            resNecesaria.textContent = `${notaReq.toFixed(2)} / ${state.escala}`;
+            resEstado.textContent = "満点を超過";
+            resEstado.style.color = "var(--danger)";
+          }
+        }
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      elEscala.addEventListener("change", () => {
+        const esc = parseFloat(elEscala.value) || 10;
+        elMeta.value = (esc * 0.7).toFixed(2);
+        calcular();
+      });
+
+      [elMeta, elPesoFinal].forEach(el => {
+        el.addEventListener("input", calcular);
+        el.addEventListener("change", calcular);
+      });
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const nombre = elANombre.value.trim() || `項目${state.aportes.length + 1}`;
+        const nota = Math.max(0, parseFloat(elANota.value));
+        const peso = Math.max(0, parseFloat(elAPeso.value));
+        if (Number.isNaN(nota) || Number.isNaN(peso) || peso <= 0) {
+          elANota.focus();
+          return;
+        }
+        state.aportes.push({ nombre, nota, peso });
+        elANombre.value = "";
+        elANota.value = "";
+        elAPeso.value = "";
+        calcular();
+      });
+
+      document.getElementById("btn-demo").addEventListener("click", () => {
+        state.escala = 10;
+        state.meta = 7;
+        state.pesoFinal = 30;
+        state.aportes = [
+          { nombre: "第1回中間試験", nota: 6.5, peso: 35 },
+          { nombre: "第2回中間試験", nota: 7.2, peso: 35 }
+        ];
+        elEscala.value = "10";
+        elMeta.value = "7.00";
+        elPesoFinal.value = "30";
+        calcular();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.aportes = [];
+        calcular();
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const txt = [
+          "*成績・期末試験の計算*",
+          `• 評価基準：${state.escala}点満点（最低${state.meta}）`,
+          `• 獲得済みの点数：${resAcumulado.textContent}（${resPesoAcum.textContent}）`,
+          `• 期末試験の比率：${state.pesoFinal}%`,
+          `*試験で必要な点数：${resNecesaria.textContent}*（${resEstado.textContent}）`
+        ].join("\n");
+        navigator.clipboard?.writeText(txt);
+        const toast = document.getElementById("toast");
+        toast.textContent = "要約をコピーしました";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      calcular();
+    })();
+  </script>
+</body>
+</html>

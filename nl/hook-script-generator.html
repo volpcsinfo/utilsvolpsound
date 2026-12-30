@@ -1,0 +1,401 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 4: generador-hooks-guion.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="nl" data-site-lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('hookscript-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../tailwind.css" />
+  <title>Generator voor videohooks &amp; scripts voor Reels, TikTok, Threads | VolpSound</title>
+  <meta name="description" content="Gratis generator voor hooks en scriptstructuren: kies korte video, thread, carrousel of tutorial, voeg je onderwerp toe en kopieer invulklare hooks en opzetten." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/nl/hook-script-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-hooks-guion.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/hook-script-generator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/hook-script-generator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/hook-script-generator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/hook-script-generator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/hook-script-generator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/hook-script-generator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/hook-script-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Generator voor videohooks &amp; scripts voor Reels, TikTok, Threads | VolpSound" />
+  <meta property="og:description" content="Gratis generator voor hooks en scriptstructuren: kies korte video, thread, carrousel of tutorial, voeg je onderwerp toe en kopieer invulklare hooks en opzetten." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/nl/hook-script-generator.html" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Generator voor videohooks &amp; scripts voor Reels, TikTok, Threads | VolpSound" />
+  <meta name="twitter:description" content="Gratis generator voor hooks en scriptstructuren: kies korte video, thread, carrousel of tutorial, voeg je onderwerp toe en kopieer invulklare hooks en opzetten." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"HookScript Studio: generator voor hooks & scriptstructuren","url":"https://volpcsinfo.github.io/utilsvolpsound/nl/hook-script-generator.html","description":"Gratis generator voor hooks en scriptstructuren: kies korte video, thread, carrousel of tutorial, voeg je onderwerp toe en kopieer invulklare hooks en opzetten.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"nl","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"HookScript Studio: generator voor hooks & scriptstructuren","item":"https://volpcsinfo.github.io/utilsvolpsound/nl/hook-script-generator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wat is een hook in een korte video?","acceptedAnswer":{"@type":"Answer","text":"Een hook is de eerste één tot drie seconden van een video of de eerste regel van een post: de belofte of vraag die ervoor zorgt dat mensen blijven kijken of lezen."}},{"@type":"Question","name":"Welke formats ondersteunt de generator?","acceptedAnswer":{"@type":"Answer","text":"Korte video (30–60 seconden), geschreven thread, een carrousel van 7 slides en een langere tutorialopzet."}},{"@type":"Question","name":"Gebruikt het AI?","acceptedAnswer":{"@type":"Answer","text":"Nee. Het combineert beproefde hookpatronen met je onderwerp en doelgroep, dus de resultaten zijn direct en voorspelbaar. Je past ze nog wel aan je eigen stijl aan."}},{"@type":"Question","name":"Worden mijn gegevens geüpload of opgeslagen?","acceptedAnswer":{"@type":"Answer","text":"Nee. Alles wordt in je browser berekend, dus wat je typt wordt niet naar een server gestuurd."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="hooks" class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 flex flex-col antialiased">
+
+  <header class="border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-sm shrink-0">HS</div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">HookScript Studio</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Generator voor hooks en scriptstructuren, klaar om te kopiëren en in te vullen</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-random" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🎲 Willekeurig onderwerp</button>
+        <button id="btn-theme" type="button" aria-label="Thema wisselen" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-6 flex flex-col gap-5">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">🎬 1. Kies het format</h2>
+            <span id="badge-format-duration" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300">30–60 sec · Snelle retentie</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-format="short" class="format-btn text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/30">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">📱 Korte video</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-indigo-600 text-white">Reels/TikTok</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Hook van 3 s + probleem + waarde + CTA</p>
+            </button>
+            <button type="button" data-format="thread" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🧵 Geschreven thread</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">X / Threads</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Hookpost + punten + samenvatting</p>
+            </button>
+            <button type="button" data-format="carousel" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🖼️ Carrousel</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">IG / LinkedIn</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">7 gestructureerde slides om te bewaren</p>
+            </button>
+            <button type="button" data-format="tutorial" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🎓 Tutorial</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">YouTube</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Resultaat + benodigdheden + stappen</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-3">🎯 2. Bepaal je onderwerp en doel</h2>
+          <div class="space-y-3">
+            <div>
+              <label for="input-topic" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Hoofdonderwerp van je content</label>
+              <input id="input-topic" type="text" value="sneller video's monteren zonder kwaliteitsverlies" class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="input-audience" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Voor wie is het?</label>
+                <input id="input-audience" type="text" value="contentmakers" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70" />
+              </div>
+              <div>
+                <label for="select-cta" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Call-to-action (CTA)</label>
+                <select id="select-cta" class="w-full px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <option value="save">Bewaar om later toe te passen</option>
+                  <option value="comment">Reageer met een trefwoord</option>
+                  <option value="follow">Volg voor meer tips</option>
+                  <option value="link">Ga naar de link in profiel / bron</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-angle="actionable" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">⚡ Concrete stappen</button>
+              <button type="button" data-angle="mistakes" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🚫 Veelgemaakte fouten</button>
+              <button type="button" data-angle="story" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">📖 Voor vs. na</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">🪝 3. Kies je hook (eerste 3 seconden)</h2>
+            <button id="btn-shuffle-hooks" type="button" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">↻ Nieuwe ideeën</button>
+          </div>
+          <div id="hooks-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-6 flex flex-col gap-5 lg:sticky lg:top-20">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">📝 Invulklare basisstructuur</h2>
+              <p id="script-metrics" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">0 woorden · ~0 s</p>
+            </div>
+            <button id="btn-regenerate" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">↻ Resetten</button>
+          </div>
+          <div class="p-4 sm:p-5">
+            <textarea id="script-output" rows="15" class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 text-xs sm:text-[13.5px] leading-relaxed"></textarea>
+            <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <button id="btn-copy-clean" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">✂️ Schone tekst kopiëren</button>
+              <button id="btn-copy-script" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600">📋 Volledige structuur kopiëren</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/40 to-violet-50/60 dark:from-slate-900 dark:via-indigo-950/25 dark:to-violet-950/30 p-4 sm:p-5 shadow-xs">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="eco.title">🎧 VolpSound-ecosysteem &amp; Android-app</span>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Scripts aan het schrijven of video's aan het monteren?</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300" data-i18n="eco.desc">Ontdek soundscapes, luister op Apple Music, abonneer je op YouTube of download VolpSound: Acoustic Notch op Android.</p>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700" data-i18n="eco.web">VolpSound-website</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.android">Android-app</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.gumroad">Gumroad-winkel</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <aside class="volp-cta-box" aria-label="VolpSound-audio"><p class="volp-cta-title">Content aan het maken? Bewerk en schrijf met rustgevend achtergrondgeluid</p><p class="volp-cta-text">Probeer bruine ruis en ambient soundscapes van VolpSound op YouTube en Apple Music, of haal audiopakketten op Gumroad voor lange montagesessies. Begin met het gratis WAV-proefpakket.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=hooks_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">Gratis WAV-proefpakket</span></a><a data-volpsound-link="loops" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=hooks_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.loops">WAV-pakket met naadloze ambient loops ($5)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android-app</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound-website</span></a></div></aside>
+<section class="volp-seo" aria-label="Over deze tools">
+<h2>HookScript Studio: generator voor hooks &amp; scriptstructuren</h2>
+<p>Weet je niet hoe je een video of post moet beginnen? Kies een format (korte video, geschreven thread, carrousel of tutorial), typ je onderwerp en doelgroep en krijg hookideeën plus een invulklaar script dat je met één klik kopieert.</p>
+<h2>Zo werkt het</h2><ol><li>Kies een format: korte video (Reels/TikTok/Shorts), thread, carrousel of tutorial.</li><li>Vul je onderwerp en doelgroep in, kies een invalshoek voor de hook (concrete stappen, veelgemaakte fouten of voor/na) en een call-to-action.</li><li>Selecteer een hook, bewerk de opzet en kopieer die met of zonder de kopregel.</li></ol>
+<p class="volp-note">Hooks zijn invulsjablonen op basis van je onderwerp, geen door AI gegenereerde tekst, dus ze verschijnen direct en werken offline zodra de pagina is geladen.</p>
+<h2>Veelgestelde vragen</h2><details><summary>Wat is een hook in een korte video?</summary><p>Een hook is de eerste één tot drie seconden van een video of de eerste regel van een post: de belofte of vraag die ervoor zorgt dat mensen blijven kijken of lezen.</p></details><details><summary>Welke formats ondersteunt de generator?</summary><p>Korte video (30–60 seconden), geschreven thread, een carrousel van 7 slides en een langere tutorialopzet.</p></details><details><summary>Gebruikt het AI?</summary><p>Nee. Het combineert beproefde hookpatronen met je onderwerp en doelgroep, dus de resultaten zijn direct en voorspelbaar. Je past ze nog wel aan je eigen stijl aan.</p></details><details><summary>Worden mijn gegevens geüpload of opgeslagen?</summary><p>Nee. Alles wordt in je browser berekend, dus wat je typt wordt niet naar een server gestuurd.</p></details>
+<h2>Verwante tools</h2><ul><li><a href="cover-thumbnail-maker.html">Maker voor covers, thumbnails &amp; carrousels (PNG)</a></li><li><a href="social-media-character-counter.html">Tekenteller &amp; tekstopmaker voor sociale media</a></li><li><a href="focus-timer.html">Intervaltimer voor focus &amp; pauzes</a></li></ul>
+</section>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-6 bg-white/50 dark:bg-slate-900/40 text-center text-xs">
+    <p><span data-i18n="footer.createdBy">Een gratis tool gemaakt door</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">VolpSound</a></p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const FORMAT_META = {
+        short: "30–60 sec · Snelle retentie (Reels / TikTok / Shorts)",
+        thread: "5–7 posts · Makkelijk leesbaar (X / Threads)",
+        carousel: "7 slides · Vaak bewaard (Instagram / LinkedIn)",
+        tutorial: "3–8 min · Duidelijk stap voor stap (YouTube / lange video)"
+      };
+      const CTA_TEXTS = {
+        save: "Bewaar dit, zodat je het bij de hand hebt als je het gaat toepassen.",
+        comment: "Reageer met \"[TREFWOORD]\" en ik stuur je het volledige sjabloon.",
+        follow: "Volg me voor meer praktische systemen over [TOPIC], zonder poespas.",
+        link: "De volledige tool vind je via de link in mijn profiel."
+      };
+      const HOOK_TEMPLATES = {
+        actionable: [
+          { tag: "Directe nieuwsgierigheid", text: "Zo kun je het snelst {topic} (zonder dure tools):" },
+          { tag: "Concrete belofte", text: "Zo kunnen {audience} in 3 simpele stappen {topic}:" },
+          { tag: "Praktisch geheim", text: "Niemand vertelt je dit als je wilt {topic}, maar het kan je resultaten vandaag nog veranderen:" },
+          { tag: "Beproefde shortcut", text: "Als ik helemaal opnieuw moest beginnen en wilde {topic}, zou ik precies dit doen:" },
+          { tag: "Direct contrast", text: "Verspil geen uren meer als je wilt {topic}. Gebruik in plaats daarvan dit systeem van 3 minuten:" }
+        ],
+        mistakes: [
+          { tag: "Foutenalarm", text: "3 stille fouten die je resultaten verpesten wanneer je probeert te doen wat je wilt: {topic}" },
+          { tag: "Mythe vs. realiteit", text: "Als je dit blijft doen terwijl je wilt {topic}, rem je ongemerkt je groei af:" },
+          { tag: "Snelle diagnose", text: "Wil je {topic}, maar loop je vast? Waarschijnlijk maak je fout #2:" },
+          { tag: "Directe oplossing", text: "Wat iedereen fout doet als ze willen {topic} (en hoe je het in minder dan 5 minuten oplost):" },
+          { tag: "Ongemakkelijke waarheid", text: "De echte reden waarom het {audience} niet lukt. Het doel: {topic}" }
+        ],
+        story: [
+          { tag: "Transformatie", text: "Eerst worstelde ik ermee, nu beheers ik het dankzij één simpele verandering: {topic}" },
+          { tag: "Voor vs. na", text: "Zo probeerde ik zes maanden geleden te doen wat ik wilde, en zo doe ik het nu in de helft van de tijd: {topic}" },
+          { tag: "Geleerde les", text: "Had iemand me dit maar geleerd voordat ik ging proberen dit te doen: {topic}" },
+          { tag: "Praktijkvoorbeeld", text: "Ik testte 5 verschillende methoden en dit was de enige die werkte. Het doel: {topic}" },
+          { tag: "Keerpunt", text: "De kleine aanpassing die mijn resultaten vermenigvuldigde toen ik dit probeerde: {topic}" }
+        ]
+      };
+      const RANDOM_TOPICS = [
+        { topic: "sneller video's monteren zonder kwaliteitsverlies", audience: "contentmakers" },
+        { topic: "2 uur achter elkaar diep geconcentreerd blijven", audience: "ondernemers en creatievelingen" },
+        { topic: "scripts schrijven die kijkers in de eerste 3 seconden grijpen", audience: "makers van Reels en TikToks" },
+        { topic: "de audio van thuis opgenomen video's verbeteren", audience: "YouTubers en podcasters" }
+      ];
+      const state = {
+        format: 'short',
+        angle: 'actionable',
+        topic: "sneller video's monteren zonder kwaliteitsverlies",
+        audience: "contentmakers",
+        cta: 'save',
+        selectedHookIdx: 0,
+        hookOffset: 0
+      };
+      const badgeFormatDuration = document.getElementById('badge-format-duration');
+      const inputTopic = document.getElementById('input-topic');
+      const inputAudience = document.getElementById('input-audience');
+      const selectCta = document.getElementById('select-cta');
+      const hooksList = document.getElementById('hooks-list');
+      const scriptOutput = document.getElementById('script-output');
+      const scriptMetrics = document.getElementById('script-metrics');
+
+      function getResolvedHooks() {
+        const topicClean = state.topic.trim() || "werken aan je hoofdonderwerp";
+        const audienceClean = state.audience.trim() || 'creators';
+        const pool = HOOK_TEMPLATES[state.angle] || HOOK_TEMPLATES.actionable;
+        const rotated = [];
+        for (let i = 0; i < pool.length; i++) {
+          const item = pool[(i + state.hookOffset) % pool.length];
+          rotated.push({
+            tag: item.tag,
+            text: item.text.replace(/\{topic\}/g, topicClean).replace(/\{audience\}/g, audienceClean)
+          });
+        }
+        return rotated;
+      }
+
+      function buildStructureText() {
+        const hooks = getResolvedHooks();
+        const chosenHook = (hooks[state.selectedHookIdx] || hooks[0]).text;
+        const topicClean = state.topic.trim() || "[JE ONDERWERP]";
+        const audienceClean = state.audience.trim() || 'creators';
+        const ctaLine = (CTA_TEXTS[state.cta] || CTA_TEXTS.save).replace('[TOPIC]', topicClean);
+
+        if (state.format === 'short') {
+          return `=== 🎬 SCRIPT KORTE VIDEO (30-60 s) ===
+
+🪝 [0:00 - 0:03] HOOK:
+"${chosenHook}"
+
+⚡ [0:03 - 0:10] PROBLEEM:
+De meeste ${audienceClean} lopen hier vast door [VEELGEMAAKTE FOUT].
+
+💡 [0:10 - 0:40] 3 SLEUTELS:
+• Stap 1: [ACTIE #1]
+• Stap 2: [ACTIE #2]
+• Stap 3: [ACTIE #3]
+
+🎯 [0:40 - 0:50] CTA:
+${ctaLine}`;
+        }
+        if (state.format === 'thread') {
+          return `=== 🧵 GESCHREVEN THREAD ===
+
+1/4 [HOOK]
+${chosenHook}
+
+2/4 [KERN]
+• [Punt 1]
+• [Punt 2]
+• [Punt 3]
+
+3/4 [VOORBEELD]
+[Praktijkgeval over ${topicClean}]
+
+4/4 [CTA]
+${ctaLine}`;
+        }
+        if (state.format === 'carousel') {
+          return `=== 🖼️ CARROUSEL (7 SLIDES) ===
+
+Slide 1: ${chosenHook}
+Slide 2: [Probleem]
+Slide 3: [Sleutel 1]
+Slide 4: [Sleutel 2]
+Slide 5: [Sleutel 3]
+Slide 6: [Checklist]
+Slide 7: ${ctaLine}`;
+        }
+        return `=== 🎓 TUTORIAL ===
+
+1. HOOK:
+"${chosenHook}"
+
+2. STAPPEN:
+• Stap 1: [Voorbereiding]
+• Stap 2: [Uitvoering]
+• Stap 3: [Optimalisatie]
+
+3. AFSLUITING:
+${ctaLine}`;
+      }
+
+      function renderHooksList() {
+        const hooks = getResolvedHooks();
+        hooksList.innerHTML = hooks.map((h, idx) => {
+          const active = idx === state.selectedHookIdx;
+          return '<button type="button" data-hook-idx="' + idx + '" class="w-full text-left p-3 rounded-xl border ' +
+            (active ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/35' : 'border-slate-200 dark:border-slate-800') + '">' +
+            '<span class="text-[10px] font-bold uppercase text-indigo-600 dark:text-indigo-400">' + h.tag + '</span>' +
+            '<p class="text-xs sm:text-[13px] font-medium mt-0.5">"' + h.text + '"</p></button>';
+        }).join('');
+      }
+
+      function updateScriptMetrics() {
+        const text = scriptOutput.value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const seconds = Math.round((words / 150) * 60);
+        scriptMetrics.textContent = `${words} woorden · ~${seconds} s leestijd`;
+      }
+
+      function refreshAll() {
+        badgeFormatDuration.textContent = FORMAT_META[state.format] || '';
+        renderHooksList();
+        scriptOutput.value = buildStructureText();
+        updateScriptMetrics();
+      }
+
+      document.querySelectorAll('.format-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.format = btn.getAttribute('data-format');
+        refreshAll();
+      }));
+      document.querySelectorAll('.angle-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.angle = btn.getAttribute('data-angle');
+        state.selectedHookIdx = 0;
+        refreshAll();
+      }));
+      hooksList.addEventListener('click', e => {
+        const item = e.target.closest('[data-hook-idx]');
+        if (!item) return;
+        state.selectedHookIdx = Number(item.getAttribute('data-hook-idx'));
+        refreshAll();
+      });
+      document.getElementById('btn-shuffle-hooks').addEventListener('click', () => {
+        state.hookOffset = (state.hookOffset + 1) % 5;
+        refreshAll();
+      });
+      inputTopic.addEventListener('input', () => { state.topic = inputTopic.value; refreshAll(); });
+      inputAudience.addEventListener('input', () => { state.audience = inputAudience.value; refreshAll(); });
+      selectCta.addEventListener('change', () => { state.cta = selectCta.value; refreshAll(); });
+      document.getElementById('btn-regenerate').addEventListener('click', refreshAll);
+
+      let randomIdx = 0;
+      document.getElementById('btn-random').addEventListener('click', () => {
+        randomIdx = (randomIdx + 1) % RANDOM_TOPICS.length;
+        state.topic = RANDOM_TOPICS[randomIdx].topic;
+        state.audience = RANDOM_TOPICS[randomIdx].audience;
+        inputTopic.value = state.topic;
+        inputAudience.value = state.audience;
+        refreshAll();
+      });
+
+      document.getElementById('btn-copy-script').addEventListener('click', () => navigator.clipboard.writeText(scriptOutput.value));
+      document.getElementById('btn-copy-clean').addEventListener('click', () => {
+        const clean = scriptOutput.value.split('\n').filter(l => !l.trim().startsWith('===')).join('\n').trim();
+        navigator.clipboard.writeText(clean);
+      });
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('hookscript-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>

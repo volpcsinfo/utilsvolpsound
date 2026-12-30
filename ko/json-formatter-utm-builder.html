@@ -1,0 +1,175 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 10: formateador-json-utm.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="ko" data-site-lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <style>
+    :root { --bg: #0f1115; --surface: #181b22; --surface-2: #1f2430; --border: #2b3140; --text: #f1f5f9; --text-muted: #94a3b8; --accent: #6366f1; --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.85rem 1.25rem; width: 100%; flex: 1; }
+    header { text-align: center; margin-bottom: 1.85rem; }
+    .badge { display: inline-block; background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.32); padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.65rem; }
+    h1 { font-size: clamp(1.65rem, 3.8vw, 2.3rem); font-weight: 800; margin-bottom: 0.45rem; }
+    header p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .tab-btn { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); padding: 0.6rem 1.1rem; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.45rem; }
+    textarea, input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 0.7rem 0.85rem; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    textarea { min-height: 240px; font-family: ui-monospace, monospace; }
+    .btn { border: none; border-radius: 9px; padding: 0.65rem 0.95rem; font-size: 0.86rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; }
+    .volp-card { margin-top: 1.25rem; background: var(--volp-gradient); border: 1px solid rgba(129, 140, 248, 0.32); border-radius: 14px; padding: 1.25rem; }
+    .volp-card h2 { font-size: 1.02rem; color: #fff; margin: 0.3rem 0; }
+    .volp-card p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.9rem; }
+    .volp-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .volp-btn { text-decoration: none; padding: 0.48rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .volp-btn.primary { background: #fff; color: #1e1b4b; }
+    footer { border-top: 1px solid var(--border); padding: 1.85rem 1.25rem; text-align: center; margin-top: 2.5rem; background: #0b0d10; font-size: 0.85rem; }
+    footer a { color: #818cf8; text-decoration: none; }
+  </style>
+  <title>JSON 포맷터·검사기 + UTM 링크 생성기 | VolpSound</title>
+  <meta name="description" content="구문 오류를 보여 주는 무료 온라인 JSON 포맷터·검사기와 깔끔한 캠페인 URL을 만드는 UTM 링크 생성기. 브라우저에서 실행되며 업로드하지 않습니다." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ko/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/formateador-json-utm.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/json-formatter-utm-builder.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="JSON 포맷터·검사기 + UTM 링크 생성기 | VolpSound" />
+  <meta property="og:description" content="구문 오류를 보여 주는 무료 온라인 JSON 포맷터·검사기와 깔끔한 캠페인 URL을 만드는 UTM 링크 생성기. 브라우저에서 실행되며 업로드하지 않습니다." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ko/json-formatter-utm-builder.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="JSON 포맷터·검사기 + UTM 링크 생성기 | VolpSound" />
+  <meta name="twitter:description" content="구문 오류를 보여 주는 무료 온라인 JSON 포맷터·검사기와 깔끔한 캠페인 URL을 만드는 UTM 링크 생성기. 브라우저에서 실행되며 업로드하지 않습니다." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"JSON 포맷터·검사기와 UTM 링크 생성기","url":"https://volpcsinfo.github.io/utilsvolpsound/ko/json-formatter-utm-builder.html","description":"구문 오류를 보여 주는 무료 온라인 JSON 포맷터·검사기와 깔끔한 캠페인 URL을 만드는 UTM 링크 생성기. 브라우저에서 실행되며 업로드하지 않습니다.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"도구","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"JSON 포맷터·검사기와 UTM 링크 생성기","item":"https://volpcsinfo.github.io/utilsvolpsound/ko/json-formatter-utm-builder.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"온라인에서 JSON 유효성은 어떻게 검사하나요?","acceptedAnswer":{"@type":"Answer","text":"포맷터에 붙여넣고 “정렬”을 클릭하세요. 유효한 JSON이면 들여쓰기가 정리되고, 아니면 파서의 오류 메시지가 표시됩니다."}},{"@type":"Question","name":"UTM 매개변수란 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"utm_source, utm_medium, utm_campaign처럼 URL에 붙이는 태그로, 분석 도구가 방문을 캠페인과 연결할 때 사용합니다."}},{"@type":"Question","name":"왜 소문자와 밑줄을 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"분석 도구는 “YouTube”와 “youtube”를 서로 다른 값으로 취급합니다. 소문자로 통일하면 보고서가 깔끔해집니다."}},{"@type":"Question","name":"내 데이터가 업로드되거나 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 처리는 브라우저에서 이루어지므로 입력한 내용은 어떤 서버로도 전송되지 않습니다."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="json">
+
+  <div class="container">
+    <header>
+      <span class="badge">⚡ 브라우저에서 100% 로컬 처리 • 가입 불필요</span>
+      <h1>JSON 포맷터·검사기와 UTM 링크 생성기</h1>
+      <p>JSON을 정렬·검사하거나, 깔끔한 UTM 매개변수가 붙은 링크를 바로 만드세요.</p>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="jsonTab">{ } JSON 포맷터</button>
+      <button type="button" class="tab-btn" data-tab="utmTab">🔗 UTM 생성기</button>
+    </nav>
+
+    <div id="jsonTab" class="tab-panel active">
+      <div class="grid">
+        <section class="card">
+          <textarea id="jsonInput" placeholder='{"marca":"VolpSound","activo":true}'></textarea>
+          <button type="button" class="btn" id="jsonFormatBtn">✨ JSON 정렬</button>
+        </section>
+        <div>
+          <section class="card">
+            <textarea id="jsonOutput" readonly placeholder="JSON 결과..."></textarea>
+            <button type="button" class="btn" id="jsonCopyBtn">📋 JSON 복사</button>
+          </section>
+          <aside class="volp-card">
+            <span style="font-size: 0.72rem; text-transform: uppercase; color: #a5b4fc; font-weight: 700;" data-i18n="eco.title">🎧 VolpSound 생태계 &amp; Android 앱</span>
+            <h2>코딩이나 콘텐츠 작업 중인가요?</h2>
+            <p data-i18n="eco.desc">사운드스케이프를 둘러보고, Apple Music에서 듣고, YouTube를 구독하거나 Android용 VolpSound: Acoustic Notch를 받아 보세요.</p>
+            <div class="volp-links">
+              <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">VolpSound 웹</a>
+              <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+              <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">Android 앱</a>
+              <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Gumroad 스토어</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="utmTab" class="tab-panel">
+      <div class="grid">
+        <section class="card">
+          <input type="url" id="utmUrl" placeholder="https://volpcsinfo.github.io/VolpSoundM/" />
+          <input type="text" id="utmSource" placeholder="utm_source (예: youtube)" />
+          <input type="text" id="utmMedium" placeholder="utm_medium (예: video)" />
+          <input type="text" id="utmCampaign" placeholder="utm_campaign (예: launch)" />
+        </section>
+        <section class="card">
+          <textarea id="utmOutput" readonly placeholder="UTM 링크가 여기에 표시됩니다..."></textarea>
+          <button type="button" class="btn" id="utmCopyBtn">📋 UTM 링크 복사</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="VolpSound 오디오"><p class="volp-cta-title">데이터와 코드에 몇 시간째인가요? 배경 사운드로 집중을 이어 가세요</p><p class="volp-cta-text">YouTube와 Apple Music에서 VolpSound의 브라운 노이즈와 집중용 사운드스케이프를 들어 보거나, Gumroad에서 오디오 팩을 내려받으세요. 무료 WAV 샘플 팩으로 시작해 보세요.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=json_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">무료 WAV 샘플 팩</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=json_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1시간·3시간 앰비언트 &amp; 빗소리 WAV 팩($9)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 앱</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 웹</span></a></div></aside>
+<section class="volp-seo" aria-label="이 도구들 소개">
+<h2>JSON 포맷터·검사기와 UTM 링크 생성기</h2>
+<p>한 페이지에 담은 두 가지 간편 도구입니다. JSON을 붙여넣어 정렬하고 구문이 잘못되면 오류 메시지를 확인하거나, utm_source, utm_medium, utm_campaign을 일관되게 넣은 캠페인 링크를 만드세요.</p>
+<h2>사용 방법</h2><ol><li>JSON 탭: JSON을 붙여넣고 “정렬”을 클릭해 결과를 복사하세요. 유효하지 않으면 오류 메시지를 확인하세요.</li><li>UTM 탭: 목적지 URL과 소스, 매체, 캠페인 값을 입력하세요.</li><li>생성된 링크를 복사하세요. 값은 소문자로 바뀌고 공백은 밑줄이 됩니다.</li></ol>
+<p class="volp-note">모든 작업이 브라우저에서 로컬로 실행되므로 붙여넣은 JSON과 URL은 어디로도 전송되지 않습니다.</p>
+<h2>자주 묻는 질문</h2><details><summary>온라인에서 JSON 유효성은 어떻게 검사하나요?</summary><p>포맷터에 붙여넣고 “정렬”을 클릭하세요. 유효한 JSON이면 들여쓰기가 정리되고, 아니면 파서의 오류 메시지가 표시됩니다.</p></details><details><summary>UTM 매개변수란 무엇인가요?</summary><p>utm_source, utm_medium, utm_campaign처럼 URL에 붙이는 태그로, 분석 도구가 방문을 캠페인과 연결할 때 사용합니다.</p></details><details><summary>왜 소문자와 밑줄을 쓰나요?</summary><p>분석 도구는 “YouTube”와 “youtube”를 서로 다른 값으로 취급합니다. 소문자로 통일하면 보고서가 깔끔해집니다.</p></details><details><summary>내 데이터가 업로드되거나 저장되나요?</summary><p>아니요. 모든 처리는 브라우저에서 이루어지므로 입력한 내용은 어떤 서버로도 전송되지 않습니다.</p></details>
+<h2>관련 도구</h2><ul><li><a href="remove-duplicates-list-cleaner.html">목록 정리: 중복 제거 및 CSV/TXT 내보내기</a></li><li><a href="social-media-character-counter.html">SNS 글자 수 세기·텍스트 서식 정리</a></li><li><a href="quote-receipt-generator.html">견적서·영수증 생성기(PDF 저장)</a></li></ul>
+</section>
+  <footer>
+    <span data-i18n="footer.createdBy">무료 도구 제작:</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    }));
+    document.getElementById('jsonFormatBtn').addEventListener('click', () => {
+      try {
+        document.getElementById('jsonOutput').value = JSON.stringify(JSON.parse(document.getElementById('jsonInput').value), null, 2);
+      } catch (e) {
+        document.getElementById('jsonOutput').value = `오류: ${e.message}`;
+      }
+    });
+    document.getElementById('jsonCopyBtn').addEventListener('click', () => navigator.clipboard.writeText(document.getElementById('jsonOutput').value));
+
+    function buildUtm() {
+      const raw = document.getElementById('utmUrl').value.trim();
+      if (!raw) { document.getElementById('utmOutput').value = ''; return; }
+      try {
+        const u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+        [['utm_source', 'utmSource'], ['utm_medium', 'utmMedium'], ['utm_campaign', 'utmCampaign']].forEach(([k, id]) => {
+          const v = document.getElementById(id).value.trim().toLowerCase().replace(/\s+/g, '_');
+          if (v) u.searchParams.set(k, v);
+        });
+        document.getElementById('utmOutput').value = u.toString();
+      } catch (e) {}
+    }
+    ['utmUrl', 'utmSource', 'utmMedium', 'utmCampaign'].forEach(id => document.getElementById(id).addEventListener('input', buildUtm));
+    document.getElementById('utmCopyBtn').addEventListener('click', () => navigator.clipboard.writeText(document.getElementById('utmOutput').value));
+  </script>
+</body>
+</html>

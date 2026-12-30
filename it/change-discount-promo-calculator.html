@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="it" data-site-lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.neutral { color: var(--blue); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .quick-bills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .bill-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bill-btn:hover { border-color: var(--accent); color: var(--accent); }
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>Calcolatore di resto, sconti e promo 3x2 (USD) | VolpSound</title>
+  <meta name="description" content="Calcola offerte 3x2 e 2x1, sconti percentuali e il resto esatto in contanti in dollari. Pulsanti rapidi per le banconote alla cassa. Gratis." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/it/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-vuelto-promos.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/change-discount-promo-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Calcolatore di resto, sconti e promo 3x2 (USD) | VolpSound" />
+  <meta property="og:description" content="Calcola offerte 3x2 e 2x1, sconti percentuali e il resto esatto in contanti in dollari. Pulsanti rapidi per le banconote alla cassa. Gratis." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/it/change-discount-promo-calculator.html" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Calcolatore di resto, sconti e promo 3x2 (USD) | VolpSound" />
+  <meta name="twitter:description" content="Calcola offerte 3x2 e 2x1, sconti percentuali e il resto esatto in contanti in dollari. Pulsanti rapidi per le banconote alla cassa. Gratis." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Calcolatore di resto, sconti e promo (3x2) (USD)","url":"https://volpcsinfo.github.io/utilsvolpsound/it/change-discount-promo-calculator.html","description":"Calcola offerte 3x2 e 2x1, sconti percentuali e il resto esatto in contanti in dollari. Pulsanti rapidi per le banconote alla cassa. Gratis.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"it","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strumenti","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"Calcolatore di resto, sconti e promo (3x2) (USD)","item":"https://volpcsinfo.github.io/utilsvolpsound/it/change-discount-promo-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Come funziona una promozione 3x2?","acceptedAnswer":{"@type":"Answer","text":"Il cliente prende 3 unità e ne paga 2. Con un prezzo unitario di $12, 3 unità costano $24 invece di $36, con un risparmio di circa il 33%."}},{"@type":"Question","name":"Come si calcola il resto in contanti?","acceptedAnswer":{"@type":"Answer","text":"Sottrai il totale da incassare dai contanti ricevuti. Lo strumento mostra il resto da dare, o quanto manca se i contanti non bastano."}},{"@type":"Question","name":"Posso combinare una promo con il calcolo del resto?","acceptedAnswer":{"@type":"Answer","text":"Sì. Usa il pulsante che invia il totale della promo al calcolatore del resto, poi inserisci o tocca i contanti ricevuti."}},{"@type":"Question","name":"Dove vengono salvati i miei dati?","acceptedAnswer":{"@type":"Answer","text":"Solo nel tuo browser (memoria locale del dispositivo). Nulla viene inviato a un server, ma cancellando i dati del browser li perderai."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="change">
+  <div class="container">
+    <header>
+      <h1>Calcolatore di resto, sconti e promo (3x2) (USD)</h1>
+      <p>Per pagamenti rapidi alla cassa, fiere o consegne: calcola offerte 3x2, sconti percentuali e il resto esatto.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="Strumenti per piccole imprese">
+      <a href="selling-price-profit-calculator.html">1. Prezzo e guadagno</a>
+      <a href="whatsapp-quote-generator.html">2. Preventivo WhatsApp e stampa</a>
+      <a href="change-discount-promo-calculator.html" class="active">3. Resto e promo</a>
+      <a href="index.html">Altri strumenti</a>
+    </nav>
+
+    <!-- BLOQUE 1: PROMOCIONES Y DESCUENTOS -->
+    <section class="card">
+      <h2>1. Promozioni e sconti quantità (es. prendi 3, paghi 2)</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="p-tipo">Tipo di promozione</label>
+          <select id="p-tipo">
+            <option value="nxm">Prendi X, paghi Y (es. 3x2, 2x1, 4x3)</option>
+            <option value="pct">Sconto diretto (%)</option>
+            <option value="segunda">2ª unità con sconto % (es. 50% sulla 2ª)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p-precio">Prezzo unitario normale ($)</label>
+          <input type="number" id="p-precio" step="0.01" min="0" value="12.00" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 12px;">
+        <div class="field">
+          <label for="p-cantidad">Unità prese dal cliente</label>
+          <input type="number" id="p-cantidad" step="1" min="1" value="3" />
+        </div>
+        <div class="field" id="wrap-lleva">
+          <label for="p-lleva">Promo: prendi (X)</label>
+          <input type="number" id="p-lleva" step="1" min="1" value="3" />
+        </div>
+        <div class="field" id="wrap-paga">
+          <label id="lbl-paga" for="p-paga">Promo: paghi (Y)</label>
+          <input type="number" id="p-paga" step="0.1" min="0" value="2" />
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">Totale finale con promo</div>
+          <div class="value" id="p-total">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Prezzo effettivo per unità</div>
+          <div class="value neutral" id="p-unitario">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Risparmio reale del cliente</div>
+          <div class="value warn" id="p-ahorro">$0.00 (0%)</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-usar-total">Invia il totale al calcolo del resto ↓</button>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: VUELTO / CAMBIO EN EFECTIVO -->
+    <section class="card">
+      <h2>2. Calcolatore rapido del resto in contanti (USD)</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="v-cobrar">Totale da incassare ($)</label>
+          <input type="number" id="v-cobrar" step="0.01" min="0" value="24.00" />
+        </div>
+        <div class="field">
+          <label for="v-recibido">Contanti ricevuti ($)</label>
+          <input type="number" id="v-recibido" step="0.01" min="0" value="30.00" />
+        </div>
+      </div>
+
+      <div class="quick-bills" aria-label="Banconote rapide">
+        <button type="button" class="bill-btn" data-bill="1">+$1</button>
+        <button type="button" class="bill-btn" data-bill="5">+$5</button>
+        <button type="button" class="bill-btn" data-bill="10">+$10</button>
+        <button type="button" class="bill-btn" data-bill="20">+$20</button>
+        <button type="button" class="bill-btn" data-bill="50">+$50</button>
+        <button type="button" class="bill-btn" data-bill="exacto">Importo esatto</button>
+        <button type="button" class="bill-btn" data-bill="clear">Azzera ricevuto</button>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">Totale vendita</div>
+          <div class="value neutral" id="v-show-cobrar">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Ricevuto</div>
+          <div class="value warn" id="v-show-recibido">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label" id="v-lbl-estado">Resto da dare</div>
+          <div class="value" id="v-cambio">$0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="Audio VolpSound"><p class="volp-cta-title">Gestisci un'attività? Organizza le vendite con un sottofondo sonoro tranquillo</p><p class="volp-cta-text">Ascolta suoni ambientali e rumore marrone di VolpSound su YouTube e Apple Music mentre gestisci gli ordini, oppure scarica pacchetti audio su Gumroad. Inizia con il pacchetto di campioni WAV gratuito.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=change_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">Pacchetto di campioni WAV gratuito</span></a><a data-volpsound-link="color" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=change_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.color">Pacchetto WAV di loop da 60s con rumori colorati ($5)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">App Android</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound Web</span></a></div></aside>
+<section class="volp-seo" aria-label="Informazioni su questi strumenti">
+<h2>Calcolatore di resto, sconti e promo (3x2) (USD)</h2>
+<p>Pensato per pagamenti rapidi alla cassa, ai mercatini o alle consegne. Trova il prezzo finale di una promozione 3x2 o 2x1, di uno sconto percentuale diretto o di un'offerta “seconda unità al X% di sconto”, poi calcola il resto esatto in dollari.</p>
+<h2>Come funziona</h2><ol><li>Scegli il tipo di promozione e inserisci il prezzo unitario normale e il numero di unità prese dal cliente.</li><li>Imposta la promo (prendi X, paghi Y, o la percentuale di sconto) e leggi il totale finale, il prezzo effettivo per unità e il risparmio del cliente.</li><li>Invia il totale al calcolatore del resto, tocca i pulsanti delle banconote ricevute e vedi il resto da dare.</li></ol>
+<p class="volp-note">Per “prendi X, paghi Y” lo strumento conta i gruppi completi di X unità al prezzo di Y e addebita le unità rimanenti a prezzo pieno.</p>
+<h2>Domande frequenti</h2><details><summary>Come funziona una promozione 3x2?</summary><p>Il cliente prende 3 unità e ne paga 2. Con un prezzo unitario di $12, 3 unità costano $24 invece di $36, con un risparmio di circa il 33%.</p></details><details><summary>Come si calcola il resto in contanti?</summary><p>Sottrai il totale da incassare dai contanti ricevuti. Lo strumento mostra il resto da dare, o quanto manca se i contanti non bastano.</p></details><details><summary>Posso combinare una promo con il calcolo del resto?</summary><p>Sì. Usa il pulsante che invia il totale della promo al calcolatore del resto, poi inserisci o tocca i contanti ricevuti.</p></details><details><summary>Dove vengono salvati i miei dati?</summary><p>Solo nel tuo browser (memoria locale del dispositivo). Nulla viene inviato a un server, ma cancellando i dati del browser li perderai.</p></details>
+<h2>Strumenti correlati</h2><ul><li><a href="selling-price-profit-calculator.html">Calcolatore di prezzo di vendita e margine di profitto (USD)</a></li><li><a href="whatsapp-quote-generator.html">Generatore di preventivi e proforma per WhatsApp</a></li><li><a href="loan-installment-calculator.html">Calcolatore di rate e ammortamento prestiti</a></li></ul>
+</section>
+  <footer>
+      Strumento gratuito fai-da-te. Calcoli e formati sono solo indicativi e dipendono interamente dai valori inseriti. Non è consulenza contabile, finanziaria o fiscale e non include assistenza personalizzata. I tuoi dati sono salvati solo nel browser.
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const pTipo = document.getElementById("p-tipo");
+      const pPrecio = document.getElementById("p-precio");
+      const pCant = document.getElementById("p-cantidad");
+      const pLleva = document.getElementById("p-lleva");
+      const pPaga = document.getElementById("p-paga");
+      const wrapLleva = document.getElementById("wrap-lleva");
+      const lblPaga = document.getElementById("lbl-paga");
+
+      const pTotalEl = document.getElementById("p-total");
+      const pUnitEl = document.getElementById("p-unitario");
+      const pAhorroEl = document.getElementById("p-ahorro");
+
+      const vCobrar = document.getElementById("v-cobrar");
+      const vRecibido = document.getElementById("v-recibido");
+      const vShowCobrar = document.getElementById("v-show-cobrar");
+      const vShowRecibido = document.getElementById("v-show-recibido");
+      const vLblEstado = document.getElementById("v-lbl-estado");
+      const vCambio = document.getElementById("v-cambio");
+
+      let ultimoTotalPromo = 0;
+
+      function money(n) { return "$" + (Number.isFinite(n) ? n.toFixed(2) : "0.00"); }
+
+      function calcularPromo() {
+        const tipo = pTipo.value;
+        const precio = Math.max(0, parseFloat(pPrecio.value) || 0);
+        const cant = Math.max(1, parseInt(pCant.value, 10) || 1);
+        const normalTotal = precio * cant;
+        let finalTotal = normalTotal;
+
+        if (tipo === "nxm") {
+          wrapLleva.style.display = "flex";
+          lblPaga.textContent = "Promo: paghi (Y)";
+          const x = Math.max(1, parseInt(pLleva.value, 10) || 1);
+          const y = Math.min(x, Math.max(0, parseInt(pPaga.value, 10) || 0));
+          const grupos = Math.floor(cant / x);
+          const resto = cant % x;
+          const unidadesPagadas = (grupos * y) + resto;
+          finalTotal = unidadesPagadas * precio;
+        } else if (tipo === "pct") {
+          wrapLleva.style.display = "none";
+          lblPaga.textContent = "% di sconto";
+          const pct = Math.min(100, Math.max(0, parseFloat(pPaga.value) || 0));
+          finalTotal = normalTotal * (1 - pct / 100);
+        } else {
+          wrapLleva.style.display = "none";
+          lblPaga.textContent = "% di sconto sulla 2ª unità";
+          const pct2 = Math.min(100, Math.max(0, parseFloat(pPaga.value) || 0));
+          const pares = Math.floor(cant / 2);
+          const sueltas = cant % 2;
+          finalTotal = (pares * precio * (2 - pct2 / 100)) + (sueltas * precio);
+        }
+
+        const unitEfectivo = cant > 0 ? finalTotal / cant : 0;
+        const ahorro = Math.max(0, normalTotal - finalTotal);
+        const pctReal = normalTotal > 0 ? (ahorro / normalTotal) * 100 : 0;
+
+        ultimoTotalPromo = finalTotal;
+        pTotalEl.textContent = money(finalTotal);
+        pUnitEl.textContent = money(unitEfectivo);
+        pAhorroEl.textContent = `${money(ahorro)} (${pctReal.toFixed(1)}%)`;
+      }
+
+      function calcularVuelto() {
+        const cobrar = Math.max(0, parseFloat(vCobrar.value) || 0);
+        const recibido = Math.max(0, parseFloat(vRecibido.value) || 0);
+        const diff = recibido - cobrar;
+
+        vShowCobrar.textContent = money(cobrar);
+        vShowRecibido.textContent = money(recibido);
+
+        if (diff >= 0) {
+          vLblEstado.textContent = "Resto da dare";
+          vCambio.textContent = money(diff);
+          vCambio.style.color = "var(--accent)";
+        } else {
+          vLblEstado.textContent = "Manca ancora";
+          vCambio.textContent = money(Math.abs(diff));
+          vCambio.style.color = "var(--danger)";
+        }
+      }
+
+      [pTipo, pPrecio, pCant, pLleva, pPaga].forEach(el => {
+        el.addEventListener("input", calcularPromo);
+        el.addEventListener("change", calcularPromo);
+      });
+
+      [vCobrar, vRecibido].forEach(el => {
+        el.addEventListener("input", calcularVuelto);
+        el.addEventListener("change", calcularVuelto);
+      });
+
+      document.getElementById("btn-usar-total").addEventListener("click", () => {
+        vCobrar.value = ultimoTotalPromo.toFixed(2);
+        calcularVuelto();
+      });
+
+      document.querySelectorAll(".bill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.bill;
+          if (act === "exacto") {
+            vRecibido.value = (parseFloat(vCobrar.value) || 0).toFixed(2);
+          } else if (act === "clear") {
+            vRecibido.value = "0.00";
+          } else {
+            const cur = parseFloat(vRecibido.value) || 0;
+            vRecibido.value = (cur + parseFloat(act)).toFixed(2);
+          }
+          calcularVuelto();
+        });
+      });
+
+      calcularPromo();
+      calcularVuelto();
+    })();
+  </script>
+</body>
+</html>

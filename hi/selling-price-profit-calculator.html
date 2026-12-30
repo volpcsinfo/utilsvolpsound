@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="hi" data-site-lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.neutral { color: var(--blue); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>विक्रय मूल्य और प्रॉफ़िट मार्जिन कैलकुलेटर (USD) | VolpSound</title>
+  <meta name="description" content="कैटलॉग कीमत या लागत से डॉलर में विक्रय मूल्य, वास्तविक मार्जिन और शुद्ध मुनाफ़े का मुफ़्त कैलकुलेटर। छूट, शिपिंग और मात्रा शामिल।" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/hi/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-ganancia.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="विक्रय मूल्य और प्रॉफ़िट मार्जिन कैलकुलेटर (USD) | VolpSound" />
+  <meta property="og:description" content="कैटलॉग कीमत या लागत से डॉलर में विक्रय मूल्य, वास्तविक मार्जिन और शुद्ध मुनाफ़े का मुफ़्त कैलकुलेटर। छूट, शिपिंग और मात्रा शामिल।" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/hi/selling-price-profit-calculator.html" />
+  <meta property="og:locale" content="hi_IN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="विक्रय मूल्य और प्रॉफ़िट मार्जिन कैलकुलेटर (USD) | VolpSound" />
+  <meta name="twitter:description" content="कैटलॉग कीमत या लागत से डॉलर में विक्रय मूल्य, वास्तविक मार्जिन और शुद्ध मुनाफ़े का मुफ़्त कैलकुलेटर। छूट, शिपिंग और मात्रा शामिल।" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"विक्रय मूल्य और प्रॉफ़िट मार्जिन कैलकुलेटर (USD)","url":"https://volpcsinfo.github.io/utilsvolpsound/hi/selling-price-profit-calculator.html","description":"कैटलॉग कीमत या लागत से डॉलर में विक्रय मूल्य, वास्तविक मार्जिन और शुद्ध मुनाफ़े का मुफ़्त कैलकुलेटर। छूट, शिपिंग और मात्रा शामिल।","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"hi","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"टूल","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"विक्रय मूल्य और प्रॉफ़िट मार्जिन कैलकुलेटर (USD)","item":"https://volpcsinfo.github.io/utilsvolpsound/hi/selling-price-profit-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"लागत से विक्रय मूल्य कैसे निकालें?","acceptedAnswer":{"@type":"Answer","text":"लागत को (1 + मनचाहा मुनाफ़ा प्रतिशत) से गुणा करें, फिर कोई छूट लगाएँ। जैसे, $10 लागत पर 30% मुनाफ़े के साथ छूट से पहले कीमत $13.00 होगी।"}},{"@type":"Question","name":"मार्कअप और मार्जिन में क्या अंतर है?","acceptedAnswer":{"@type":"Answer","text":"मार्कअप लागत के ऊपर जोड़ा गया प्रतिशत है। मार्जिन अंतिम कीमत में मुनाफ़े का हिस्सा है। 30% मार्कअप लगभग 23% मार्जिन के बराबर है, इसलिए टूल वास्तविक मार्जिन दिखाता है।"}},{"@type":"Question","name":"क्या इसे कमीशन वाली कैटलॉग बिक्री में इस्तेमाल कर सकते हैं?","acceptedAnswer":{"@type":"Answer","text":"हाँ। कैटलॉग मोड में आपकी लागत कैटलॉग कीमत में से आपका कमीशन प्रतिशत घटाकर होती है, और ग्राहक कैटलॉग कीमत में से आपकी दी छूट घटाकर चुकाता है।"}},{"@type":"Question","name":"मेरा डेटा कहाँ सेव होता है?","acceptedAnswer":{"@type":"Answer","text":"केवल आपके ब्राउज़र में (आपके डिवाइस की लोकल स्टोरेज)। सर्वर पर कुछ नहीं भेजा जाता, पर ब्राउज़र डेटा साफ़ करने पर यह मिट जाएगा।"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="sale">
+  <div class="container">
+    <header>
+      <h1>विक्रय मूल्य और प्रॉफ़िट मार्जिन कैलकुलेटर (USD)</h1>
+      <p>दुकानों, छोटे कारोबार और कैटलॉग बिक्री के लिए। जानें कि आप कितना लेते हैं, कितना चुकाते हैं और वास्तविक शुद्ध मुनाफ़ा कितना है।</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="छोटे कारोबार के लिए टूल">
+      <a href="selling-price-profit-calculator.html" class="active">1. कीमत और मुनाफ़ा</a>
+      <a href="whatsapp-quote-generator.html">2. WhatsApp और प्रिंट कोटेशन</a>
+      <a href="change-discount-promo-calculator.html">3. छुट्टे और ऑफ़र</a>
+      <a href="index.html">और टूल</a>
+    </nav>
+
+    <section class="card">
+      <h2>प्रोडक्ट पैरामीटर</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="m-modo">गणना मोड</label>
+          <select id="m-modo">
+            <option value="catalogo">कैटलॉग कीमत / MRP से (% मुनाफ़े और % छूट के साथ)</option>
+            <option value="costo">प्रोडक्ट लागत से (मनचाहा % मुनाफ़ा जोड़कर)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-nombre">प्रोडक्ट का नाम (वैकल्पिक)</label>
+          <input type="text" id="m-nombre" placeholder="जैसे: परफ़्यूम / सेट / प्रोडक्ट A" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 12px;">
+        <div class="field">
+          <label id="lbl-base" for="m-base">कैटलॉग कीमत / MRP ($)</label>
+          <input type="number" id="m-base" step="0.01" min="0" value="30.00" />
+        </div>
+        <div class="field">
+          <label id="lbl-pct" for="m-pct">आपका % मुनाफ़ा / कमीशन</label>
+          <input type="number" id="m-pct" step="0.1" min="0" max="500" value="30" />
+        </div>
+        <div class="field">
+          <label for="m-desc">ग्राहक को दी जाने वाली % छूट</label>
+          <input type="number" id="m-desc" step="0.1" min="0" max="100" value="10" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="field">
+          <label for="m-extra">कुल अतिरिक्त लागत / शिपिंग / पैकेजिंग ($)</label>
+          <input type="number" id="m-extra" step="0.01" min="0" value="0.00" />
+        </div>
+        <div class="field">
+          <label for="m-cantidad">यूनिट की संख्या</label>
+          <input type="number" id="m-cantidad" step="1" min="1" value="1" />
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">ग्राहक से लेने वाली कुल राशि</div>
+          <div class="value neutral" id="res-precio-final">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">कुल लागत (आपका निवेश)</div>
+          <div class="value warn" id="res-costo-total">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">वास्तविक शुद्ध मुनाफ़ा (<span id="res-margen-pct">0%</span>)</div>
+          <div class="value" id="res-ganancia">$0.00</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-copiar">WhatsApp के लिए सारांश कॉपी करें</button>
+        <button class="btn btn-secondary" id="btn-reset">मान रीसेट करें</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound ऑडियो"><p class="volp-cta-title">अपना कारोबार चला रहे हैं? शांत साउंड बैकग्राउंड के साथ बिक्री व्यवस्थित करें</p><p class="volp-cta-text">ऑर्डर संभालते समय YouTube और Apple Music पर VolpSound के एम्बिएंट साउंड और ब्राउन नॉइज़ सुनें, या Gumroad से ऑडियो पैक डाउनलोड करें। मुफ़्त WAV सैंपल पैक से शुरू करें।</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=sale_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">मुफ़्त WAV सैंपल पैक</span></a><a data-volpsound-link="color" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=sale_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.color">कलर नॉइज़ 60 सेकंड लूप WAV पैक ($5)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android ऐप</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound वेबसाइट</span></a></div></aside>
+<section class="volp-seo" aria-label="इन टूल के बारे में">
+<h2>विक्रय मूल्य और प्रॉफ़िट मार्जिन कैलकुलेटर (USD)</h2>
+<p>तय करें कि कितना चार्ज करें, असल में कितना कमाते हैं और प्रति यूनिट या बैच कितना मुनाफ़ा बचता है। कमीशन के साथ कैटलॉग कीमत (MRP) से, या लागत और मनचाहे मुनाफ़े से शुरू करें, फिर ग्राहक छूट, शिपिंग और मात्रा जोड़ें।</p>
+<h2>यह कैसे काम करता है</h2><ol><li>मोड चुनें: कैटलॉग कीमत / MRP से (आपका % कमीशन है) या प्रोडक्ट लागत से (आपका % लागत के ऊपर जुड़ता है)।</li><li>दी जाने वाली छूट, शिपिंग या पैकेजिंग जैसी अतिरिक्त लागत और यूनिट की संख्या दर्ज करें।</li><li>लेने वाली कुल राशि, अपनी कुल लागत और वास्तविक मार्जिन के साथ शुद्ध मुनाफ़ा देखें, फिर WhatsApp के लिए सारांश कॉपी करें।</li></ol>
+<p class="volp-note">लागत मोड में कीमत = लागत × (1 + मुनाफ़ा %) × (1 − छूट %)। दिखाया गया वास्तविक मार्जिन मुनाफ़े को कुल ली गई राशि से भाग देकर निकलता है, इसलिए लागत पर 30% मुनाफ़ा लगभग 23% मार्जिन होता है।</p>
+<h2>अक्सर पूछे जाने वाले सवाल</h2><details><summary>लागत से विक्रय मूल्य कैसे निकालें?</summary><p>लागत को (1 + मनचाहा मुनाफ़ा प्रतिशत) से गुणा करें, फिर कोई छूट लगाएँ। जैसे, $10 लागत पर 30% मुनाफ़े के साथ छूट से पहले कीमत $13.00 होगी।</p></details><details><summary>मार्कअप और मार्जिन में क्या अंतर है?</summary><p>मार्कअप लागत के ऊपर जोड़ा गया प्रतिशत है। मार्जिन अंतिम कीमत में मुनाफ़े का हिस्सा है। 30% मार्कअप लगभग 23% मार्जिन के बराबर है, इसलिए टूल वास्तविक मार्जिन दिखाता है।</p></details><details><summary>क्या इसे कमीशन वाली कैटलॉग बिक्री में इस्तेमाल कर सकते हैं?</summary><p>हाँ। कैटलॉग मोड में आपकी लागत कैटलॉग कीमत में से आपका कमीशन प्रतिशत घटाकर होती है, और ग्राहक कैटलॉग कीमत में से आपकी दी छूट घटाकर चुकाता है।</p></details><details><summary>मेरा डेटा कहाँ सेव होता है?</summary><p>केवल आपके ब्राउज़र में (आपके डिवाइस की लोकल स्टोरेज)। सर्वर पर कुछ नहीं भेजा जाता, पर ब्राउज़र डेटा साफ़ करने पर यह मिट जाएगा।</p></details>
+<h2>मिलते-जुलते टूल</h2><ul><li><a href="whatsapp-quote-generator.html">WhatsApp कोटेशन और प्रोफ़ॉर्मा जनरेटर</a></li><li><a href="change-discount-promo-calculator.html">छुट्टे, छूट और 3x2 ऑफ़र कैलकुलेटर</a></li><li><a href="freelance-hourly-rate-calculator.html">फ़्रीलांस घंटा दर और प्रोजेक्ट कीमत कैलकुलेटर</a></li></ul>
+</section>
+  <footer>
+      मुफ़्त सेल्फ़-सर्विस टूल। गणनाएँ और फ़ॉर्मेट केवल संदर्भ के लिए हैं और पूरी तरह आपके दर्ज मानों पर निर्भर हैं। यह अकाउंटिंग, वित्तीय या टैक्स सलाह नहीं है और इसमें व्यक्तिगत सहायता शामिल नहीं है। आपका डेटा केवल आपके ब्राउज़र में सेव होता है।
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_ganancia_v1";
+      const elModo = document.getElementById("m-modo");
+      const elNombre = document.getElementById("m-nombre");
+      const elBase = document.getElementById("m-base");
+      const elPct = document.getElementById("m-pct");
+      const elDesc = document.getElementById("m-desc");
+      const elExtra = document.getElementById("m-extra");
+      const elCant = document.getElementById("m-cantidad");
+      const lblBase = document.getElementById("lbl-base");
+      const lblPct = document.getElementById("lbl-pct");
+
+      const resFinal = document.getElementById("res-precio-final");
+      const resCosto = document.getElementById("res-costo-total");
+      const resGanancia = document.getElementById("res-ganancia");
+      const resMargenPct = document.getElementById("res-margen-pct");
+
+      let state = { modo: "catalogo", nombre: "", base: 30, pct: 30, desc: 10, extra: 0, cant: 1 };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elModo.value = state.modo;
+      elNombre.value = state.nombre;
+      elBase.value = state.base;
+      elPct.value = state.pct;
+      elDesc.value = state.desc;
+      elExtra.value = state.extra;
+      elCant.value = state.cant;
+
+      function money(n) { return "$" + (Number.isFinite(n) ? n.toFixed(2) : "0.00"); }
+
+      function calcular() {
+        state.modo = elModo.value;
+        state.nombre = elNombre.value;
+        state.base = Math.max(0, parseFloat(elBase.value) || 0);
+        state.pct = Math.max(0, parseFloat(elPct.value) || 0);
+        state.desc = Math.min(100, Math.max(0, parseFloat(elDesc.value) || 0));
+        state.extra = Math.max(0, parseFloat(elExtra.value) || 0);
+        state.cant = Math.max(1, parseInt(elCant.value, 10) || 1);
+
+        let precioUnit = 0;
+        let costoUnit = 0;
+
+        if (state.modo === "catalogo") {
+          lblBase.textContent = "कैटलॉग कीमत / MRP ($)";
+          lblPct.textContent = "आपका % मुनाफ़ा / कमीशन";
+          costoUnit = state.base * (1 - state.pct / 100);
+          precioUnit = state.base * (1 - state.desc / 100);
+        } else {
+          lblBase.textContent = "प्रोडक्ट लागत ($)";
+          lblPct.textContent = "मनचाहा % मुनाफ़ा";
+          costoUnit = state.base;
+          precioUnit = (costoUnit * (1 + state.pct / 100)) * (1 - state.desc / 100);
+        }
+
+        const totalCliente = (precioUnit * state.cant) + state.extra;
+        const costoTotal = (costoUnit * state.cant) + state.extra;
+        const ganancia = totalCliente - costoTotal;
+        const margenReal = totalCliente > 0 ? (ganancia / totalCliente) * 100 : 0;
+
+        resFinal.textContent = money(totalCliente);
+        resCosto.textContent = money(costoTotal);
+        resGanancia.textContent = money(ganancia);
+        resMargenPct.textContent = margenReal.toFixed(1) + "%";
+        resGanancia.style.color = ganancia < 0 ? "var(--danger)" : "var(--accent)";
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        return { precioUnit, totalCliente, costoTotal, ganancia };
+      }
+
+      [elModo, elNombre, elBase, elPct, elDesc, elExtra, elCant].forEach(el => {
+        el.addEventListener("input", calcular);
+        el.addEventListener("change", calcular);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const r = calcular();
+        const prod = state.nombre.trim() || "प्रोडक्ट";
+        const texto = [
+          "*झटपट कोटेशन*",
+          `• ${prod} (x${state.cant})`,
+          state.desc > 0 ? `• लागू छूट: ${state.desc}%` : null,
+          state.extra > 0 ? `• अतिरिक्त / शिपिंग: ${money(state.extra)}` : null,
+          `*कुल देय: ${money(r.totalCliente)}*`
+        ].filter(Boolean).join("\n");
+
+        navigator.clipboard?.writeText(texto);
+        const toast = document.getElementById("toast");
+        toast.textContent = "क्लिपबोर्ड पर कॉपी हो गया";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        state = { modo: "catalogo", nombre: "", base: 30, pct: 30, desc: 10, extra: 0, cant: 1 };
+        elModo.value = state.modo;
+        elNombre.value = state.nombre;
+        elBase.value = state.base;
+        elPct.value = state.pct;
+        elDesc.value = state.desc;
+        elExtra.value = state.extra;
+        elCant.value = state.cant;
+        calcular();
+      });
+
+      calcular();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko" data-site-lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --green: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.ok { color: var(--green); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--green); font-size: 0.86rem; font-weight: 600; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .notice-box {
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      color: #dbeafe;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>기말고사 점수 계산기 – 몇 점이 필요할까? | VolpSound</title>
+  <meta name="description" content="부분 성적으로 가중 평균을 계산하고, 합격하려면 기말고사에서 정확히 몇 점이 필요한지 확인하세요. 10점, 20점, 100점 만점 지원." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ko/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-promedio-examen.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="기말고사 점수 계산기 – 몇 점이 필요할까? | VolpSound" />
+  <meta property="og:description" content="부분 성적으로 가중 평균을 계산하고, 합격하려면 기말고사에서 정확히 몇 점이 필요한지 확인하세요. 10점, 20점, 100점 만점 지원." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ko/final-exam-grade-calculator.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="기말고사 점수 계산기 – 몇 점이 필요할까? | VolpSound" />
+  <meta name="twitter:description" content="부분 성적으로 가중 평균을 계산하고, 합격하려면 기말고사에서 정확히 몇 점이 필요한지 확인하세요. 10점, 20점, 100점 만점 지원." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"가중 평균 성적·기말고사 점수 계산기","url":"https://volpcsinfo.github.io/utilsvolpsound/ko/final-exam-grade-calculator.html","description":"부분 성적으로 가중 평균을 계산하고, 합격하려면 기말고사에서 정확히 몇 점이 필요한지 확인하세요. 10점, 20점, 100점 만점 지원.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"도구","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"가중 평균 성적·기말고사 점수 계산기","item":"https://volpcsinfo.github.io/utilsvolpsound/ko/final-exam-grade-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"기말고사에서 필요한 점수는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"각 점수에 비중을 곱해 더하고, 합격 점수에서 그 값을 뺀 다음 기말고사 비중으로 나눕니다. 계산기가 자동으로 처리합니다."}},{"@type":"Question","name":"“만점 초과”는 무슨 뜻인가요?","acceptedAnswer":{"@type":"Answer","text":"필요한 점수가 받을 수 있는 최고점보다 높다는 뜻으로, 현재 비중과 점수로는 수학적으로 합격이 불가능합니다."}},{"@type":"Question","name":"10점, 20점, 100점 만점에서 모두 작동하나요?","acceptedAnswer":{"@type":"Answer","text":"네. 만점 기준을 바꾸면 합격 점수가 그 70%(7.00, 14.00, 70.00)로 설정되며, 학교 기준에 맞게 수정할 수 있습니다."}},{"@type":"Question","name":"내 데이터는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"브라우저(기기의 로컬 저장소)에만 저장됩니다. 서버로 전송되지 않지만, 브라우저 데이터를 지우면 함께 삭제됩니다."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="grades">
+  <div class="container">
+    <header>
+      <h1>가중 평균 성적·기말고사 점수 계산기</h1>
+      <p>부분 점수와 비중(%)을 입력하고, 합격하려면 기말고사에서 몇 점이 필요한지 확인하세요.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="학생용 도구">
+      <a href="final-exam-grade-calculator.html" class="active">1. 성적·기말고사</a>
+      <a href="study-planner-exam-review.html">2. 학습 플래너</a>
+      <a href="application-requirements-checklist.html">3. 서류 체크리스트</a>
+      <a href="index.html">도구 더 보기</a>
+    </nav>
+
+    <section class="card">
+      <h2>1. 평가 기준과 목표</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="n-escala">만점 기준</label>
+          <select id="n-escala">
+            <option value="10">10점 만점(예: 합격 7.00)</option>
+            <option value="20">20점 만점(예: 합격 14.00)</option>
+            <option value="100">100점 만점(예: 합격 70.00)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="n-meta">최저 합격 점수</label>
+          <input type="number" id="n-meta" step="0.01" min="0" value="7.00" />
+        </div>
+        <div class="field">
+          <label for="n-peso-final">기말고사 비중(%)</label>
+          <input type="number" id="n-peso-final" step="1" min="0" max="100" value="30" />
+        </div>
+      </div>
+
+      <h2 style="margin-top: 18px;">2. 부분 점수 / 이미 받은 평가 항목</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="a-nombre">이름(선택)</label>
+          <input type="text" id="a-nombre" placeholder="예: 중간고사 1 / 과제" />
+        </div>
+        <div class="field">
+          <label for="a-nota">받은 점수</label>
+          <input type="number" id="a-nota" step="0.01" min="0" placeholder="예: 7.5" />
+        </div>
+        <div class="field">
+          <label for="a-peso">비중(%)</label>
+          <input type="number" id="a-peso" step="0.5" min="0" max="100" placeholder="예: 35" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-agregar">+ 평가 항목 추가</button>
+        <button class="btn btn-secondary" id="btn-demo">빠른 예시 불러오기</button>
+        <button class="btn btn-secondary" id="btn-limpiar">점수 지우기</button>
+      </div>
+
+      <div class="items-list" id="lista-aportes"></div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">누적 점수 (<span id="res-peso-acum">0%</span>)</div>
+          <div class="value" id="res-acumulado">0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">기말고사에서 필요한 점수</div>
+          <div class="value warn" id="res-necesaria">0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">예상 상태</div>
+          <div class="value ok" id="res-estado">-</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-copiar">공유용 요약 복사</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound 오디오"><p class="volp-cta-title">공부할 때 집중이 어렵나요? 브라운 노이즈와 집중용 사운드를 들어 보세요</p><p class="volp-cta-text">YouTube와 Apple Music에서 듣거나, 오프라인 공부용으로 Gumroad에서 VolpSound 오디오 팩을 내려받으세요. 무료 WAV 샘플 팩으로 시작해 보세요.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=grades_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">무료 WAV 샘플 팩</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=grades_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1시간·3시간 앰비언트 &amp; 빗소리 WAV 팩($9)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 앱</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 웹</span></a></div></aside>
+<section class="volp-seo" aria-label="이 도구들 소개">
+<h2>가중 평균 성적·기말고사 점수 계산기</h2>
+<p>이미 받은 점수와 각 비중을 입력하면, 누적 점수와 합격 점수에 도달하기 위해 기말고사에서 필요한 점수를 알려 줍니다. 10점, 20점, 100점 만점에서 사용할 수 있습니다.</p>
+<h2>사용 방법</h2><ol><li>만점 기준과 최저 합격 점수를 선택한 뒤 기말고사 비중을 입력하세요.</li><li>부분 점수나 평가 항목을 비중(%)과 함께 추가하세요(또는 빠른 예시를 불러오세요).</li><li>누적 점수, 기말고사 필요 점수, 그리고 이미 합격인지, 달성 가능한지, 만점을 넘는지 확인하세요.</li></ol>
+<p class="volp-note">점수 = 성적 × 비중. 필요 점수 = (합격 점수 − 누적 점수) ÷ 기말고사 비중. 모든 평가 항목의 비중 합이 100%인지 확인하세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>기말고사에서 필요한 점수는 어떻게 계산하나요?</summary><p>각 점수에 비중을 곱해 더하고, 합격 점수에서 그 값을 뺀 다음 기말고사 비중으로 나눕니다. 계산기가 자동으로 처리합니다.</p></details><details><summary>“만점 초과”는 무슨 뜻인가요?</summary><p>필요한 점수가 받을 수 있는 최고점보다 높다는 뜻으로, 현재 비중과 점수로는 수학적으로 합격이 불가능합니다.</p></details><details><summary>10점, 20점, 100점 만점에서 모두 작동하나요?</summary><p>네. 만점 기준을 바꾸면 합격 점수가 그 70%(7.00, 14.00, 70.00)로 설정되며, 학교 기준에 맞게 수정할 수 있습니다.</p></details><details><summary>내 데이터는 어디에 저장되나요?</summary><p>브라우저(기기의 로컬 저장소)에만 저장됩니다. 서버로 전송되지 않지만, 브라우저 데이터를 지우면 함께 삭제됩니다.</p></details>
+<h2>관련 도구</h2><ul><li><a href="study-planner-exam-review.html">학습 플래너·시험 복습 관리</a></li><li><a href="application-requirements-checklist.html">지원·서류 준비물 체크리스트</a></li><li><a href="focus-timer.html">집중·휴식 인터벌 타이머</a></li></ul>
+</section>
+  <footer>
+      직접 사용하는 무료 도구입니다. 계산, 계획, 목록은 참고용이며 전적으로 입력한 데이터에 따라 달라집니다. 교육 기관이나 공식 기관을 대표하지 않으며, 맞춤 조언이나 1:1 지원을 포함하지 않습니다. 데이터는 브라우저에만 저장됩니다.
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_notas_v1";
+      const elEscala = document.getElementById("n-escala");
+      const elMeta = document.getElementById("n-meta");
+      const elPesoFinal = document.getElementById("n-peso-final");
+      const elANombre = document.getElementById("a-nombre");
+      const elANota = document.getElementById("a-nota");
+      const elAPeso = document.getElementById("a-peso");
+
+      const listaEl = document.getElementById("lista-aportes");
+      const resPesoAcum = document.getElementById("res-peso-acum");
+      const resAcumulado = document.getElementById("res-acumulado");
+      const resNecesaria = document.getElementById("res-necesaria");
+      const resEstado = document.getElementById("res-estado");
+
+      let state = {
+        escala: 10,
+        meta: 7,
+        pesoFinal: 30,
+        aportes: [
+          { nombre: "1차 중간고사", nota: 6.8, peso: 35 },
+          { nombre: "2차 중간고사", nota: 7.4, peso: 35 }
+        ]
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && Array.isArray(saved.aportes)) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elEscala.value = String(state.escala);
+      elMeta.value = state.meta;
+      elPesoFinal.value = state.pesoFinal;
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function calcular() {
+        state.escala = parseFloat(elEscala.value) || 10;
+        state.meta = Math.max(0, parseFloat(elMeta.value) || 0);
+        state.pesoFinal = Math.min(100, Math.max(0, parseFloat(elPesoFinal.value) || 0));
+
+        listaEl.innerHTML = "";
+        let puntosAcum = 0;
+        let pesoAcum = 0;
+
+        state.aportes.forEach((ap, idx) => {
+          const aportePuntos = ap.nota * (ap.peso / 100);
+          puntosAcum += aportePuntos;
+          pesoAcum += ap.peso;
+
+          const row = document.createElement("div");
+          row.className = "item-row";
+          row.innerHTML = `
+            <div class="item-info">
+              <strong>${escapeHtml(ap.nombre)}</strong>
+              <span>점수: ${ap.nota.toFixed(2)} / ${state.escala} • 비중: ${ap.peso}% (${aportePuntos.toFixed(2)}점 반영)</span>
+            </div>
+            <button class="btn btn-danger" data-idx="${idx}">삭제</button>
+          `;
+          row.querySelector("button").addEventListener("click", () => {
+            state.aportes.splice(idx, 1);
+            calcular();
+          });
+          listaEl.appendChild(row);
+        });
+
+        resPesoAcum.textContent = pesoAcum.toFixed(0) + "%";
+        resAcumulado.textContent = `${puntosAcum.toFixed(2)} / ${state.escala}`;
+
+        const faltante = state.meta - puntosAcum;
+        if (state.pesoFinal <= 0) {
+          resNecesaria.textContent = "N/A";
+          resEstado.textContent = puntosAcum >= state.meta ? "합격" : `${Math.max(0, faltante).toFixed(2)}점 부족`;
+          resEstado.style.color = puntosAcum >= state.meta ? "var(--green)" : "var(--danger)";
+        } else {
+          const notaReq = faltante / (state.pesoFinal / 100);
+          if (notaReq <= 0) {
+            resNecesaria.textContent = "0.00";
+            resEstado.textContent = "이미 합격권";
+            resEstado.style.color = "var(--green)";
+          } else if (notaReq <= state.escala) {
+            resNecesaria.textContent = `${notaReq.toFixed(2)} / ${state.escala}`;
+            resEstado.textContent = "달성 가능";
+            resEstado.style.color = "var(--warn)";
+          } else {
+            resNecesaria.textContent = `${notaReq.toFixed(2)} / ${state.escala}`;
+            resEstado.textContent = "만점 초과";
+            resEstado.style.color = "var(--danger)";
+          }
+        }
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      elEscala.addEventListener("change", () => {
+        const esc = parseFloat(elEscala.value) || 10;
+        elMeta.value = (esc * 0.7).toFixed(2);
+        calcular();
+      });
+
+      [elMeta, elPesoFinal].forEach(el => {
+        el.addEventListener("input", calcular);
+        el.addEventListener("change", calcular);
+      });
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const nombre = elANombre.value.trim() || `평가 항목 ${state.aportes.length + 1}`;
+        const nota = Math.max(0, parseFloat(elANota.value));
+        const peso = Math.max(0, parseFloat(elAPeso.value));
+        if (Number.isNaN(nota) || Number.isNaN(peso) || peso <= 0) {
+          elANota.focus();
+          return;
+        }
+        state.aportes.push({ nombre, nota, peso });
+        elANombre.value = "";
+        elANota.value = "";
+        elAPeso.value = "";
+        calcular();
+      });
+
+      document.getElementById("btn-demo").addEventListener("click", () => {
+        state.escala = 10;
+        state.meta = 7;
+        state.pesoFinal = 30;
+        state.aportes = [
+          { nombre: "1차 중간고사", nota: 6.5, peso: 35 },
+          { nombre: "2차 중간고사", nota: 7.2, peso: 35 }
+        ];
+        elEscala.value = "10";
+        elMeta.value = "7.00";
+        elPesoFinal.value = "30";
+        calcular();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.aportes = [];
+        calcular();
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const txt = [
+          "*성적·기말고사 계산*",
+          `• 기준: ${state.escala}점 만점(최저 ${state.meta})`,
+          `• 누적 점수: ${resAcumulado.textContent} (${resPesoAcum.textContent})`,
+          `• 기말고사 비중: ${state.pesoFinal}%`,
+          `*시험에서 필요한 점수: ${resNecesaria.textContent}* (${resEstado.textContent})`
+        ].join("\n");
+        navigator.clipboard?.writeText(txt);
+        const toast = document.getElementById("toast");
+        toast.textContent = "요약을 복사했습니다";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      calcular();
+    })();
+  </script>
+</body>
+</html>

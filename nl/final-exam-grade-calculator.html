@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="nl" data-site-lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --green: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.ok { color: var(--green); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--green); font-size: 0.86rem; font-weight: 600; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .notice-box {
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      color: #dbeafe;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>Eindexamencalculator – welk cijfer heb ik nodig? | VolpSound</title>
+  <meta name="description" content="Bereken je gewogen gemiddelde uit deelcijfers en ontdek welke score je precies nodig hebt op het eindexamen om te slagen. Schalen van 10, 20 of 100 punten." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/nl/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-promedio-examen.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/final-exam-grade-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/final-exam-grade-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Eindexamencalculator – welk cijfer heb ik nodig? | VolpSound" />
+  <meta property="og:description" content="Bereken je gewogen gemiddelde uit deelcijfers en ontdek welke score je precies nodig hebt op het eindexamen om te slagen. Schalen van 10, 20 of 100 punten." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/nl/final-exam-grade-calculator.html" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Eindexamencalculator – welk cijfer heb ik nodig? | VolpSound" />
+  <meta name="twitter:description" content="Bereken je gewogen gemiddelde uit deelcijfers en ontdek welke score je precies nodig hebt op het eindexamen om te slagen. Schalen van 10, 20 of 100 punten." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Calculator voor gewogen cijfer & eindexamenscore","url":"https://volpcsinfo.github.io/utilsvolpsound/nl/final-exam-grade-calculator.html","description":"Bereken je gewogen gemiddelde uit deelcijfers en ontdek welke score je precies nodig hebt op het eindexamen om te slagen. Schalen van 10, 20 of 100 punten.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"nl","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"Calculator voor gewogen cijfer & eindexamenscore","item":"https://volpcsinfo.github.io/utilsvolpsound/nl/final-exam-grade-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hoe bereken ik wat ik nodig heb op mijn eindexamen?","acceptedAnswer":{"@type":"Answer","text":"Tel elk cijfer maal zijn weging op, trek dat af van de voldoendegrens en deel door de weging van het eindexamen. De calculator doet dit automatisch."}},{"@type":"Question","name":"Wat betekent “boven de schaal”?","acceptedAnswer":{"@type":"Answer","text":"Dat de benodigde score hoger is dan het maximum, dus slagen is met de huidige wegingen en cijfers rekenkundig niet meer mogelijk."}},{"@type":"Question","name":"Werkt het op een schaal van 10, 20 of 100?","acceptedAnswer":{"@type":"Answer","text":"Ja. Als je de schaal wijzigt, wordt de voldoendegrens op 70% daarvan gezet (7.00, 14.00 of 70.00), en je kunt die aanpassen aan jouw instelling."}},{"@type":"Question","name":"Waar worden mijn gegevens opgeslagen?","acceptedAnswer":{"@type":"Answer","text":"Alleen in je browser (lokale opslag op je apparaat). Er wordt niets naar een server gestuurd, maar als je je browsergegevens wist, ben je ze kwijt."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="grades">
+  <div class="container">
+    <header>
+      <h1>Calculator voor gewogen cijfer &amp; eindexamenscore</h1>
+      <p>Vul je deelcijfers met hun weging in procenten in en ontdek welke score je op het eindexamen nodig hebt om te slagen.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="Tools voor studenten">
+      <a href="final-exam-grade-calculator.html" class="active">1. Cijfers &amp; eindexamen</a>
+      <a href="study-planner-exam-review.html">2. Studieplanner</a>
+      <a href="application-requirements-checklist.html">3. Papierwerkchecklist</a>
+      <a href="index.html">Meer tools</a>
+    </nav>
+
+    <section class="card">
+      <h2>1. Cijferschaal en doel</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="n-escala">Maximum van de cijferschaal</label>
+          <select id="n-escala">
+            <option value="10">Schaal van 10 punten (bijv. 7.00 om te slagen)</option>
+            <option value="20">Schaal van 20 punten (bijv. 14.00 om te slagen)</option>
+            <option value="100">Schaal van 100 punten (bijv. 70.00 om te slagen)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="n-meta">Minimaal cijfer om te slagen</label>
+          <input type="number" id="n-meta" step="0.01" min="0" value="7.00" />
+        </div>
+        <div class="field">
+          <label for="n-peso-final">Weging eindexamen (%)</label>
+          <input type="number" id="n-peso-final" step="1" min="0" max="100" value="30" />
+        </div>
+      </div>
+
+      <h2 style="margin-top: 18px;">2. Al behaalde deelcijfers / onderdelen</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="a-nombre">Naam (optioneel)</label>
+          <input type="text" id="a-nombre" placeholder="Bijv. Tussentoets 1 / Huiswerk" />
+        </div>
+        <div class="field">
+          <label for="a-nota">Behaald cijfer</label>
+          <input type="number" id="a-nota" step="0.01" min="0" placeholder="Bijv. 7.5" />
+        </div>
+        <div class="field">
+          <label for="a-peso">Weging (%)</label>
+          <input type="number" id="a-peso" step="0.5" min="0" max="100" placeholder="Bijv. 35" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-agregar">+ Onderdeel toevoegen</button>
+        <button class="btn btn-secondary" id="btn-demo">Snel voorbeeld laden</button>
+        <button class="btn btn-secondary" id="btn-limpiar">Cijfers wissen</button>
+      </div>
+
+      <div class="items-list" id="lista-aportes"></div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">Behaalde punten (<span id="res-peso-acum">0%</span>)</div>
+          <div class="value" id="res-acumulado">0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Benodigde score op het eindexamen</div>
+          <div class="value warn" id="res-necesaria">0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Geschatte status</div>
+          <div class="value ok" id="res-estado">-</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-copiar">Samenvatting kopiëren om te delen</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound-audio"><p class="volp-cta-title">Moeite met concentreren tijdens het studeren? Probeer bruine ruis en focusgeluiden</p><p class="volp-cta-text">Luister op YouTube en Apple Music, of download een VolpSound-audiopakket op Gumroad om offline te studeren. Begin met het gratis WAV-proefpakket.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=grades_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">Gratis WAV-proefpakket</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=grades_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">WAV-pakket ambient &amp; regen, 1u &amp; 3u ($9)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android-app</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound-website</span></a></div></aside>
+<section class="volp-seo" aria-label="Over deze tools">
+<h2>Calculator voor gewogen cijfer &amp; eindexamenscore</h2>
+<p>Vul de cijfers die je al hebt en de weging van elk in, en de calculator vertelt je hoeveel punten je hebt behaald en welke score je op het eindexamen nodig hebt om de voldoendegrens te halen. Werkt met schalen van 10, 20 of 100.</p>
+<h2>Zo werkt het</h2><ol><li>Kies de cijferschaal en de voldoendegrens en vul daarna de weging van het eindexamen in.</li><li>Voeg elk deelcijfer of onderdeel met zijn weging toe (of laad het snelle voorbeeld).</li><li>Lees de behaalde punten, de benodigde score op het eindexamen en of je al geslaagd bent, het haalbaar is of boven de schaal ligt.</li></ol>
+<p class="volp-note">Punten = cijfer × weging. Benodigde score = (voldoendegrens − behaalde punten) ÷ weging eindexamen. Zorg dat de wegingen van alle onderdelen samen 100% zijn.</p>
+<h2>Veelgestelde vragen</h2><details><summary>Hoe bereken ik wat ik nodig heb op mijn eindexamen?</summary><p>Tel elk cijfer maal zijn weging op, trek dat af van de voldoendegrens en deel door de weging van het eindexamen. De calculator doet dit automatisch.</p></details><details><summary>Wat betekent “boven de schaal”?</summary><p>Dat de benodigde score hoger is dan het maximum, dus slagen is met de huidige wegingen en cijfers rekenkundig niet meer mogelijk.</p></details><details><summary>Werkt het op een schaal van 10, 20 of 100?</summary><p>Ja. Als je de schaal wijzigt, wordt de voldoendegrens op 70% daarvan gezet (7.00, 14.00 of 70.00), en je kunt die aanpassen aan jouw instelling.</p></details><details><summary>Waar worden mijn gegevens opgeslagen?</summary><p>Alleen in je browser (lokale opslag op je apparaat). Er wordt niets naar een server gestuurd, maar als je je browsergegevens wist, ben je ze kwijt.</p></details>
+<h2>Verwante tools</h2><ul><li><a href="study-planner-exam-review.html">Studieplanner &amp; organizer voor examenherhaling</a></li><li><a href="application-requirements-checklist.html">Checklist voor aanvraag- &amp; papierwerkvereisten</a></li><li><a href="focus-timer.html">Intervaltimer voor focus &amp; pauzes</a></li></ul>
+</section>
+  <footer>
+      Gratis zelfbedieningstool. Berekeningen, plannen en lijsten zijn alleen ter referentie en hangen volledig af van de gegevens die je invoert. De tool vertegenwoordigt geen onderwijsinstelling of officiële instantie en biedt geen persoonlijk advies of 1-op-1-ondersteuning. Je gegevens worden alleen in je browser opgeslagen.
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_notas_v1";
+      const elEscala = document.getElementById("n-escala");
+      const elMeta = document.getElementById("n-meta");
+      const elPesoFinal = document.getElementById("n-peso-final");
+      const elANombre = document.getElementById("a-nombre");
+      const elANota = document.getElementById("a-nota");
+      const elAPeso = document.getElementById("a-peso");
+
+      const listaEl = document.getElementById("lista-aportes");
+      const resPesoAcum = document.getElementById("res-peso-acum");
+      const resAcumulado = document.getElementById("res-acumulado");
+      const resNecesaria = document.getElementById("res-necesaria");
+      const resEstado = document.getElementById("res-estado");
+
+      let state = {
+        escala: 10,
+        meta: 7,
+        pesoFinal: 30,
+        aportes: [
+          { nombre: "Eerste tussentoets", nota: 6.8, peso: 35 },
+          { nombre: "Tweede tussentoets", nota: 7.4, peso: 35 }
+        ]
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && Array.isArray(saved.aportes)) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elEscala.value = String(state.escala);
+      elMeta.value = state.meta;
+      elPesoFinal.value = state.pesoFinal;
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function calcular() {
+        state.escala = parseFloat(elEscala.value) || 10;
+        state.meta = Math.max(0, parseFloat(elMeta.value) || 0);
+        state.pesoFinal = Math.min(100, Math.max(0, parseFloat(elPesoFinal.value) || 0));
+
+        listaEl.innerHTML = "";
+        let puntosAcum = 0;
+        let pesoAcum = 0;
+
+        state.aportes.forEach((ap, idx) => {
+          const aportePuntos = ap.nota * (ap.peso / 100);
+          puntosAcum += aportePuntos;
+          pesoAcum += ap.peso;
+
+          const row = document.createElement("div");
+          row.className = "item-row";
+          row.innerHTML = `
+            <div class="item-info">
+              <strong>${escapeHtml(ap.nombre)}</strong>
+              <span>Cijfer: ${ap.nota.toFixed(2)} / ${state.escala} • Gewicht: ${ap.peso}% (levert ${aportePuntos.toFixed(2)} punten op)</span>
+            </div>
+            <button class="btn btn-danger" data-idx="${idx}">Verwijderen</button> `;
+          row.querySelector("button").addEventListener("click", () => {
+            state.aportes.splice(idx, 1);
+            calcular();
+          });
+          listaEl.appendChild(row);
+        });
+
+        resPesoAcum.textContent = pesoAcum.toFixed(0) + "%";
+        resAcumulado.textContent = `${puntosAcum.toFixed(2)} / ${state.escala}`;
+
+        const faltante = state.meta - puntosAcum;
+        if (state.pesoFinal <= 0) {
+          resNecesaria.textContent = "N/A";
+          resEstado.textContent = puntosAcum >= state.meta ? "Geslaagd" : `${Math.max(0, faltante).toFixed(2)} pt. tekort`;
+          resEstado.style.color = puntosAcum >= state.meta ? "var(--green)" : "var(--danger)";
+        } else {
+          const notaReq = faltante / (state.pesoFinal / 100);
+          if (notaReq <= 0) {
+            resNecesaria.textContent = "0.00";
+            resEstado.textContent = "Nu al geslaagd";
+            resEstado.style.color = "var(--green)";
+          } else if (notaReq <= state.escala) {
+            resNecesaria.textContent = `${notaReq.toFixed(2)} / ${state.escala}`;
+            resEstado.textContent = "Haalbaar";
+            resEstado.style.color = "var(--warn)";
+          } else {
+            resNecesaria.textContent = `${notaReq.toFixed(2)} / ${state.escala}`;
+            resEstado.textContent = "Boven de schaal";
+            resEstado.style.color = "var(--danger)";
+          }
+        }
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      elEscala.addEventListener("change", () => {
+        const esc = parseFloat(elEscala.value) || 10;
+        elMeta.value = (esc * 0.7).toFixed(2);
+        calcular();
+      });
+
+      [elMeta, elPesoFinal].forEach(el => {
+        el.addEventListener("input", calcular);
+        el.addEventListener("change", calcular);
+      });
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const nombre = elANombre.value.trim() || `Onderdeel ${state.aportes.length + 1}`;
+        const nota = Math.max(0, parseFloat(elANota.value));
+        const peso = Math.max(0, parseFloat(elAPeso.value));
+        if (Number.isNaN(nota) || Number.isNaN(peso) || peso <= 0) {
+          elANota.focus();
+          return;
+        }
+        state.aportes.push({ nombre, nota, peso });
+        elANombre.value = "";
+        elANota.value = "";
+        elAPeso.value = "";
+        calcular();
+      });
+
+      document.getElementById("btn-demo").addEventListener("click", () => {
+        state.escala = 10;
+        state.meta = 7;
+        state.pesoFinal = 30;
+        state.aportes = [
+          { nombre: "Eerste tussentoets", nota: 6.5, peso: 35 },
+          { nombre: "Tweede tussentoets", nota: 7.2, peso: 35 }
+        ];
+        elEscala.value = "10";
+        elMeta.value = "7.00";
+        elPesoFinal.value = "30";
+        calcular();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.aportes = [];
+        calcular();
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const txt = [
+          "*Berekening cijfer & eindexamen*",
+          `• Schaal: ${state.escala} punten (minimum ${state.meta})`,
+          `• Behaalde punten: ${resAcumulado.textContent} (${resPesoAcum.textContent})`,
+          `• Weging eindexamen: ${state.pesoFinal}%`,
+          `*Benodigde score op het examen: ${resNecesaria.textContent}* (${resEstado.textContent})`
+        ].join("\n");
+        navigator.clipboard?.writeText(txt);
+        const toast = document.getElementById("toast");
+        toast.textContent = "Samenvatting gekopieerd";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      calcular();
+    })();
+  </script>
+</body>
+</html>
