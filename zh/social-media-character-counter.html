@@ -1,0 +1,159 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 6: contador-formateador-redes.html                            -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="zh" data-site-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <script>
+    try {
+      var saved = localStorage.getItem('socialtext-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../tailwind.css" />
+  <title>Instagram、X、LinkedIn 字数统计与文本格式化 | VolpSound</title>
+  <meta name="description" content="免费社交媒体字数与词数统计。检查 Instagram、LinkedIn、X、Threads、TikTok 和 YouTube 的限制，清理多余空格和空行。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/zh/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Instagram、X、LinkedIn 字数统计与文本格式化 | VolpSound" />
+  <meta property="og:description" content="免费社交媒体字数与词数统计。检查 Instagram、LinkedIn、X、Threads、TikTok 和 YouTube 的限制，清理多余空格和空行。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/zh/social-media-character-counter.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Instagram、X、LinkedIn 字数统计与文本格式化 | VolpSound" />
+  <meta name="twitter:description" content="免费社交媒体字数与词数统计。检查 Instagram、LinkedIn、X、Threads、TikTok 和 YouTube 的限制，清理多余空格和空行。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SocialText Studio：社交媒体字数统计与格式化工具","url":"https://volpcsinfo.github.io/utilsvolpsound/zh/social-media-character-counter.html","description":"免费社交媒体字数与词数统计。检查 Instagram、LinkedIn、X、Threads、TikTok 和 YouTube 的限制，清理多余空格和空行。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"工具","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"SocialText Studio：社交媒体字数统计与格式化工具","item":"https://volpcsinfo.github.io/utilsvolpsound/zh/social-media-character-counter.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Instagram 文案最多能写多少字符？","acceptedAnswer":{"@type":"Answer","text":"本工具以 2,200 字符为上限进行检查，这是它用于 Instagram 文案的限制。"}},{"@type":"Question","name":"清理按钮有什么作用？","acceptedAnswer":{"@type":"Answer","text":"删除行尾空格，合并重复空格，并把三个及以上连续空行缩减为一个空行。"}},{"@type":"Question","name":"表情符号计数正确吗？","acceptedAnswer":{"@type":"Answer","text":"它按码点拆分文本，将每个表情计为一个字符。部分平台对某些表情或链接的计数方式不同。"}},{"@type":"Question","name":"我的数据会被上传或存储吗？","acceptedAnswer":{"@type":"Answer","text":"不会。所有处理都在浏览器中完成，你输入的内容不会发送到任何服务器。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="social" class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 min-h-screen flex flex-col antialiased">
+
+  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-black text-sm">ST</div>
+        <div>
+          <h1 class="font-bold text-sm text-slate-900 dark:text-white">SocialText Studio</h1>
+          <p class="text-[10px] text-slate-500">VolpSound</p>
+        </div>
+      </div>
+      <button id="btn-theme" type="button" aria-label="切换主题" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-base">🌓</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+    <div class="grid lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 space-y-4">
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+          <div class="flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 dark:border-slate-800">
+            <button data-clean="magic" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600">✨ 一键清理</button>
+            <button id="btn-sample" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700">载入示例</button>
+            <button id="btn-clear" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-rose-600">清空</button>
+          </div>
+          <textarea id="editor" rows="12" placeholder="在此粘贴或输入用于 Instagram、LinkedIn、X、TikTok 的文字…" class="block w-full resize-y p-4 text-sm sm:text-base leading-relaxed bg-transparent focus:outline-none"></textarea>
+          <div class="flex items-center justify-between p-3 border-t border-slate-200 dark:border-slate-800">
+            <span id="stats-line" class="text-xs font-mono text-slate-500">0 字符 · 0 词</span>
+            <button id="btn-copy" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700">📋 复制整理后的文字</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="lg:col-span-2 space-y-4">
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <h2 class="text-sm font-bold mb-2.5">各社交平台限制</h2>
+          <div id="limits-container" class="space-y-1.5 text-xs"></div>
+        </section>
+
+        <section class="rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/40 to-violet-50/60 dark:from-slate-900 dark:via-indigo-950/25 dark:to-violet-950/30 p-4 shadow-sm">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="eco.title">🎧 VolpSound 生态与 Android 应用</span>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-300" data-i18n="eco.desc">探索声音场景，在 Apple Music 收听，在 YouTube 订阅，或在 Android 上获取 VolpSound: Acoustic Notch。</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-indigo-600" data-i18n="eco.web">VolpSound 网站</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.android">Android 应用</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.gumroad">Gumroad 商店</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <aside class="volp-cta-box" aria-label="VolpSound 音频"><p class="volp-cta-title">在做内容？伴着舒缓背景音剪辑和写作</p><p class="volp-cta-text">长时间剪辑时，试试 VolpSound 在 YouTube 和 Apple Music 上的棕噪音和环境声景，或在 Gumroad 获取音频包。先从免费 WAV 试听包开始。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=social_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">免费 WAV 试听包</span></a><a data-volpsound-link="loops" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=social_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.loops">无缝环境音循环 WAV 包（$5）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 应用</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 网站</span></a></div></aside>
+<section class="volp-seo" aria-label="关于这些工具">
+<h2>SocialText Studio：社交媒体字数统计与格式化工具</h2>
+<p>粘贴文案或帖子，查看字符数和词数，并与各平台限制对比。一键清理可去除双空格和多余空行，让文字在发布前整洁清爽。</p>
+<h2>使用方法</h2><ol><li>在编辑器中粘贴或输入文字。</li><li>查看字符与词数计数器及限制表：Instagram 2,200、LinkedIn 3,000、X 280、Threads 500、TikTok 4,000、YouTube 说明 5,000。</li><li>用清理按钮整理空格，然后复制整理后的文字。</li></ol>
+<p class="volp-note">显示的限制为编写本工具时内置的数值；平台可能调整，发布前请再次确认。</p>
+<h2>常见问题</h2><details><summary>Instagram 文案最多能写多少字符？</summary><p>本工具以 2,200 字符为上限进行检查，这是它用于 Instagram 文案的限制。</p></details><details><summary>清理按钮有什么作用？</summary><p>删除行尾空格，合并重复空格，并把三个及以上连续空行缩减为一个空行。</p></details><details><summary>表情符号计数正确吗？</summary><p>它按码点拆分文本，将每个表情计为一个字符。部分平台对某些表情或链接的计数方式不同。</p></details><details><summary>我的数据会被上传或存储吗？</summary><p>不会。所有处理都在浏览器中完成，你输入的内容不会发送到任何服务器。</p></details>
+<h2>相关工具</h2><ul><li><a href="hook-script-generator.html">开头钩子与脚本结构生成器</a></li><li><a href="cover-thumbnail-maker.html">封面、缩略图与轮播图制作工具（PNG）</a></li><li><a href="remove-duplicates-list-cleaner.html">列表清理器：去重并导出 CSV/TXT</a></li></ul>
+</section>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-8 bg-white/50 dark:bg-slate-900/40 text-center text-xs">
+    <p><span data-i18n="footer.createdBy">免费工具，出品方：</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">VolpSound</a></p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const NETS = [
+        { name: 'Instagram', limit: 2200 },
+        { name: 'LinkedIn', limit: 3000 },
+        { name: 'X (Twitter)', limit: 280 },
+        { name: 'Threads', limit: 500 },
+        { name: 'TikTok', limit: 4000 },
+        { name: "YouTube 说明", limit: 5000 }
+      ];
+      const editor = document.getElementById('editor');
+      function updateAll() {
+        const text = editor.value;
+        const chars = Array.from(text).length;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        document.getElementById('stats-line').textContent = `${chars.toLocaleString('en-US')} 字符 · ${words.toLocaleString('en-US')} 词`;
+        document.getElementById('limits-container').innerHTML = NETS.map(n => {
+          const over = chars > n.limit;
+          return `<div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800"><span class="font-medium">${n.name}</span><span class="${over ? 'text-rose-600 font-bold' : 'text-slate-500'}">${chars}/${n.limit}</span></div>`;
+        }).join('');
+      }
+      editor.addEventListener('input', updateAll);
+      document.querySelector('[data-clean="magic"]').addEventListener('click', () => {
+        editor.value = editor.value.replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/ {2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+        updateAll();
+      });
+      document.getElementById('btn-sample').addEventListener('click', () => {
+        editor.value = "用 VolpSound 打造清晰一致的内容。发布前请检查各平台限制。";
+        updateAll();
+      });
+      document.getElementById('btn-clear').addEventListener('click', () => { editor.value = ''; updateAll(); });
+      document.getElementById('btn-copy').addEventListener('click', () => navigator.clipboard.writeText(editor.value));
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('socialtext-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+      updateAll();
+    })();
+  </script>
+</body>
+</html>

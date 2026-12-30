@@ -1,0 +1,159 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 6: contador-formateador-redes.html                            -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="ru" data-site-lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <script>
+    try {
+      var saved = localStorage.getItem('socialtext-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../tailwind.css" />
+  <title>Счётчик символов &amp; форматирование текста для Instagram, X, LinkedIn | VolpSound</title>
+  <meta name="description" content="Бесплатный счётчик символов и слов для соцсетей. Проверяйте лимиты Instagram, LinkedIn, X, Threads, TikTok и YouTube и убирайте лишние пробелы и пустые строки." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ru/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Счётчик символов &amp; форматирование текста для Instagram, X, LinkedIn | VolpSound" />
+  <meta property="og:description" content="Бесплатный счётчик символов и слов для соцсетей. Проверяйте лимиты Instagram, LinkedIn, X, Threads, TikTok и YouTube и убирайте лишние пробелы и пустые строки." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ru/social-media-character-counter.html" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Счётчик символов &amp; форматирование текста для Instagram, X, LinkedIn | VolpSound" />
+  <meta name="twitter:description" content="Бесплатный счётчик символов и слов для соцсетей. Проверяйте лимиты Instagram, LinkedIn, X, Threads, TikTok и YouTube и убирайте лишние пробелы и пустые строки." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SocialText Studio: счётчик символов и форматирование для соцсетей","url":"https://volpcsinfo.github.io/utilsvolpsound/ru/social-media-character-counter.html","description":"Бесплатный счётчик символов и слов для соцсетей. Проверяйте лимиты Instagram, LinkedIn, X, Threads, TikTok и YouTube и убирайте лишние пробелы и пустые строки.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Инструменты","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"SocialText Studio: счётчик символов и форматирование для соцсетей","item":"https://volpcsinfo.github.io/utilsvolpsound/ru/social-media-character-counter.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько символов может быть в подписи Instagram?","acceptedAnswer":{"@type":"Answer","text":"Инструмент проверяет по лимиту 2200 символов, который он использует для подписей Instagram."}},{"@type":"Question","name":"Что делает кнопка очистки?","acceptedAnswer":{"@type":"Answer","text":"Она убирает пробелы в конце строк, схлопывает повторные пробелы и заменяет три и более пустые строки одной."}},{"@type":"Question","name":"Правильно ли считаются эмодзи?","acceptedAnswer":{"@type":"Answer","text":"Каждый эмодзи считается одним символом: текст разбивается на кодовые точки. Некоторые сети считают отдельные эмодзи и ссылки иначе."}},{"@type":"Question","name":"Мои данные загружаются или хранятся?","acceptedAnswer":{"@type":"Answer","text":"Нет. Всё вычисляется в вашем браузере, поэтому введённое не отправляется ни на какой сервер."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="social" class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 min-h-screen flex flex-col antialiased">
+
+  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-black text-sm">ST</div>
+        <div>
+          <h1 class="font-bold text-sm text-slate-900 dark:text-white">SocialText Studio</h1>
+          <p class="text-[10px] text-slate-500">VolpSound</p>
+        </div>
+      </div>
+      <button id="btn-theme" type="button" aria-label="Сменить тему" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-base">🌓</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+    <div class="grid lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 space-y-4">
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+          <div class="flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 dark:border-slate-800">
+            <button data-clean="magic" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600">✨ Магическая очистка</button>
+            <button id="btn-sample" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700">Загрузить пример</button>
+            <button id="btn-clear" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-rose-600">Очистить</button>
+          </div>
+          <textarea id="editor" rows="12" placeholder="Вставьте или напишите здесь текст для Instagram, LinkedIn, X, TikTok..." class="block w-full resize-y p-4 text-sm sm:text-base leading-relaxed bg-transparent focus:outline-none"></textarea>
+          <div class="flex items-center justify-between p-3 border-t border-slate-200 dark:border-slate-800">
+            <span id="stats-line" class="text-xs font-mono text-slate-500">0 символов · 0 слов</span>
+            <button id="btn-copy" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700">📋 Копировать чистый текст</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="lg:col-span-2 space-y-4">
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <h2 class="text-sm font-bold mb-2.5">Лимиты соцсетей</h2>
+          <div id="limits-container" class="space-y-1.5 text-xs"></div>
+        </section>
+
+        <section class="rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/40 to-violet-50/60 dark:from-slate-900 dark:via-indigo-950/25 dark:to-violet-950/30 p-4 shadow-sm">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="eco.title">🎧 Экосистема VolpSound и приложение для Android</span>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-300" data-i18n="eco.desc">Открывайте звуковые ландшафты, слушайте в Apple Music, подписывайтесь на YouTube или установите VolpSound: Acoustic Notch на Android.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-indigo-600" data-i18n="eco.web">Сайт VolpSound</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.android">Приложение для Android</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.gumroad">Магазин Gumroad</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <aside class="volp-cta-box" aria-label="Аудио VolpSound"><p class="volp-cta-title">Создаёте контент? Монтируйте и пишите под спокойный звуковой фон</p><p class="volp-cta-text">Попробуйте коричневый шум и эмбиент от VolpSound на YouTube и Apple Music или возьмите аудиопаки на Gumroad для долгого монтажа. Начните с бесплатного набора WAV-сэмплов.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=social_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">Бесплатный набор WAV-сэмплов</span></a><a data-volpsound-link="loops" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=social_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.loops">WAV-пак бесшовных эмбиент-лупов ($5)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Приложение для Android</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">Сайт VolpSound</span></a></div></aside>
+<section class="volp-seo" aria-label="Об этих инструментах">
+<h2>SocialText Studio: счётчик символов &amp; форматирование для соцсетей</h2>
+<p>Вставьте подпись или пост, чтобы увидеть число символов и слов и сравнить с лимитом каждой сети. Очистка в один клик убирает двойные пробелы и лишние пустые строки, и текст выглядит опрятно перед публикацией.</p>
+<h2>Как это работает</h2><ol><li>Вставьте или напишите текст в редакторе.</li><li>Проверьте счётчик символов и слов и таблицу лимитов: Instagram 2200, LinkedIn 3000, X 280, Threads 500, TikTok 4000 и описание YouTube 5000.</li><li>Нажмите кнопку очистки, чтобы выровнять пробелы, затем скопируйте чистый текст.</li></ol>
+<p class="volp-note">Показаны лимиты, заложенные в инструмент на момент создания; платформы могут их менять, поэтому перепроверьте перед публикацией.</p>
+<h2>Частые вопросы</h2><details><summary>Сколько символов может быть в подписи Instagram?</summary><p>Инструмент проверяет по лимиту 2200 символов, который он использует для подписей Instagram.</p></details><details><summary>Что делает кнопка очистки?</summary><p>Она убирает пробелы в конце строк, схлопывает повторные пробелы и заменяет три и более пустые строки одной.</p></details><details><summary>Правильно ли считаются эмодзи?</summary><p>Каждый эмодзи считается одним символом: текст разбивается на кодовые точки. Некоторые сети считают отдельные эмодзи и ссылки иначе.</p></details><details><summary>Мои данные загружаются или хранятся?</summary><p>Нет. Всё вычисляется в вашем браузере, поэтому введённое не отправляется ни на какой сервер.</p></details>
+<h2>Похожие инструменты</h2><ul><li><a href="hook-script-generator.html">Генератор хуков &amp; структуры сценария</a></li><li><a href="cover-thumbnail-maker.html">Конструктор обложек, превью &amp; каруселей (PNG)</a></li><li><a href="remove-duplicates-list-cleaner.html">Чистка списков: удаление дубликатов &amp; экспорт в CSV/TXT</a></li></ul>
+</section>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-8 bg-white/50 dark:bg-slate-900/40 text-center text-xs">
+    <p><span data-i18n="footer.createdBy">Бесплатный инструмент от</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">VolpSound</a></p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const NETS = [
+        { name: 'Instagram', limit: 2200 },
+        { name: 'LinkedIn', limit: 3000 },
+        { name: 'X (Twitter)', limit: 280 },
+        { name: 'Threads', limit: 500 },
+        { name: 'TikTok', limit: 4000 },
+        { name: "Описание YouTube", limit: 5000 }
+      ];
+      const editor = document.getElementById('editor');
+      function updateAll() {
+        const text = editor.value;
+        const chars = Array.from(text).length;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        document.getElementById('stats-line').textContent = `${chars.toLocaleString('en-US')} символов · ${words.toLocaleString('en-US')} слов`;
+        document.getElementById('limits-container').innerHTML = NETS.map(n => {
+          const over = chars > n.limit;
+          return `<div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800"><span class="font-medium">${n.name}</span><span class="${over ? 'text-rose-600 font-bold' : 'text-slate-500'}">${chars}/${n.limit}</span></div>`;
+        }).join('');
+      }
+      editor.addEventListener('input', updateAll);
+      document.querySelector('[data-clean="magic"]').addEventListener('click', () => {
+        editor.value = editor.value.replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/ {2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+        updateAll();
+      });
+      document.getElementById('btn-sample').addEventListener('click', () => {
+        editor.value = "Создавайте понятный и единообразный контент с VolpSound.   Проверяйте лимиты каждой сети перед публикацией.";
+        updateAll();
+      });
+      document.getElementById('btn-clear').addEventListener('click', () => { editor.value = ''; updateAll(); });
+      document.getElementById('btn-copy').addEventListener('click', () => navigator.clipboard.writeText(editor.value));
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('socialtext-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+      updateAll();
+    })();
+  </script>
+</body>
+</html>

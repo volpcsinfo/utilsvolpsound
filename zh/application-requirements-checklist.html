@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh" data-site-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --green: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.ok { color: var(--green); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--green); font-size: 0.86rem; font-weight: 600; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .notice-box {
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      color: #dbeafe;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .done strong { text-decoration: line-through; color: var(--muted); }
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>申请材料与截止日期清单 | VolpSound</title>
+  <meta name="description" content="免费可编辑清单，整理入学、奖学金、竞赛或各类手续所需的材料、截止日期和待办步骤，并可复制为文本。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/zh/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/checklist-tramites-postulacion.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/application-requirements-checklist.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/application-requirements-checklist.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="申请材料与截止日期清单 | VolpSound" />
+  <meta property="og:description" content="免费可编辑清单，整理入学、奖学金、竞赛或各类手续所需的材料、截止日期和待办步骤，并可复制为文本。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/zh/application-requirements-checklist.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="申请材料与截止日期清单 | VolpSound" />
+  <meta name="twitter:description" content="免费可编辑清单，整理入学、奖学金、竞赛或各类手续所需的材料、截止日期和待办步骤，并可复制为文本。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"申请与手续材料清单","url":"https://volpcsinfo.github.io/utilsvolpsound/zh/application-requirements-checklist.html","description":"免费可编辑清单，整理入学、奖学金、竞赛或各类手续所需的材料、截止日期和待办步骤，并可复制为文本。","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"工具","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"申请与手续材料清单","item":"https://volpcsinfo.github.io/utilsvolpsound/zh/application-requirements-checklist.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"申请时需要准备哪些材料？","acceptedAnswer":{"@type":"Answer","text":"因机构而异，常见的有有效身份证件、学历或成绩证明、官方门户的可用账号以及已下载的报名回执。请务必以官方通知为准。"}},{"@type":"Question","name":"截止日期倒计时如何运作？","acceptedAnswer":{"@type":"Answer","text":"输入截止日期后，工具会显示剩余天数；剩 3 天或更少时会高亮显示，过期后显示“已逾期”。"}},{"@type":"Question","name":"这是官方的材料要求清单吗？","acceptedAnswer":{"@type":"Answer","text":"不是。它只是个人整理工具。官方要求和日期仅以主办机构发布的为准。"}},{"@type":"Question","name":"我的数据保存在哪里？","acceptedAnswer":{"@type":"Answer","text":"仅保存在你的浏览器中（设备本地存储）。不会发送到任何服务器，但清除浏览器数据会将其删除。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="checklist">
+  <div class="container">
+    <header>
+      <h1>申请与手续材料清单</h1>
+      <p>在报名或申请截止前，把材料、电子备份和截止日期集中整理好。</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="学生工具">
+      <a href="final-exam-grade-calculator.html">1. 成绩与期末考试</a>
+      <a href="study-planner-exam-review.html">2. 学习计划</a>
+      <a href="application-requirements-checklist.html" class="active">3. 材料清单</a>
+      <a href="index.html">更多工具</a>
+    </nav>
+
+    <section class="card">
+      <div class="notice-box">
+        <strong>重要核实提示：</strong> 这是一个自助整理模板。官方要求、时间安排和链接因机构或招生通知而异；提交申请前，请务必在相应的官方门户查看现行规定。
+      </div>
+
+      <h2>1. 你的申请或手续信息</h2>
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="field">
+          <label for="t-nombre">手续/机构名称</label>
+          <input type="text" id="t-nombre" placeholder="例：大学申请 / 竞赛 / 入学报名" />
+        </div>
+        <div class="field">
+          <label for="t-fecha">截止日期</label>
+          <input type="date" id="t-fecha" />
+        </div>
+      </div>
+
+      <h2>2. 添加要求或步骤</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="t-item">材料或步骤</label>
+          <input type="text" id="t-item" placeholder="例：扫描版证书 PDF / 回执" />
+        </div>
+        <div class="field">
+          <label for="t-nota">备注或格式要求（选填）</label>
+          <input type="text" id="t-nota" placeholder="例：不超过 2 MB、清晰、彩色" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-agregar">+ 添加要求</button>
+        <button class="btn btn-secondary" id="btn-plantilla">载入基础模板</button>
+        <button class="btn btn-secondary" id="btn-limpiar">清空列表</button>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">已备好的项目</div>
+          <div class="value ok" id="res-listos">0 / 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">待完成</div>
+          <div class="value warn" id="res-pend">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">距截止天数</div>
+          <div class="value" id="res-dias">-</div>
+        </div>
+      </div>
+
+      <div class="items-list" id="lista-req"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-copiar">复制清单</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound 音频"><p class="volp-cta-title">正在准备材料和申请？配上专注音效吧</p><p class="volp-cta-text">在 YouTube 和 Apple Music 上收听 VolpSound 的棕噪音和专注音效，或在 Gumroad 下载音频包。先从免费 WAV 试听包开始。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=checklist_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">免费 WAV 试听包</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=checklist_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1 小时和 3 小时环境音与雨声 WAV 包（$9）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 应用</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 网站</span></a></div></aside>
+<section class="volp-seo" aria-label="关于这些工具">
+<h2>申请与手续材料清单</h2>
+<p>在入学、奖学金、竞赛或其他申请截止前，把每份材料、电子备份和截止日期集中在一处。添加你自己的要求，逐项勾选，并查看距截止日期还剩几天。</p>
+<h2>使用方法</h2><ol><li>输入手续或机构名称及其截止日期。</li><li>载入基础模板，或逐项添加材料或步骤，并可备注所需格式。</li><li>备好一项勾一项，并将清单复制为文本以便分享或留存。</li></ol>
+<p class="volp-note">这是一个自助模板。要求、时间安排和链接因机构而异，提交前请务必在官方门户查看现行规定。</p>
+<h2>常见问题</h2><details><summary>申请时需要准备哪些材料？</summary><p>因机构而异，常见的有有效身份证件、学历或成绩证明、官方门户的可用账号以及已下载的报名回执。请务必以官方通知为准。</p></details><details><summary>截止日期倒计时如何运作？</summary><p>输入截止日期后，工具会显示剩余天数；剩 3 天或更少时会高亮显示，过期后显示“已逾期”。</p></details><details><summary>这是官方的材料要求清单吗？</summary><p>不是。它只是个人整理工具。官方要求和日期仅以主办机构发布的为准。</p></details><details><summary>我的数据保存在哪里？</summary><p>仅保存在你的浏览器中（设备本地存储）。不会发送到任何服务器，但清除浏览器数据会将其删除。</p></details>
+<h2>相关工具</h2><ul><li><a href="final-exam-grade-calculator.html">加权成绩与期末考试分数计算器</a></li><li><a href="study-planner-exam-review.html">学习计划与考试复习整理器</a></li><li><a href="habit-goal-calculator.html">习惯与目标预测计算器</a></li></ul>
+</section>
+  <footer>
+      免费自助工具。计算、计划和清单仅供参考，完全取决于你输入的数据。本工具不代表任何教育机构或官方组织，不提供个性化建议或一对一支持。你的数据仅保存在浏览器中。
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_checklist_tramites_v1";
+      const elNombre = document.getElementById("t-nombre");
+      const elFecha = document.getElementById("t-fecha");
+      const elItem = document.getElementById("t-item");
+      const elNota = document.getElementById("t-nota");
+
+      const listaEl = document.getElementById("lista-req");
+      const resListos = document.getElementById("res-listos");
+      const resPend = document.getElementById("res-pend");
+      const resDias = document.getElementById("res-dias");
+
+      const defaultItems = [
+        { texto: "有效身份证件（正反两面，PDF）", nota: "检查有效期", listo: false },
+        { texto: "已备份的证书或学位证明", nota: "核对验证码或电子签名", listo: false },
+        { texto: "官方门户可用的用户名和密码", nota: "在最后一天之前测试登录", listo: false },
+        { texto: "已下载报名回执/备份", nota: "在云端和手机各存一份", listo: false }
+      ];
+
+      let state = { nombre: "", fecha: "", items: defaultItems.slice() };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && Array.isArray(saved.items)) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elNombre.value = state.nombre;
+      elFecha.value = state.fecha;
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function render() {
+        state.nombre = elNombre.value;
+        state.fecha = elFecha.value;
+
+        listaEl.innerHTML = "";
+        let listos = 0;
+
+        state.items.forEach((it, idx) => {
+          if (it.listo) listos++;
+          const row = document.createElement("div");
+          row.className = "item-row" + (it.listo ? " 项已完成" : "");
+          row.innerHTML = `
+            <div class="item-info" style="display:flex;align-items:center;gap:10px;">
+              <input type="checkbox" ${it.listo ? "checked" : ""} style="width:18px;height:18px;cursor:pointer;" />
+              <div>
+                <strong>${escapeHtml(it.texto)}</strong>
+                <span>${it.nota ? escapeHtml(it.nota) : "无附加备注"}</span>
+              </div>
+            </div>
+            <button class="btn btn-danger">删除</button>
+          `;
+          row.querySelector("input").addEventListener("change", (ev) => {
+            state.items[idx].listo = ev.target.checked;
+            render();
+          });
+          row.querySelector("button").addEventListener("click", () => {
+            state.items.splice(idx, 1);
+            render();
+          });
+          listaEl.appendChild(row);
+        });
+
+        const total = state.items.length;
+        resListos.textContent = `${listos} / ${total}`;
+        resPend.textContent = String(total - listos);
+
+        if (state.fecha) {
+          const target = new Date(state.fecha + "T23:59:59");
+          const diffDays = Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24));
+          resDias.textContent = diffDays >= 0 ? `${diffDays} 天` : "已逾期";
+          resDias.style.color = diffDays < 0 ? "var(--danger)" : (diffDays <= 3 ? "var(--warn)" : "var(--accent)");
+        } else {
+          resDias.textContent = "无日期";
+          resDias.style.color = "var(--accent)";
+        }
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const texto = elItem.value.trim();
+        if (!texto) { elItem.focus(); return; }
+        state.items.push({ texto, nota: elNota.value.trim(), listo: false });
+        elItem.value = "";
+        elNota.value = "";
+        render();
+      });
+
+      document.getElementById("btn-plantilla").addEventListener("click", () => {
+        state.items = defaultItems.map(x => Object.assign({}, x));
+        render();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.items = [];
+        render();
+      });
+
+      [elNombre, elFecha].forEach(el => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const titulo = state.nombre.trim() ? `*清单：${state.nombre.trim()}*` : "*材料要求清单*";
+        const lineas = state.items.map(it => `${it.listo ? "[x]" : "[ ]"} ${it.texto}${it.nota ? " (" + it.nota + ")" : ""}`);
+        const txt = [titulo, state.fecha ? `截止日期：${state.fecha}` : null, "", ...lineas].filter(Boolean).join("\n");
+        navigator.clipboard?.writeText(txt);
+        const toast = document.getElementById("toast");
+        toast.textContent = "清单已复制";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

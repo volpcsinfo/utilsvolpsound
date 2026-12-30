@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="tr" data-site-lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.neutral { color: var(--blue); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>Satış Fiyatı ve Kâr Marjı Hesaplayıcı (USD) | VolpSound</title>
+  <meta name="description" content="Katalog fiyatından veya maliyetten satış fiyatı, gerçek marj ve net kâr için dolar bazlı ücretsiz hesaplayıcı. İndirim, kargo ve adet dahildir." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/tr/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-ganancia.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Satış Fiyatı ve Kâr Marjı Hesaplayıcı (USD) | VolpSound" />
+  <meta property="og:description" content="Katalog fiyatından veya maliyetten satış fiyatı, gerçek marj ve net kâr için dolar bazlı ücretsiz hesaplayıcı. İndirim, kargo ve adet dahildir." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/tr/selling-price-profit-calculator.html" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Satış Fiyatı ve Kâr Marjı Hesaplayıcı (USD) | VolpSound" />
+  <meta name="twitter:description" content="Katalog fiyatından veya maliyetten satış fiyatı, gerçek marj ve net kâr için dolar bazlı ücretsiz hesaplayıcı. İndirim, kargo ve adet dahildir." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Satış Fiyatı ve Kâr Marjı Hesaplayıcı (USD)","url":"https://volpcsinfo.github.io/utilsvolpsound/tr/selling-price-profit-calculator.html","description":"Katalog fiyatından veya maliyetten satış fiyatı, gerçek marj ve net kâr için dolar bazlı ücretsiz hesaplayıcı. İndirim, kargo ve adet dahildir.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Araçlar","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"Satış Fiyatı ve Kâr Marjı Hesaplayıcı (USD)","item":"https://volpcsinfo.github.io/utilsvolpsound/tr/selling-price-profit-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Maliyetten satış fiyatını nasıl hesaplarım?","acceptedAnswer":{"@type":"Answer","text":"Maliyeti bir artı istediğiniz kâr yüzdesiyle çarpın, sonra varsa indirimi uygulayın. Örneğin $10 maliyet ve %30 kâr, indirimden önce $13.00 eder."}},{"@type":"Question","name":"Maliyet üstü kâr ile kâr marjı arasındaki fark nedir?","acceptedAnswer":{"@type":"Answer","text":"Maliyet üstü kâr, maliyetin üzerine eklenen yüzdedir. Marj ise son fiyatın kâr olan payıdır. %30 maliyet üstü kâr yaklaşık %23 marja denk gelir; araç bu yüzden gerçek marjı gösterir."}},{"@type":"Question","name":"Komisyonlu katalog satışında kullanabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Katalog modunda maliyetiniz katalog fiyatından komisyon yüzdenizin düşülmüş halidir; müşteri ise katalog fiyatından verdiğiniz indirimi düşerek öder."}},{"@type":"Question","name":"Verilerim nereye kaydediliyor?","acceptedAnswer":{"@type":"Answer","text":"Yalnızca tarayıcınıza (cihazınızdaki yerel depolama). Sunucuya hiçbir şey gönderilmez, ancak tarayıcı verilerini temizlerseniz silinir."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="sale">
+  <div class="container">
+    <header>
+      <h1>Satış Fiyatı ve Kâr Marjı Hesaplayıcı (USD)</h1>
+      <p>Dükkânlar, küçük işletmeler ve katalog satışı için. Ne tahsil ettiğinizi, ne ödediğinizi ve gerçek net kârınızı hesaplayın.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="Küçük işletme araçları">
+      <a href="selling-price-profit-calculator.html" class="active">1. Fiyat ve Kâr</a>
+      <a href="whatsapp-quote-generator.html">2. WhatsApp ve Yazdırılabilir Teklif</a>
+      <a href="change-discount-promo-calculator.html">3. Para Üstü ve Kampanya</a>
+      <a href="index.html">Diğer araçlar</a>
+    </nav>
+
+    <section class="card">
+      <h2>Ürün parametreleri</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="m-modo">Hesaplama modu</label>
+          <select id="m-modo">
+            <option value="catalogo">Katalog / tavsiye satış fiyatından (% kâr ve % indirim ile)</option>
+            <option value="costo">Ürün maliyetinden (istediğiniz % kâr eklenerek)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-nombre">Ürün adı (isteğe bağlı)</label>
+          <input type="text" id="m-nombre" placeholder="Örn. Parfüm / Set / Ürün A" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 12px;">
+        <div class="field">
+          <label id="lbl-base" for="m-base">Katalog / tavsiye satış fiyatı ($)</label>
+          <input type="number" id="m-base" step="0.01" min="0" value="30.00" />
+        </div>
+        <div class="field">
+          <label id="lbl-pct" for="m-pct">% kârınız / komisyonunuz</label>
+          <input type="number" id="m-pct" step="0.1" min="0" max="500" value="30" />
+        </div>
+        <div class="field">
+          <label for="m-desc">Müşteriye verdiğiniz % indirim</label>
+          <input type="number" id="m-desc" step="0.1" min="0" max="100" value="10" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="field">
+          <label for="m-extra">Toplam ek maliyet / kargo / paketleme ($)</label>
+          <input type="number" id="m-extra" step="0.01" min="0" value="0.00" />
+        </div>
+        <div class="field">
+          <label for="m-cantidad">Ürün adedi</label>
+          <input type="number" id="m-cantidad" step="1" min="1" value="1" />
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">Müşteriden alınacak toplam</div>
+          <div class="value neutral" id="res-precio-final">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Toplam maliyet (yatırımınız)</div>
+          <div class="value warn" id="res-costo-total">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Gerçek net kâr (<span id="res-margen-pct">0%</span>)</div>
+          <div class="value" id="res-ganancia">$0.00</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-copiar">WhatsApp için özeti kopyala</button>
+        <button class="btn btn-secondary" id="btn-reset">Değerleri sıfırla</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound ses"><p class="volp-cta-title">İşletmenizle mi uğraşıyorsunuz? Satışlarınızı sakin bir fon sesiyle düzenleyin</p><p class="volp-cta-text">Siparişlerinizi yönetirken VolpSound'un ambiyans seslerini ve kahverengi gürültüsünü YouTube ve Apple Music'te dinleyin veya Gumroad'dan ses paketleri indirin. Ücretsiz WAV örnek paketiyle başlayın.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=sale_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">Ücretsiz WAV örnek paketi</span></a><a data-volpsound-link="color" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=sale_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.color">Renkli gürültü 60 sn döngüler WAV paketi ($5)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android Uygulaması</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound Web</span></a></div></aside>
+<section class="volp-seo" aria-label="Bu araçlar hakkında">
+<h2>Satış Fiyatı ve Kâr Marjı Hesaplayıcı (USD)</h2>
+<p>Ne isteyeceğinizi, gerçekte ne kazandığınızı ve ürün ya da parti başına ne kadar kâr kaldığını hesaplayın. Komisyonunuzla katalog fiyatından veya istediğiniz kârla ürün maliyetinden başlayın; ardından müşteri indirimi, kargo ve adet ekleyin.</p>
+<h2>Nasıl çalışır</h2><ol><li>Modu seçin: katalog / tavsiye satış fiyatından (yüzdeniz komisyondur) veya ürün maliyetinden (yüzdeniz maliyetin üzerine eklenir).</li><li>Verdiğiniz indirimi, kargo veya paketleme gibi ek maliyetleri ve ürün adedini girin.</li><li>Tahsil edilecek toplamı, toplam maliyetinizi ve gerçek net kârı gerçek marjıyla görün, ardından WhatsApp için özeti kopyalayın.</li></ol>
+<p class="volp-note">Maliyet modunda fiyat = maliyet × (1 + kâr %) × (1 − indirim %). Gösterilen gerçek marj, kârın tahsil ettiğiniz toplama bölümüdür; bu yüzden maliyete eklenen %30 kâr yaklaşık %23 marj eder.</p>
+<h2>Sık sorulan sorular</h2><details><summary>Maliyetten satış fiyatını nasıl hesaplarım?</summary><p>Maliyeti bir artı istediğiniz kâr yüzdesiyle çarpın, sonra varsa indirimi uygulayın. Örneğin $10 maliyet ve %30 kâr, indirimden önce $13.00 eder.</p></details><details><summary>Maliyet üstü kâr ile kâr marjı arasındaki fark nedir?</summary><p>Maliyet üstü kâr, maliyetin üzerine eklenen yüzdedir. Marj ise son fiyatın kâr olan payıdır. %30 maliyet üstü kâr yaklaşık %23 marja denk gelir; araç bu yüzden gerçek marjı gösterir.</p></details><details><summary>Komisyonlu katalog satışında kullanabilir miyim?</summary><p>Evet. Katalog modunda maliyetiniz katalog fiyatından komisyon yüzdenizin düşülmüş halidir; müşteri ise katalog fiyatından verdiğiniz indirimi düşerek öder.</p></details><details><summary>Verilerim nereye kaydediliyor?</summary><p>Yalnızca tarayıcınıza (cihazınızdaki yerel depolama). Sunucuya hiçbir şey gönderilmez, ancak tarayıcı verilerini temizlerseniz silinir.</p></details>
+<h2>İlgili araçlar</h2><ul><li><a href="whatsapp-quote-generator.html">WhatsApp teklif ve proforma oluşturucu</a></li><li><a href="change-discount-promo-calculator.html">Para üstü, indirim ve 3 al 2 öde hesaplayıcı</a></li><li><a href="freelance-hourly-rate-calculator.html">Serbest çalışan saatlik ücret ve proje fiyatı hesaplayıcı</a></li></ul>
+</section>
+  <footer>
+      Ücretsiz, self servis bir araçtır. Hesaplamalar ve biçimler yalnızca bilgi amaçlıdır ve tamamen girdiğiniz değerlere bağlıdır. Muhasebe, finans veya vergi danışmanlığı değildir ve kişiye özel destek içermez. Verileriniz yalnızca tarayıcınıza kaydedilir.
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_ganancia_v1";
+      const elModo = document.getElementById("m-modo");
+      const elNombre = document.getElementById("m-nombre");
+      const elBase = document.getElementById("m-base");
+      const elPct = document.getElementById("m-pct");
+      const elDesc = document.getElementById("m-desc");
+      const elExtra = document.getElementById("m-extra");
+      const elCant = document.getElementById("m-cantidad");
+      const lblBase = document.getElementById("lbl-base");
+      const lblPct = document.getElementById("lbl-pct");
+
+      const resFinal = document.getElementById("res-precio-final");
+      const resCosto = document.getElementById("res-costo-total");
+      const resGanancia = document.getElementById("res-ganancia");
+      const resMargenPct = document.getElementById("res-margen-pct");
+
+      let state = { modo: "catalogo", nombre: "", base: 30, pct: 30, desc: 10, extra: 0, cant: 1 };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elModo.value = state.modo;
+      elNombre.value = state.nombre;
+      elBase.value = state.base;
+      elPct.value = state.pct;
+      elDesc.value = state.desc;
+      elExtra.value = state.extra;
+      elCant.value = state.cant;
+
+      function money(n) { return "$" + (Number.isFinite(n) ? n.toFixed(2) : "0.00"); }
+
+      function calcular() {
+        state.modo = elModo.value;
+        state.nombre = elNombre.value;
+        state.base = Math.max(0, parseFloat(elBase.value) || 0);
+        state.pct = Math.max(0, parseFloat(elPct.value) || 0);
+        state.desc = Math.min(100, Math.max(0, parseFloat(elDesc.value) || 0));
+        state.extra = Math.max(0, parseFloat(elExtra.value) || 0);
+        state.cant = Math.max(1, parseInt(elCant.value, 10) || 1);
+
+        let precioUnit = 0;
+        let costoUnit = 0;
+
+        if (state.modo === "catalogo") {
+          lblBase.textContent = "Katalog / tavsiye satış fiyatı ($)";
+          lblPct.textContent = "% kârınız / komisyonunuz";
+          costoUnit = state.base * (1 - state.pct / 100);
+          precioUnit = state.base * (1 - state.desc / 100);
+        } else {
+          lblBase.textContent = "Ürün maliyeti ($)";
+          lblPct.textContent = "İstenen % kâr";
+          costoUnit = state.base;
+          precioUnit = (costoUnit * (1 + state.pct / 100)) * (1 - state.desc / 100);
+        }
+
+        const totalCliente = (precioUnit * state.cant) + state.extra;
+        const costoTotal = (costoUnit * state.cant) + state.extra;
+        const ganancia = totalCliente - costoTotal;
+        const margenReal = totalCliente > 0 ? (ganancia / totalCliente) * 100 : 0;
+
+        resFinal.textContent = money(totalCliente);
+        resCosto.textContent = money(costoTotal);
+        resGanancia.textContent = money(ganancia);
+        resMargenPct.textContent = margenReal.toFixed(1) + "%";
+        resGanancia.style.color = ganancia < 0 ? "var(--danger)" : "var(--accent)";
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        return { precioUnit, totalCliente, costoTotal, ganancia };
+      }
+
+      [elModo, elNombre, elBase, elPct, elDesc, elExtra, elCant].forEach(el => {
+        el.addEventListener("input", calcular);
+        el.addEventListener("change", calcular);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const r = calcular();
+        const prod = state.nombre.trim() || "Ürün";
+        const texto = [
+          "*Hızlı teklif*",
+          `• ${prod} (x${state.cant})`,
+          state.desc > 0 ? `• Uygulanan indirim: ${state.desc}%` : null,
+          state.extra > 0 ? `• Ek / Kargo: ${money(state.extra)}` : null,
+          `*Ödenecek toplam: ${money(r.totalCliente)}*`
+        ].filter(Boolean).join("\n");
+
+        navigator.clipboard?.writeText(texto);
+        const toast = document.getElementById("toast");
+        toast.textContent = "Panoya kopyalandı";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        state = { modo: "catalogo", nombre: "", base: 30, pct: 30, desc: 10, extra: 0, cant: 1 };
+        elModo.value = state.modo;
+        elNombre.value = state.nombre;
+        elBase.value = state.base;
+        elPct.value = state.pct;
+        elDesc.value = state.desc;
+        elExtra.value = state.extra;
+        elCant.value = state.cant;
+        calcular();
+      });
+
+      calcular();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tr" data-site-lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --green: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.ok { color: var(--green); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--green); font-size: 0.86rem; font-weight: 600; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .notice-box {
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      color: #dbeafe;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .done strong { text-decoration: line-through; color: var(--muted); }
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>Ders Planlayıcı: Konuları Sınava Kalan Günlere Bölün | VolpSound</title>
+  <meta name="description" content="Ücretsiz ders planlayıcı: konularınızı sınava kalan günlere yayın, ilerlemenizi işaretleyin ve tekrar planınızı kopyalayın. Tarayıcınızda saklanır." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/tr/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/organizador-estudio-repaso.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/study-planner-exam-review.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/study-planner-exam-review.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Ders Planlayıcı: Konuları Sınava Kalan Günlere Bölün | VolpSound" />
+  <meta property="og:description" content="Ücretsiz ders planlayıcı: konularınızı sınava kalan günlere yayın, ilerlemenizi işaretleyin ve tekrar planınızı kopyalayın. Tarayıcınızda saklanır." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/tr/study-planner-exam-review.html" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ders Planlayıcı: Konuları Sınava Kalan Günlere Bölün | VolpSound" />
+  <meta name="twitter:description" content="Ücretsiz ders planlayıcı: konularınızı sınava kalan günlere yayın, ilerlemenizi işaretleyin ve tekrar planınızı kopyalayın. Tarayıcınızda saklanır." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Konu Bazlı Çalışma ve Tekrar Planlayıcı","url":"https://volpcsinfo.github.io/utilsvolpsound/tr/study-planner-exam-review.html","description":"Ücretsiz ders planlayıcı: konularınızı sınava kalan günlere yayın, ilerlemenizi işaretleyin ve tekrar planınızı kopyalayın. Tarayıcınızda saklanır.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Araçlar","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"Konu Bazlı Çalışma ve Tekrar Planlayıcı","item":"https://volpcsinfo.github.io/utilsvolpsound/tr/study-planner-exam-review.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Sınav için ders çalışmamı nasıl planlarım?","acceptedAnswer":{"@type":"Answer","text":"Kalan günleri sayın, tüm konu veya üniteleri listeleyin, bu günlere yayın ve son günleri deneme sınavları ile tekrara ayırın. Planlayıcı dağıtımı sizin için yapar."}},{"@type":"Question","name":"Önerilen gün nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Konular, listenizdeki sırayla girdiğiniz günlere eşit olarak dağıtılır; ilk konular ilk günlere düşer."}},{"@type":"Question","name":"Planımı paylaşabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. “Çalışma planını kopyala”, WhatsApp'a, notlara veya e-postaya yapıştırabileceğiniz metin bir kontrol listesi oluşturur."}},{"@type":"Question","name":"Verilerim nereye kaydediliyor?","acceptedAnswer":{"@type":"Answer","text":"Yalnızca tarayıcınıza (cihazınızdaki yerel depolama). Sunucuya hiçbir şey gönderilmez, ancak tarayıcı verilerini temizlerseniz silinir."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="study">
+  <div class="container">
+    <header>
+      <h1>Konu Bazlı Çalışma ve Tekrar Planlayıcı</h1>
+      <p>Müfredatınızı sınava kalan günlere bölün ve tekrarınızı zahmetsizce takip edin.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="Öğrenci araçları">
+      <a href="final-exam-grade-calculator.html">1. Notlar ve Final Sınavı</a>
+      <a href="study-planner-exam-review.html" class="active">2. Ders Planlayıcı</a>
+      <a href="application-requirements-checklist.html">3. Evrak Kontrol Listesi</a>
+      <a href="index.html">Diğer araçlar</a>
+    </nav>
+
+    <section class="card">
+      <h2>1. Hedef ve eldeki günler</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="e-materia">Ders veya sınav</label>
+          <input type="text" id="e-materia" placeholder="Örn. Anatomi / Giriş Sınavı" />
+        </div>
+        <div class="field">
+          <label for="e-dias">Çalışılabilecek gün sayısı</label>
+          <input type="number" id="e-dias" min="1" max="365" value="7" />
+        </div>
+        <div class="field">
+          <label for="e-minutos">Günlük çalışma dakikası</label>
+          <input type="number" id="e-minutos" min="15" max="720" step="15" value="90" />
+        </div>
+      </div>
+
+      <h2 style="margin-top: 18px;">2. Tekrar edilecek konu veya üniteleri ekleyin</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="e-tema">Konu / Bölüm</label>
+          <input type="text" id="e-tema" placeholder="Örn. 1. Ünite: Temel kavramlar ve alıştırmalar" />
+        </div>
+        <div class="field">
+          <label for="e-dificultad">Öncelik</label>
+          <select id="e-dificultad">
+            <option value="High">Yüksek (daha fazla tekrar gerekli)</option>
+            <option value="Medium" selected>Orta</option>
+            <option value="Low">Düşük (hızlı tekrar)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-agregar">+ Konu ekle</button>
+        <button class="btn btn-secondary" id="btn-limpiar">Müfredatı temizle</button>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">Bekleyen konular</div>
+          <div class="value" id="res-pendientes">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Önerilen tempo</div>
+          <div class="value warn" id="res-ritmo">0 konu/gün</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Tamamlanan ilerleme</div>
+          <div class="value ok" id="res-progreso">0%</div>
+        </div>
+      </div>
+
+      <div class="items-list" id="lista-temas"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-copiar">Çalışma planını kopyala</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound ses"><p class="volp-cta-title">Ders çalışırken odaklanmakta zorlanıyor musunuz? Kahverengi gürültü ve odaklanma seslerini deneyin</p><p class="volp-cta-text">YouTube ve Apple Music'te dinleyin veya çevrimdışı çalışmak için Gumroad'dan bir VolpSound ses paketi indirin. Ücretsiz WAV örnek paketiyle başlayın.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=study_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">Ücretsiz WAV örnek paketi</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=study_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1 ve 3 saatlik ambiyans ve yağmur WAV paketi ($9)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android Uygulaması</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound Web</span></a></div></aside>
+<section class="volp-seo" aria-label="Bu araçlar hakkında">
+<h2>Konu Bazlı Çalışma ve Tekrar Planlayıcı</h2>
+<p>Uzun bir müfredatı gün gün bir tekrar planına dönüştürün. Kaç gününüz olduğunu girin, konularınızı öncelikleriyle ekleyin; planlayıcı her birine bir gün önersin, günlük konu temponuzu göstersin ve işaretledikçe ilerlemenizi izlesin.</p>
+<h2>Nasıl çalışır</h2><ol><li>Ders veya sınavı, eldeki gün sayısını ve günlük çalışma dakikanızı girin.</li><li>Her konu veya üniteyi bir öncelikle (yüksek, orta veya düşük) ekleyin.</li><li>Bitirdikçe konuları işaretleyin, ilerlemenizi izleyin ve paylaşmak ya da saklamak için planı kopyalayın.</li></ol>
+<p class="volp-note">Konular, listelediğiniz sırayla eldeki günlere eşit dağıtılır. Günlük dakikalar kopyalanan plana hatırlatma olarak eklenir, takvimi değiştirmez.</p>
+<h2>Sık sorulan sorular</h2><details><summary>Sınav için ders çalışmamı nasıl planlarım?</summary><p>Kalan günleri sayın, tüm konu veya üniteleri listeleyin, bu günlere yayın ve son günleri deneme sınavları ile tekrara ayırın. Planlayıcı dağıtımı sizin için yapar.</p></details><details><summary>Önerilen gün nasıl hesaplanır?</summary><p>Konular, listenizdeki sırayla girdiğiniz günlere eşit olarak dağıtılır; ilk konular ilk günlere düşer.</p></details><details><summary>Planımı paylaşabilir miyim?</summary><p>Evet. “Çalışma planını kopyala”, WhatsApp'a, notlara veya e-postaya yapıştırabileceğiniz metin bir kontrol listesi oluşturur.</p></details><details><summary>Verilerim nereye kaydediliyor?</summary><p>Yalnızca tarayıcınıza (cihazınızdaki yerel depolama). Sunucuya hiçbir şey gönderilmez, ancak tarayıcı verilerini temizlerseniz silinir.</p></details>
+<h2>İlgili araçlar</h2><ul><li><a href="final-exam-grade-calculator.html">Ağırlıklı not ve final sınavı puanı hesaplayıcı</a></li><li><a href="focus-timer.html">Odaklanma ve mola zamanlayıcısı</a></li><li><a href="online-tone-generator.html">Çevrimiçi ton üreteci (Hz frekansları)</a></li></ul>
+</section>
+  <footer>
+      Ücretsiz, self servis bir araçtır. Hesaplamalar, planlar ve listeler yalnızca bilgi amaçlıdır ve tamamen girdiğiniz verilere bağlıdır. Bir eğitim kurumunu veya resmî bir kuruluşu temsil etmez; kişiye özel danışmanlık veya birebir destek içermez. Verileriniz yalnızca tarayıcınıza kaydedilir.
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_estudio_v1";
+      const elMateria = document.getElementById("e-materia");
+      const elDias = document.getElementById("e-dias");
+      const elMinutos = document.getElementById("e-minutos");
+      const elTema = document.getElementById("e-tema");
+      const elDif = document.getElementById("e-dificultad");
+
+      const listaEl = document.getElementById("lista-temas");
+      const resPend = document.getElementById("res-pendientes");
+      const resRitmo = document.getElementById("res-ritmo");
+      const resProg = document.getElementById("res-progreso");
+
+      let state = {
+        materia: "",
+        dias: 7,
+        minutos: 90,
+        temas: [
+          { titulo: "1. Konu: Genel özet ve temel formüller", dif: "High", hecho: false },
+          { titulo: "2. Konu: Sınav tarzı soru çözümü", dif: "High", hecho: false },
+          { titulo: "3. Konu: Süreli deneme sınavı ve tekrar", dif: "Medium", hecho: false }
+        ]
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && Array.isArray(saved.temas)) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elMateria.value = state.materia;
+      elDias.value = state.dias;
+      elMinutos.value = state.minutos;
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function render() {
+        state.materia = elMateria.value;
+        state.dias = Math.max(1, parseInt(elDias.value, 10) || 1);
+        state.minutos = Math.max(15, parseInt(elMinutos.value, 10) || 60);
+
+        listaEl.innerHTML = "";
+        let hechos = 0;
+
+        state.temas.forEach((t, idx) => {
+          if (t.hecho) hechos++;
+          const diaAsignado = Math.min(state.dias, Math.floor((idx * state.dias) / Math.max(1, state.temas.length)) + 1);
+          const row = document.createElement("div");
+          row.className = "item-row" + (t.hecho ? " tamamlandı" : "");
+          row.innerHTML = `
+            <div class="item-info" style="display:flex;align-items:center;gap:10px;">
+              <input type="checkbox" ${t.hecho ? "checked" : ""} style="width:18px;height:18px;cursor:pointer;" />
+              <div>
+                <strong>${escapeHtml(t.titulo)}</strong>
+                <span>Önerilen gün: ${diaAsignado}. gün • Öncelik: ${(document.querySelector('option[value="'+t.dif+'"]')||{textContent:t.dif}).textContent.split(/ ?[(（]/)[0]}</span>
+              </div>
+            </div>
+            <button class="btn btn-danger">Kaldır</button>
+          `;
+          row.querySelector("input").addEventListener("change", (ev) => {
+            state.temas[idx].hecho = ev.target.checked;
+            render();
+          });
+          row.querySelector("button").addEventListener("click", () => {
+            state.temas.splice(idx, 1);
+            render();
+          });
+          listaEl.appendChild(row);
+        });
+
+        const total = state.temas.length;
+        const pendientes = total - hechos;
+        const ritmo = pendientes > 0 ? (pendientes / state.dias).toFixed(1) : "0";
+        const pct = total > 0 ? Math.round((hechos / total) * 100) : 0;
+
+        resPend.textContent = String(pendientes);
+        resRitmo.textContent = `${ritmo} konu/gün`;
+        resProg.textContent = `${pct}%`;
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const titulo = elTema.value.trim();
+        if (!titulo) { elTema.focus(); return; }
+        state.temas.push({ titulo, dif: elDif.value, hecho: false });
+        elTema.value = "";
+        render();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.temas = [];
+        render();
+      });
+
+      [elMateria, elDias, elMinutos].forEach(el => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const titulo = state.materia.trim() ? `*Çalışma Planı: ${state.materia.trim()}*` : "*Çalışma ve Tekrar Planı*";
+        const lineas = state.temas.map((t, i) => `${t.hecho ? "[x]" : "[ ]"} ${i + 1}. ${t.titulo} (${(document.querySelector('option[value="'+t.dif+'"]')||{textContent:t.dif}).textContent.split(/ ?[(（]/)[0]})`);
+        const txt = [titulo, `Kalan süre: ${state.dias} gün (günde ${state.minutos} dk)`, "", ...lineas].join("\n");
+        navigator.clipboard?.writeText(txt);
+        const toast = document.getElementById("toast");
+        toast.textContent = "Plan panoya kopyalandı";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

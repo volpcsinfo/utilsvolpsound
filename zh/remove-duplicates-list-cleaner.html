@@ -1,0 +1,156 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 11: limpiador-listas-csv.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="zh" data-site-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <style>
+    :root { --bg: #0f1115; --surface: #181b22; --surface-2: #1f2430; --border: #2b3140; --text: #f1f5f9; --text-muted: #94a3b8; --accent: #6366f1; --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.85rem 1.25rem; width: 100%; flex: 1; }
+    header { text-align: center; margin-bottom: 2rem; }
+    .badge { display: inline-block; background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.32); padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.65rem; }
+    h1 { font-size: clamp(1.65rem, 3.8vw, 2.3rem); font-weight: 800; margin-bottom: 0.45rem; }
+    header p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem; }
+    textarea { width: 100%; min-height: 280px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; color: var(--text); padding: 0.9rem; font-family: ui-monospace, monospace; margin-bottom: 0.85rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { border: none; border-radius: 10px; padding: 0.7rem 0.95rem; font-size: 0.86rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; }
+    .btn.sec { background: var(--surface-2); border: 1px solid var(--border); }
+    .volp-card { margin-top: 1.25rem; background: var(--volp-gradient); border: 1px solid rgba(129, 140, 248, 0.32); border-radius: 14px; padding: 1.25rem; }
+    .volp-card h2 { font-size: 1.02rem; color: #fff; margin: 0.3rem 0; }
+    .volp-card p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.9rem; }
+    .volp-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .volp-btn { text-decoration: none; padding: 0.48rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .volp-btn.primary { background: #fff; color: #1e1b4b; }
+    footer { border-top: 1px solid var(--border); padding: 1.85rem 1.25rem; text-align: center; margin-top: 2.5rem; background: #0b0d10; font-size: 0.85rem; }
+    footer a { color: #818cf8; text-decoration: none; }
+  </style>
+  <title>在线列表去重与 CSV 行清理 | VolpSound</title>
+  <meta name="description" content="免费在线列表清理工具：删除重复行、修剪空格、去掉空行、按 A–Z 排序，并导出为 TXT 或 CSV。100% 在浏览器中处理，不上传任何内容。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/zh/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/limpiador-listas-csv.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/remove-duplicates-list-cleaner.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="在线列表去重与 CSV 行清理 | VolpSound" />
+  <meta property="og:description" content="免费在线列表清理工具：删除重复行、修剪空格、去掉空行、按 A–Z 排序，并导出为 TXT 或 CSV。100% 在浏览器中处理，不上传任何内容。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/zh/remove-duplicates-list-cleaner.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="在线列表去重与 CSV 行清理 | VolpSound" />
+  <meta name="twitter:description" content="免费在线列表清理工具：删除重复行、修剪空格、去掉空行、按 A–Z 排序，并导出为 TXT 或 CSV。100% 在浏览器中处理，不上传任何内容。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"列表去重与 CSV 行清理","url":"https://volpcsinfo.github.io/utilsvolpsound/zh/remove-duplicates-list-cleaner.html","description":"免费在线列表清理工具：删除重复行、修剪空格、去掉空行、按 A–Z 排序，并导出为 TXT 或 CSV。100% 在浏览器中处理，不上传任何内容。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"工具","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"列表去重与 CSV 行清理","item":"https://volpcsinfo.github.io/utilsvolpsound/zh/remove-duplicates-list-cleaner.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何在线删除列表中的重复项？","acceptedAnswer":{"@type":"Answer","text":"按每行一项粘贴列表，然后点击“清理”。重复行会被删除，保留首次出现的那一行。"}},{"@type":"Question","name":"去重区分大小写吗？","acceptedAnswer":{"@type":"Answer","text":"不区分。“Name@Mail.com”和“name@mail.com”视为同一行。"}},{"@type":"Question","name":"我的列表会上传到某处吗？","acceptedAnswer":{"@type":"Answer","text":"不会。清理在浏览器中进行，因此适合处理邮箱地址等私密列表。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="csv">
+
+  <div class="container">
+    <header>
+      <span class="badge">🔒 100% 私密 • 数据绝不离开你的浏览器</span>
+      <h1>列表去重与 CSV 行清理</h1>
+      <p>粘贴邮箱、代码、姓名或 CSV 行；删除重复项和空行，按字母排序，并导出为 <strong>.TXT</strong> 或 <strong>.CSV</strong>.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <textarea id="inputArea" placeholder="在此粘贴列表或 CSV…"></textarea>
+        <div class="actions">
+          <button type="button" class="btn" id="cleanBtn">✨ 清除重复项和空行</button>
+          <button type="button" class="btn sec" id="sortBtn">↕ 按 A–Z 排序</button>
+        </div>
+      </section>
+
+      <div>
+        <section class="card">
+          <textarea id="outputArea" readonly placeholder="清理结果…"></textarea>
+          <div class="actions">
+            <button type="button" class="btn" id="copyBtn">📋 复制结果</button>
+            <button type="button" class="btn sec" id="dlTxtBtn">⬇ .TXT</button>
+            <button type="button" class="btn sec" id="dlCsvBtn">⬇ .CSV</button>
+          </div>
+        </section>
+
+        <aside class="volp-card">
+          <span style="font-size: 0.72rem; text-transform: uppercase; color: #a5b4fc; font-weight: 700;" data-i18n="eco.title">🎧 VolpSound 生态与 Android 应用</span>
+          <h2>在筛选数据或做项目？</h2>
+          <p data-i18n="eco.desc">探索声音场景，在 Apple Music 收听，在 YouTube 订阅，或在 Android 上获取 VolpSound: Acoustic Notch。</p>
+          <div class="volp-links">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">VolpSound 网站</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">Android 应用</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Gumroad 商店</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="VolpSound 音频"><p class="volp-cta-title">长时间处理数据和代码？用背景音保持专注</p><p class="volp-cta-text">试试 VolpSound 在 YouTube 和 Apple Music 上的棕噪音和专注声景，或在 Gumroad 下载音频包。先从免费 WAV 试听包开始。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=csv_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">免费 WAV 试听包</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=csv_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1 小时和 3 小时环境音与雨声 WAV 包（$9）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 应用</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 网站</span></a></div></aside>
+<section class="volp-seo" aria-label="关于这些工具">
+<h2>列表去重与 CSV 行清理</h2>
+<p>粘贴邮箱、代码、姓名或 CSV 行组成的列表，一键清理：删除重复项、修剪空格、去掉空行，还可按 A–Z 排序。然后复制或导出为 TXT 或 CSV。</p>
+<h2>使用方法</h2><ol><li>粘贴列表，每行一个项目或一条记录。</li><li>点击“清除重复项和空行”或“按 A–Z 排序”。</li><li>复制结果，或下载为 .TXT 或 .CSV 文件。</li></ol>
+<p class="volp-note">按整行不区分大小写检测重复项，每行视为一个项目，因此不会拆分 CSV 列。</p>
+<h2>常见问题</h2><details><summary>如何在线删除列表中的重复项？</summary><p>按每行一项粘贴列表，然后点击“清理”。重复行会被删除，保留首次出现的那一行。</p></details><details><summary>去重区分大小写吗？</summary><p>不区分。“Name@Mail.com”和“name@mail.com”视为同一行。</p></details><details><summary>我的列表会上传到某处吗？</summary><p>不会。清理在浏览器中进行，因此适合处理邮箱地址等私密列表。</p></details>
+<h2>相关工具</h2><ul><li><a href="json-formatter-utm-builder.html">JSON 格式化与 UTM 链接生成器</a></li><li><a href="social-media-character-counter.html">社交媒体字数统计与文本格式化工具</a></li><li><a href="quote-receipt-generator.html">报价单与收据生成器（可存为 PDF）</a></li></ul>
+</section>
+  <footer>
+    <span data-i18n="footer.createdBy">免费工具，出品方：</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    const inp = document.getElementById('inputArea');
+    const out = document.getElementById('outputArea');
+    function runClean(sortAsc) {
+      let lines = inp.value.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+      const seen = new Set();
+      lines = lines.filter(l => {
+        const k = l.toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k); return true;
+      });
+      if (sortAsc) lines.sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base', numeric: true }));
+      out.value = lines.join('\n');
+    }
+    function downloadFile(name, mime) {
+      if (!out.value) return;
+      const blob = new Blob(['\uFEFF' + out.value], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; a.click();
+      URL.revokeObjectURL(url);
+    }
+    inp.addEventListener('input', () => runClean(false));
+    document.getElementById('cleanBtn').addEventListener('click', () => runClean(false));
+    document.getElementById('sortBtn').addEventListener('click', () => runClean(true));
+    document.getElementById('copyBtn').addEventListener('click', () => navigator.clipboard.writeText(out.value));
+    document.getElementById('dlTxtBtn').addEventListener('click', () => downloadFile('clean-list-volpsound.txt', 'text/plain;charset=utf-8'));
+    document.getElementById('dlCsvBtn').addEventListener('click', () => downloadFile('clean-data-volpsound.csv', 'text/csv;charset=utf-8'));
+  </script>
+</body>
+</html>

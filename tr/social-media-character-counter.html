@@ -1,0 +1,159 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 6: contador-formateador-redes.html                            -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="tr" data-site-lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <script>
+    try {
+      var saved = localStorage.getItem('socialtext-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../tailwind.css" />
+  <title>Instagram, X, LinkedIn için Karakter Sayacı ve Metin Biçimlendirici | VolpSound</title>
+  <meta name="description" content="Sosyal medya için ücretsiz karakter ve kelime sayacı. Instagram, LinkedIn, X, Threads, TikTok ve YouTube sınırlarını kontrol edin, fazla boşlukları ve boş satırları temizleyin." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/tr/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/contador-formateador-redes.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/social-media-character-counter.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/social-media-character-counter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Instagram, X, LinkedIn için Karakter Sayacı ve Metin Biçimlendirici | VolpSound" />
+  <meta property="og:description" content="Sosyal medya için ücretsiz karakter ve kelime sayacı. Instagram, LinkedIn, X, Threads, TikTok ve YouTube sınırlarını kontrol edin, fazla boşlukları ve boş satırları temizleyin." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/tr/social-media-character-counter.html" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Instagram, X, LinkedIn için Karakter Sayacı ve Metin Biçimlendirici | VolpSound" />
+  <meta name="twitter:description" content="Sosyal medya için ücretsiz karakter ve kelime sayacı. Instagram, LinkedIn, X, Threads, TikTok ve YouTube sınırlarını kontrol edin, fazla boşlukları ve boş satırları temizleyin." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SocialText Studio: Sosyal Medya Karakter Sayacı ve Biçimlendirici","url":"https://volpcsinfo.github.io/utilsvolpsound/tr/social-media-character-counter.html","description":"Sosyal medya için ücretsiz karakter ve kelime sayacı. Instagram, LinkedIn, X, Threads, TikTok ve YouTube sınırlarını kontrol edin, fazla boşlukları ve boş satırları temizleyin.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Araçlar","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"SocialText Studio: Sosyal Medya Karakter Sayacı ve Biçimlendirici","item":"https://volpcsinfo.github.io/utilsvolpsound/tr/social-media-character-counter.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bir Instagram açıklaması kaç karakter olabilir?","acceptedAnswer":{"@type":"Answer","text":"Araç, Instagram açıklamaları için kullandığı 2.200 karakter sınırına göre kontrol eder."}},{"@type":"Question","name":"Temizleme düğmesi ne yapar?","acceptedAnswer":{"@type":"Answer","text":"Satır sonu boşluklarını siler, tekrarlanan boşlukları teke indirir ve üç veya daha fazla boş satırı tek boş satıra düşürür."}},{"@type":"Question","name":"Emojileri doğru sayıyor mu?","acceptedAnswer":{"@type":"Answer","text":"Metni kod noktalarına ayırarak her emojiyi bir karakter sayar. Bazı ağlar kimi emojileri veya bağlantıları farklı sayar."}},{"@type":"Question","name":"Verilerim yükleniyor veya saklanıyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Her şey tarayıcınızda hesaplanır; yazdıklarınız hiçbir sunucuya gönderilmez."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="social" class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 min-h-screen flex flex-col antialiased">
+
+  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-black text-sm">ST</div>
+        <div>
+          <h1 class="font-bold text-sm text-slate-900 dark:text-white">SocialText Studio</h1>
+          <p class="text-[10px] text-slate-500">VolpSound</p>
+        </div>
+      </div>
+      <button id="btn-theme" type="button" aria-label="Temayı değiştir" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-base">🌓</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+    <div class="grid lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 space-y-4">
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+          <div class="flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 dark:border-slate-800">
+            <button data-clean="magic" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600">✨ Sihirli temizlik</button>
+            <button id="btn-sample" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700">Örnek yükle</button>
+            <button id="btn-clear" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-rose-600">Temizle</button>
+          </div>
+          <textarea id="editor" rows="12" placeholder="Instagram, LinkedIn, X, TikTok metninizi buraya yapıştırın veya yazın..." class="block w-full resize-y p-4 text-sm sm:text-base leading-relaxed bg-transparent focus:outline-none"></textarea>
+          <div class="flex items-center justify-between p-3 border-t border-slate-200 dark:border-slate-800">
+            <span id="stats-line" class="text-xs font-mono text-slate-500">0 karakter · 0 kelime</span>
+            <button id="btn-copy" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700">📋 Temiz metni kopyala</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="lg:col-span-2 space-y-4">
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <h2 class="text-sm font-bold mb-2.5">Sosyal ağlara göre sınırlar</h2>
+          <div id="limits-container" class="space-y-1.5 text-xs"></div>
+        </section>
+
+        <section class="rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/40 to-violet-50/60 dark:from-slate-900 dark:via-indigo-950/25 dark:to-violet-950/30 p-4 shadow-sm">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="eco.title">🎧 VolpSound Ekosistemi ve Android Uygulaması</span>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-300" data-i18n="eco.desc">Ses manzaralarını keşfedin, Apple Music'te dinleyin, YouTube'da abone olun veya Android'de VolpSound: Acoustic Notch uygulamasını edinin.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-indigo-600" data-i18n="eco.web">VolpSound Web</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.android">Android Uygulaması</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.gumroad">Gumroad Mağazası</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <aside class="volp-cta-box" aria-label="VolpSound ses"><p class="volp-cta-title">İçerik mi üretiyorsunuz? Sakin bir fon sesiyle yazın ve düzenleyin</p><p class="volp-cta-text">Uzun düzenleme oturumları için VolpSound'un kahverengi gürültü ve ambiyans ses manzaralarını YouTube ve Apple Music'te deneyin veya Gumroad'dan ses paketleri edinin. Ücretsiz WAV örnek paketiyle başlayın.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=social_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">Ücretsiz WAV örnek paketi</span></a><a data-volpsound-link="loops" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=social_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.loops">Kesintisiz ambiyans döngüleri WAV paketi ($5)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android Uygulaması</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound Web</span></a></div></aside>
+<section class="volp-seo" aria-label="Bu araçlar hakkında">
+<h2>SocialText Studio: Sosyal Medya Karakter Sayacı ve Biçimlendirici</h2>
+<p>Karakter ve kelime sayısını ve her ağın sınırıyla karşılaştırmasını görmek için açıklamanızı veya gönderinizi yapıştırın. Tek tıkla temizlik, çift boşlukları ve fazla boş satırları kaldırarak yayınlamadan önce metninizi düzenli hale getirir.</p>
+<h2>Nasıl çalışır</h2><ol><li>Metninizi düzenleyiciye yapıştırın veya yazın.</li><li>Karakter ve kelime sayacını ve sınır tablosunu kontrol edin: Instagram 2.200, LinkedIn 3.000, X 280, Threads 500, TikTok 4.000 ve YouTube açıklaması 5.000.</li><li>Boşlukları düzenlemek için temizleme düğmesini kullanın, ardından temiz metni kopyalayın.</li></ol>
+<p class="volp-note">Gösterilen sınırlar, yazıldığı sırada araca tanımlanan değerlerdir; platformlar bunları değiştirebilir, yayınlamadan önce yeniden kontrol edin.</p>
+<h2>Sık sorulan sorular</h2><details><summary>Bir Instagram açıklaması kaç karakter olabilir?</summary><p>Araç, Instagram açıklamaları için kullandığı 2.200 karakter sınırına göre kontrol eder.</p></details><details><summary>Temizleme düğmesi ne yapar?</summary><p>Satır sonu boşluklarını siler, tekrarlanan boşlukları teke indirir ve üç veya daha fazla boş satırı tek boş satıra düşürür.</p></details><details><summary>Emojileri doğru sayıyor mu?</summary><p>Metni kod noktalarına ayırarak her emojiyi bir karakter sayar. Bazı ağlar kimi emojileri veya bağlantıları farklı sayar.</p></details><details><summary>Verilerim yükleniyor veya saklanıyor mu?</summary><p>Hayır. Her şey tarayıcınızda hesaplanır; yazdıklarınız hiçbir sunucuya gönderilmez.</p></details>
+<h2>İlgili araçlar</h2><ul><li><a href="hook-script-generator.html">Kanca ve senaryo yapısı oluşturucu</a></li><li><a href="cover-thumbnail-maker.html">Kapak, küçük resim ve carousel oluşturucu (PNG)</a></li><li><a href="remove-duplicates-list-cleaner.html">Liste temizleyici: yinelenenleri sil ve CSV/TXT dışa aktar</a></li></ul>
+</section>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-8 bg-white/50 dark:bg-slate-900/40 text-center text-xs">
+    <p><span data-i18n="footer.createdBy">Ücretsiz bir araç, geliştiren:</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">VolpSound</a></p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const NETS = [
+        { name: 'Instagram', limit: 2200 },
+        { name: 'LinkedIn', limit: 3000 },
+        { name: 'X (Twitter)', limit: 280 },
+        { name: 'Threads', limit: 500 },
+        { name: 'TikTok', limit: 4000 },
+        { name: "YouTube Açıkl.", limit: 5000 }
+      ];
+      const editor = document.getElementById('editor');
+      function updateAll() {
+        const text = editor.value;
+        const chars = Array.from(text).length;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        document.getElementById('stats-line').textContent = `${chars.toLocaleString('en-US')} karakter · ${words.toLocaleString('en-US')} kelime`;
+        document.getElementById('limits-container').innerHTML = NETS.map(n => {
+          const over = chars > n.limit;
+          return `<div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800"><span class="font-medium">${n.name}</span><span class="${over ? 'text-rose-600 font-bold' : 'text-slate-500'}">${chars}/${n.limit}</span></div>`;
+        }).join('');
+      }
+      editor.addEventListener('input', updateAll);
+      document.querySelector('[data-clean="magic"]').addEventListener('click', () => {
+        editor.value = editor.value.replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/ {2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+        updateAll();
+      });
+      document.getElementById('btn-sample').addEventListener('click', () => {
+        editor.value = "VolpSound ile net ve tutarlı içerik üretin.   Paylaşmadan önce her ağın sınırlarını kontrol edin.";
+        updateAll();
+      });
+      document.getElementById('btn-clear').addEventListener('click', () => { editor.value = ''; updateAll(); });
+      document.getElementById('btn-copy').addEventListener('click', () => navigator.clipboard.writeText(editor.value));
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('socialtext-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+      updateAll();
+    })();
+  </script>
+</body>
+</html>

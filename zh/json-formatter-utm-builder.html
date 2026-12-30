@@ -1,0 +1,175 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 10: formateador-json-utm.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="zh" data-site-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <style>
+    :root { --bg: #0f1115; --surface: #181b22; --surface-2: #1f2430; --border: #2b3140; --text: #f1f5f9; --text-muted: #94a3b8; --accent: #6366f1; --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.85rem 1.25rem; width: 100%; flex: 1; }
+    header { text-align: center; margin-bottom: 1.85rem; }
+    .badge { display: inline-block; background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.32); padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.65rem; }
+    h1 { font-size: clamp(1.65rem, 3.8vw, 2.3rem); font-weight: 800; margin-bottom: 0.45rem; }
+    header p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .tab-btn { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); padding: 0.6rem 1.1rem; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.45rem; }
+    textarea, input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 0.7rem 0.85rem; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    textarea { min-height: 240px; font-family: ui-monospace, monospace; }
+    .btn { border: none; border-radius: 9px; padding: 0.65rem 0.95rem; font-size: 0.86rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; }
+    .volp-card { margin-top: 1.25rem; background: var(--volp-gradient); border: 1px solid rgba(129, 140, 248, 0.32); border-radius: 14px; padding: 1.25rem; }
+    .volp-card h2 { font-size: 1.02rem; color: #fff; margin: 0.3rem 0; }
+    .volp-card p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.9rem; }
+    .volp-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .volp-btn { text-decoration: none; padding: 0.48rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .volp-btn.primary { background: #fff; color: #1e1b4b; }
+    footer { border-top: 1px solid var(--border); padding: 1.85rem 1.25rem; text-align: center; margin-top: 2.5rem; background: #0b0d10; font-size: 0.85rem; }
+    footer a { color: #818cf8; text-decoration: none; }
+  </style>
+  <title>JSON 格式化与校验 + UTM 链接生成器 | VolpSound</title>
+  <meta name="description" content="免费在线 JSON 格式化与校验工具，可显示语法错误；另有 UTM 链接生成器，制作规范的营销链接。在浏览器中运行，不上传任何内容。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/zh/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/formateador-json-utm.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/json-formatter-utm-builder.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/json-formatter-utm-builder.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="JSON 格式化与校验 + UTM 链接生成器 | VolpSound" />
+  <meta property="og:description" content="免费在线 JSON 格式化与校验工具，可显示语法错误；另有 UTM 链接生成器，制作规范的营销链接。在浏览器中运行，不上传任何内容。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/zh/json-formatter-utm-builder.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="JSON 格式化与校验 + UTM 链接生成器 | VolpSound" />
+  <meta name="twitter:description" content="免费在线 JSON 格式化与校验工具，可显示语法错误；另有 UTM 链接生成器，制作规范的营销链接。在浏览器中运行，不上传任何内容。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"JSON 格式化校验与 UTM 链接生成器","url":"https://volpcsinfo.github.io/utilsvolpsound/zh/json-formatter-utm-builder.html","description":"免费在线 JSON 格式化与校验工具，可显示语法错误；另有 UTM 链接生成器，制作规范的营销链接。在浏览器中运行，不上传任何内容。","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"工具","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"JSON 格式化校验与 UTM 链接生成器","item":"https://volpcsinfo.github.io/utilsvolpsound/zh/json-formatter-utm-builder.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何在线校验 JSON？","acceptedAnswer":{"@type":"Answer","text":"粘贴到格式化工具中并点击“美化”。JSON 有效则重新缩进；无效则显示解析器的错误信息。"}},{"@type":"Question","name":"什么是 UTM 参数？","acceptedAnswer":{"@type":"Answer","text":"它们是添加到网址上的标记，如 utm_source、utm_medium 和 utm_campaign，分析工具用它们把访问归因到某个营销活动。"}},{"@type":"Question","name":"为什么用小写和下划线？","acceptedAnswer":{"@type":"Answer","text":"分析工具会把“YouTube”和“youtube”视为不同的值。统一使用小写可让报告保持整洁。"}},{"@type":"Question","name":"我的数据会被上传或存储吗？","acceptedAnswer":{"@type":"Answer","text":"不会。所有处理都在浏览器中完成，你输入的内容不会发送到任何服务器。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="json">
+
+  <div class="container">
+    <header>
+      <span class="badge">⚡ 100% 在浏览器本地运行 • 无需注册</span>
+      <h1>JSON 格式化校验与 UTM 链接生成器</h1>
+      <p>即时美化和校验 JSON，或生成带规范 UTM 参数的链接。</p>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="jsonTab">{ } JSON 格式化</button>
+      <button type="button" class="tab-btn" data-tab="utmTab">🔗 UTM 生成器</button>
+    </nav>
+
+    <div id="jsonTab" class="tab-panel active">
+      <div class="grid">
+        <section class="card">
+          <textarea id="jsonInput" placeholder='{"marca":"VolpSound","activo":true}'></textarea>
+          <button type="button" class="btn" id="jsonFormatBtn">✨ 美化 JSON</button>
+        </section>
+        <div>
+          <section class="card">
+            <textarea id="jsonOutput" readonly placeholder="JSON 结果…"></textarea>
+            <button type="button" class="btn" id="jsonCopyBtn">📋 复制 JSON</button>
+          </section>
+          <aside class="volp-card">
+            <span style="font-size: 0.72rem; text-transform: uppercase; color: #a5b4fc; font-weight: 700;" data-i18n="eco.title">🎧 VolpSound 生态与 Android 应用</span>
+            <h2>在写代码或做内容？</h2>
+            <p data-i18n="eco.desc">探索声音场景，在 Apple Music 收听，在 YouTube 订阅，或在 Android 上获取 VolpSound: Acoustic Notch。</p>
+            <div class="volp-links">
+              <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">VolpSound 网站</a>
+              <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+              <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">Android 应用</a>
+              <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Gumroad 商店</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="utmTab" class="tab-panel">
+      <div class="grid">
+        <section class="card">
+          <input type="url" id="utmUrl" placeholder="https://volpcsinfo.github.io/VolpSoundM/" />
+          <input type="text" id="utmSource" placeholder="utm_source（如 youtube）" />
+          <input type="text" id="utmMedium" placeholder="utm_medium（如 video）" />
+          <input type="text" id="utmCampaign" placeholder="utm_campaign（如 launch）" />
+        </section>
+        <section class="card">
+          <textarea id="utmOutput" readonly placeholder="你的 UTM 链接将显示在这里…"></textarea>
+          <button type="button" class="btn" id="utmCopyBtn">📋 复制 UTM 链接</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="VolpSound 音频"><p class="volp-cta-title">长时间处理数据和代码？用背景音保持专注</p><p class="volp-cta-text">试试 VolpSound 在 YouTube 和 Apple Music 上的棕噪音和专注声景，或在 Gumroad 下载音频包。先从免费 WAV 试听包开始。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=json_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">免费 WAV 试听包</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=json_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1 小时和 3 小时环境音与雨声 WAV 包（$9）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 应用</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 网站</span></a></div></aside>
+<section class="volp-seo" aria-label="关于这些工具">
+<h2>JSON 格式化校验与 UTM 链接生成器</h2>
+<p>一个页面，两个实用小工具。粘贴 JSON 进行美化，语法无效时显示错误信息；或用一致的 utm_source、utm_medium 和 utm_campaign 参数生成营销链接。</p>
+<h2>使用方法</h2><ol><li>JSON 标签页：粘贴 JSON，点击“美化”并复制格式化结果；若无效则查看错误信息。</li><li>UTM 标签页：输入目标网址以及来源、媒介和活动名称。</li><li>复制生成的链接；参数值会转为小写，空格变为下划线。</li></ol>
+<p class="volp-note">一切都在浏览器本地运行，粘贴的 JSON 和网址不会发送到任何地方。</p>
+<h2>常见问题</h2><details><summary>如何在线校验 JSON？</summary><p>粘贴到格式化工具中并点击“美化”。JSON 有效则重新缩进；无效则显示解析器的错误信息。</p></details><details><summary>什么是 UTM 参数？</summary><p>它们是添加到网址上的标记，如 utm_source、utm_medium 和 utm_campaign，分析工具用它们把访问归因到某个营销活动。</p></details><details><summary>为什么用小写和下划线？</summary><p>分析工具会把“YouTube”和“youtube”视为不同的值。统一使用小写可让报告保持整洁。</p></details><details><summary>我的数据会被上传或存储吗？</summary><p>不会。所有处理都在浏览器中完成，你输入的内容不会发送到任何服务器。</p></details>
+<h2>相关工具</h2><ul><li><a href="remove-duplicates-list-cleaner.html">列表清理器：去重并导出 CSV/TXT</a></li><li><a href="social-media-character-counter.html">社交媒体字数统计与文本格式化工具</a></li><li><a href="quote-receipt-generator.html">报价单与收据生成器（可存为 PDF）</a></li></ul>
+</section>
+  <footer>
+    <span data-i18n="footer.createdBy">免费工具，出品方：</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    }));
+    document.getElementById('jsonFormatBtn').addEventListener('click', () => {
+      try {
+        document.getElementById('jsonOutput').value = JSON.stringify(JSON.parse(document.getElementById('jsonInput').value), null, 2);
+      } catch (e) {
+        document.getElementById('jsonOutput').value = `错误：${e.message}`;
+      }
+    });
+    document.getElementById('jsonCopyBtn').addEventListener('click', () => navigator.clipboard.writeText(document.getElementById('jsonOutput').value));
+
+    function buildUtm() {
+      const raw = document.getElementById('utmUrl').value.trim();
+      if (!raw) { document.getElementById('utmOutput').value = ''; return; }
+      try {
+        const u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+        [['utm_source', 'utmSource'], ['utm_medium', 'utmMedium'], ['utm_campaign', 'utmCampaign']].forEach(([k, id]) => {
+          const v = document.getElementById(id).value.trim().toLowerCase().replace(/\s+/g, '_');
+          if (v) u.searchParams.set(k, v);
+        });
+        document.getElementById('utmOutput').value = u.toString();
+      } catch (e) {}
+    }
+    ['utmUrl', 'utmSource', 'utmMedium', 'utmCampaign'].forEach(id => document.getElementById(id).addEventListener('input', buildUtm));
+    document.getElementById('utmCopyBtn').addEventListener('click', () => navigator.clipboard.writeText(document.getElementById('utmOutput').value));
+  </script>
+</body>
+</html>

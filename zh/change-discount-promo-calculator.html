@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh" data-site-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.neutral { color: var(--blue); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .quick-bills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .bill-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bill-btn:hover { border-color: var(--accent); color: var(--accent); }
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>找零、折扣与 3x2 促销计算器（USD） | VolpSound</title>
+  <meta name="description" content="计算买三付二（3x2、2x1）优惠、百分比折扣和美元现金找零。收银台快捷面额按钮。免费。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/zh/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-vuelto-promos.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/change-discount-promo-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/change-discount-promo-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="找零、折扣与 3x2 促销计算器（USD） | VolpSound" />
+  <meta property="og:description" content="计算买三付二（3x2、2x1）优惠、百分比折扣和美元现金找零。收银台快捷面额按钮。免费。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/zh/change-discount-promo-calculator.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="找零、折扣与 3x2 促销计算器（USD） | VolpSound" />
+  <meta name="twitter:description" content="计算买三付二（3x2、2x1）优惠、百分比折扣和美元现金找零。收银台快捷面额按钮。免费。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"找零、折扣与促销（3x2）计算器（USD）","url":"https://volpcsinfo.github.io/utilsvolpsound/zh/change-discount-promo-calculator.html","description":"计算买三付二（3x2、2x1）优惠、百分比折扣和美元现金找零。收银台快捷面额按钮。免费。","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"工具","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"找零、折扣与促销（3x2）计算器（USD）","item":"https://volpcsinfo.github.io/utilsvolpsound/zh/change-discount-promo-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"3x2 促销是怎么算的？","acceptedAnswer":{"@type":"Answer","text":"顾客拿 3 件，只付 2 件的钱。单价 $12 时，3 件花 $24 而不是 $36，约省 33%。"}},{"@type":"Question","name":"现金找零怎么算？","acceptedAnswer":{"@type":"Answer","text":"用实收现金减去应收总额。工具会显示应找金额；如果现金不够，则显示还差多少。"}},{"@type":"Question","name":"促销和找零可以一起算吗？","acceptedAnswer":{"@type":"Answer","text":"可以。点击按钮把促销总额发送到找零计算器，然后输入或点选实收现金。"}},{"@type":"Question","name":"我的数据保存在哪里？","acceptedAnswer":{"@type":"Answer","text":"仅保存在你的浏览器中（设备本地存储）。不会发送到任何服务器，但清除浏览器数据会将其删除。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="change">
+  <div class="container">
+    <header>
+      <h1>找零、折扣与促销（3x2）计算器（USD）</h1>
+      <p>适用于收银台、市集或送货时的快速收款：计算买三付二优惠、百分比折扣和精确找零。</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="小商家工具">
+      <a href="selling-price-profit-calculator.html">1. 定价与利润</a>
+      <a href="whatsapp-quote-generator.html">2. WhatsApp 与打印报价</a>
+      <a href="change-discount-promo-calculator.html" class="active">3. 找零与促销</a>
+      <a href="index.html">更多工具</a>
+    </nav>
+
+    <!-- BLOQUE 1: PROMOCIONES Y DESCUENTOS -->
+    <section class="card">
+      <h2>1. 批量促销与折扣（如买 3 付 2）</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="p-tipo">促销类型</label>
+          <select id="p-tipo">
+            <option value="nxm">买 X 付 Y（如 3x2、2x1、4x3）</option>
+            <option value="pct">直接折扣（%）</option>
+            <option value="segunda">第 2 件按百分比优惠（如第 2 件半价）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p-precio">原单价（$）</label>
+          <input type="number" id="p-precio" step="0.01" min="0" value="12.00" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 12px;">
+        <div class="field">
+          <label for="p-cantidad">顾客购买件数</label>
+          <input type="number" id="p-cantidad" step="1" min="1" value="3" />
+        </div>
+        <div class="field" id="wrap-lleva">
+          <label for="p-lleva">促销：买（X）</label>
+          <input type="number" id="p-lleva" step="1" min="1" value="3" />
+        </div>
+        <div class="field" id="wrap-paga">
+          <label id="lbl-paga" for="p-paga">促销：付（Y）</label>
+          <input type="number" id="p-paga" step="0.1" min="0" value="2" />
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">促销后总价</div>
+          <div class="value" id="p-total">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">实际单价</div>
+          <div class="value neutral" id="p-unitario">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">顾客实际节省</div>
+          <div class="value warn" id="p-ahorro">$0.00 (0%)</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-usar-total">将总额发送到找零计算 ↓</button>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: VUELTO / CAMBIO EN EFECTIVO -->
+    <section class="card">
+      <h2>2. 现金快速找零计算器（USD）</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="v-cobrar">应收总额（$）</label>
+          <input type="number" id="v-cobrar" step="0.01" min="0" value="24.00" />
+        </div>
+        <div class="field">
+          <label for="v-recibido">实收现金（$）</label>
+          <input type="number" id="v-recibido" step="0.01" min="0" value="30.00" />
+        </div>
+      </div>
+
+      <div class="quick-bills" aria-label="快捷面额">
+        <button type="button" class="bill-btn" data-bill="1">+$1</button>
+        <button type="button" class="bill-btn" data-bill="5">+$5</button>
+        <button type="button" class="bill-btn" data-bill="10">+$10</button>
+        <button type="button" class="bill-btn" data-bill="20">+$20</button>
+        <button type="button" class="bill-btn" data-bill="50">+$50</button>
+        <button type="button" class="bill-btn" data-bill="exacto">刚好付清</button>
+        <button type="button" class="bill-btn" data-bill="clear">清除实收</button>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">订单总额</div>
+          <div class="value neutral" id="v-show-cobrar">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">实收</div>
+          <div class="value warn" id="v-show-recibido">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label" id="v-lbl-estado">应找零</div>
+          <div class="value" id="v-cambio">$0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound 音频"><p class="volp-cta-title">在做生意？用舒缓的背景音整理订单吧</p><p class="volp-cta-text">处理订单时，在 YouTube 和 Apple Music 上收听 VolpSound 的环境音和棕噪音，或在 Gumroad 下载音频包。先从免费 WAV 试听包开始。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=change_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">免费 WAV 试听包</span></a><a data-volpsound-link="color" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=change_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.color">彩色噪音 60 秒循环 WAV 包（$5）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 应用</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 网站</span></a></div></aside>
+<section class="volp-seo" aria-label="关于这些工具">
+<h2>找零、折扣与促销（3x2）计算器（USD）</h2>
+<p>专为收银台、街头市集或送货时的快速收款设计。算出 3x2 或 2x1 促销、直接百分比折扣或“第二件 X% 优惠”后的最终价格，再计算精确的美元现金找零。</p>
+<h2>使用方法</h2><ol><li>选择促销类型，输入原单价和顾客购买件数。</li><li>设置促销方式（买 X 付 Y 或折扣百分比），查看最终总额、实际单价和顾客节省金额。</li><li>将总额发送到找零计算器，点按快捷面额按钮输入实收现金，即可看到应找零钱。</li></ol>
+<p class="volp-note">对于“买 X 付 Y”，工具按每满 X 件收 Y 件的钱计算，余下件数按原价收费。</p>
+<h2>常见问题</h2><details><summary>3x2 促销是怎么算的？</summary><p>顾客拿 3 件，只付 2 件的钱。单价 $12 时，3 件花 $24 而不是 $36，约省 33%。</p></details><details><summary>现金找零怎么算？</summary><p>用实收现金减去应收总额。工具会显示应找金额；如果现金不够，则显示还差多少。</p></details><details><summary>促销和找零可以一起算吗？</summary><p>可以。点击按钮把促销总额发送到找零计算器，然后输入或点选实收现金。</p></details><details><summary>我的数据保存在哪里？</summary><p>仅保存在你的浏览器中（设备本地存储）。不会发送到任何服务器，但清除浏览器数据会将其删除。</p></details>
+<h2>相关工具</h2><ul><li><a href="selling-price-profit-calculator.html">售价与利润率计算器（USD）</a></li><li><a href="whatsapp-quote-generator.html">WhatsApp 报价单与形式发票生成器</a></li><li><a href="loan-installment-calculator.html">贷款分期与摊还计算器</a></li></ul>
+</section>
+  <footer>
+      免费自助工具。计算和格式仅供参考，完全取决于你输入的数值。本工具不构成会计、财务或税务建议，也不提供个性化支持。你的数据仅保存在浏览器中。
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const pTipo = document.getElementById("p-tipo");
+      const pPrecio = document.getElementById("p-precio");
+      const pCant = document.getElementById("p-cantidad");
+      const pLleva = document.getElementById("p-lleva");
+      const pPaga = document.getElementById("p-paga");
+      const wrapLleva = document.getElementById("wrap-lleva");
+      const lblPaga = document.getElementById("lbl-paga");
+
+      const pTotalEl = document.getElementById("p-total");
+      const pUnitEl = document.getElementById("p-unitario");
+      const pAhorroEl = document.getElementById("p-ahorro");
+
+      const vCobrar = document.getElementById("v-cobrar");
+      const vRecibido = document.getElementById("v-recibido");
+      const vShowCobrar = document.getElementById("v-show-cobrar");
+      const vShowRecibido = document.getElementById("v-show-recibido");
+      const vLblEstado = document.getElementById("v-lbl-estado");
+      const vCambio = document.getElementById("v-cambio");
+
+      let ultimoTotalPromo = 0;
+
+      function money(n) { return "$" + (Number.isFinite(n) ? n.toFixed(2) : "0.00"); }
+
+      function calcularPromo() {
+        const tipo = pTipo.value;
+        const precio = Math.max(0, parseFloat(pPrecio.value) || 0);
+        const cant = Math.max(1, parseInt(pCant.value, 10) || 1);
+        const normalTotal = precio * cant;
+        let finalTotal = normalTotal;
+
+        if (tipo === "nxm") {
+          wrapLleva.style.display = "flex";
+          lblPaga.textContent = "促销：付（Y）";
+          const x = Math.max(1, parseInt(pLleva.value, 10) || 1);
+          const y = Math.min(x, Math.max(0, parseInt(pPaga.value, 10) || 0));
+          const grupos = Math.floor(cant / x);
+          const resto = cant % x;
+          const unidadesPagadas = (grupos * y) + resto;
+          finalTotal = unidadesPagadas * precio;
+        } else if (tipo === "pct") {
+          wrapLleva.style.display = "none";
+          lblPaga.textContent = "% 折扣";
+          const pct = Math.min(100, Math.max(0, parseFloat(pPaga.value) || 0));
+          finalTotal = normalTotal * (1 - pct / 100);
+        } else {
+          wrapLleva.style.display = "none";
+          lblPaga.textContent = "% 折扣（第 2 件）";
+          const pct2 = Math.min(100, Math.max(0, parseFloat(pPaga.value) || 0));
+          const pares = Math.floor(cant / 2);
+          const sueltas = cant % 2;
+          finalTotal = (pares * precio * (2 - pct2 / 100)) + (sueltas * precio);
+        }
+
+        const unitEfectivo = cant > 0 ? finalTotal / cant : 0;
+        const ahorro = Math.max(0, normalTotal - finalTotal);
+        const pctReal = normalTotal > 0 ? (ahorro / normalTotal) * 100 : 0;
+
+        ultimoTotalPromo = finalTotal;
+        pTotalEl.textContent = money(finalTotal);
+        pUnitEl.textContent = money(unitEfectivo);
+        pAhorroEl.textContent = `${money(ahorro)} (${pctReal.toFixed(1)}%)`;
+      }
+
+      function calcularVuelto() {
+        const cobrar = Math.max(0, parseFloat(vCobrar.value) || 0);
+        const recibido = Math.max(0, parseFloat(vRecibido.value) || 0);
+        const diff = recibido - cobrar;
+
+        vShowCobrar.textContent = money(cobrar);
+        vShowRecibido.textContent = money(recibido);
+
+        if (diff >= 0) {
+          vLblEstado.textContent = "应找零";
+          vCambio.textContent = money(diff);
+          vCambio.style.color = "var(--accent)";
+        } else {
+          vLblEstado.textContent = "尚欠";
+          vCambio.textContent = money(Math.abs(diff));
+          vCambio.style.color = "var(--danger)";
+        }
+      }
+
+      [pTipo, pPrecio, pCant, pLleva, pPaga].forEach(el => {
+        el.addEventListener("input", calcularPromo);
+        el.addEventListener("change", calcularPromo);
+      });
+
+      [vCobrar, vRecibido].forEach(el => {
+        el.addEventListener("input", calcularVuelto);
+        el.addEventListener("change", calcularVuelto);
+      });
+
+      document.getElementById("btn-usar-total").addEventListener("click", () => {
+        vCobrar.value = ultimoTotalPromo.toFixed(2);
+        calcularVuelto();
+      });
+
+      document.querySelectorAll(".bill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.bill;
+          if (act === "exacto") {
+            vRecibido.value = (parseFloat(vCobrar.value) || 0).toFixed(2);
+          } else if (act === "clear") {
+            vRecibido.value = "0.00";
+          } else {
+            const cur = parseFloat(vRecibido.value) || 0;
+            vRecibido.value = (cur + parseFloat(act)).toFixed(2);
+          }
+          calcularVuelto();
+        });
+      });
+
+      calcularPromo();
+      calcularVuelto();
+    })();
+  </script>
+</body>
+</html>

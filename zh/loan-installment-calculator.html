@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh" data-site-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="keywords" content="calculadora de cuotas, tabla de amortizacion rapida, calcular intereses prestamo, simulador de cuotas mensual quincenal" />
+  <meta name="author" content="VolpSound" />
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #1f2430;
+      --border: #2b3140;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.85rem 1.25rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.8vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.65rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #e2e8f0;
+    }
+
+    label span.hint {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.78rem;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.95rem;
+    }
+
+    @media (max-width: 520px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prefix, .suffix {
+      position: absolute;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      pointer-events: none;
+    }
+
+    .prefix { left: 13px; }
+    .suffix { right: 13px; }
+
+    input[type="number"], select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.72rem 2.25rem;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select {
+      padding-left: 0.85rem;
+      padding-right: 0.85rem;
+      cursor: pointer;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .hero-box {
+      background: linear-gradient(145deg, #1e222d, #14171f);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      text-align: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hero-amount {
+      font-size: 2.45rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 0.2rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 0.86rem;
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stat-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .stat-val.amber { color: var(--warning); }
+    .stat-val.green { color: var(--success); }
+
+    .btn-copy {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.82rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent-hover);
+    }
+
+    .copy-feedback {
+      display: none;
+      margin-top: 0.85rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.85rem;
+    }
+
+    .copy-feedback.visible {
+      display: block;
+    }
+
+    .copy-feedback strong {
+      color: var(--success);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .copy-feedback a {
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    .table-section {
+      margin-top: 1.5rem;
+    }
+
+    .table-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .btn-toggle {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-toggle:hover {
+      background: #282f3e;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      text-align: right;
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    td {
+      text-align: right;
+      padding: 0.58rem 0.8rem;
+      border-bottom: 1px solid rgba(43, 49, 64, 0.55);
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .volp-card {
+      margin-top: 1.5rem;
+      background: var(--volp-gradient);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .volp-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a5b4fc;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .volp-card h2 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .volp-card p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 0.9rem;
+    }
+
+    .volp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .volp-btn {
+      text-decoration: none;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background 0.18s;
+    }
+
+    .volp-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .volp-btn.primary {
+      background: #fff;
+      color: #1e1b4b;
+      border-color: #fff;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.85rem 1.25rem;
+      text-align: center;
+      margin-top: 2.5rem;
+      background: #0b0d10;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-brand a {
+      color: #818cf8;
+      text-decoration: none;
+    }
+
+    .footer-desc {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      max-width: 540px;
+      margin: 0 auto 0.9rem;
+    }
+  </style>
+  <title>贷款分期与摊还计算器（免费） | VolpSound</title>
+  <meta name="description" content="根据金额、年利率、期限和还款频率计算贷款或分期月供。即时查看总利息和完整摊还表。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/zh/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-cuotas.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/loan-installment-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/loan-installment-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="贷款分期与摊还计算器（免费） | VolpSound" />
+  <meta property="og:description" content="根据金额、年利率、期限和还款频率计算贷款或分期月供。即时查看总利息和完整摊还表。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/zh/loan-installment-calculator.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="贷款分期与摊还计算器（免费） | VolpSound" />
+  <meta name="twitter:description" content="根据金额、年利率、期限和还款频率计算贷款或分期月供。即时查看总利息和完整摊还表。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"贷款分期与摊还计算器","url":"https://volpcsinfo.github.io/utilsvolpsound/zh/loan-installment-calculator.html","description":"根据金额、年利率、期限和还款频率计算贷款或分期月供。即时查看总利息和完整摊还表。","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"工具","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"贷款分期与摊还计算器","item":"https://volpcsinfo.github.io/utilsvolpsound/zh/loan-installment-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"分期金额怎么计算？","acceptedAnswer":{"@type":"Answer","text":"采用标准等额本息公式：每期还款 = 本金 × r × (1 + r)^n ÷ ((1 + r)^n − 1)，其中 r 为每期利率，n 为还款期数。"}},{"@type":"Question","name":"能看到总共要付多少利息吗？","acceptedAnswer":{"@type":"Answer","text":"可以。摘要显示总利息和还款总额，表格将每期拆分为本金、利息和剩余本金。"}},{"@type":"Question","name":"这是银行报价吗？","acceptedAnswer":{"@type":"Answer","text":"不是。这只是用于规划的估算。手续费、保险、税费和各贷款机构的利率计算方式都可能改变实际数字。"}},{"@type":"Question","name":"我的数据会被上传或存储吗？","acceptedAnswer":{"@type":"Answer","text":"不会。所有处理都在浏览器中完成，你输入的内容不会发送到任何服务器。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="installments">
+
+  <div class="container">
+    <header>
+      <span class="badge">快速财务模拟 • 无需电子表格</span>
+      <h1 data-i18n="tool.installments.title">贷款分期与摊还计算器</h1>
+      <p data-i18n="tool.installments.desc">根据金额、利率、期限和频率计算还款额、总利息和摊还表。</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-title">
+          <span>1. 贷款或购买详情</span>
+          <select id="currency" aria-label="货币" style="width: auto; padding: 0.32rem 0.65rem; font-size: 0.85rem;">
+            <option value="$">$（USD / CAD / MXN）</option>
+            <option value="€">€（EUR）</option>
+            <option value="£">£（GBP）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="amount">
+            本金金额
+            <span class="hint">借款或待融资金额</span>
+          </label>
+          <div class="input-wrap">
+            <span class="prefix curr-symbol">$</span>
+            <input type="number" id="amount" value="5000" min="1" step="50" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="annualRate">
+              年利率（APR / 名义）
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="annualRate" value="18" min="0" max="200" step="0.25" style="padding-left: 0.85rem;" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="frequency">
+              还款频率
+            </label>
+            <select id="frequency">
+              <option value="12" data-unit="meses">每月（12 次/年）</option>
+              <option value="24" data-unit="quincenas">每两周一次（24 次/年）</option>
+              <option value="52" data-unit="semanas">每周（52 次/年）</option>
+              <option value="4" data-unit="trimestres">每季度（4 次/年）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="termValue">
+              期限
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="termValue" value="12" min="1" max="600" step="1" style="padding-left: 0.85rem;" />
+              <span class="suffix" id="termUnitLabel">期</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="termType">
+              期限单位
+            </label>
+            <select id="termType">
+              <option value="periods">还款期数</option>
+              <option value="years">年</option>
+              <option value="months">月</option>
+            </select>
+          </div>
+        </div>
+
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+          💡 采用法式摊还（每期等额）。利率为 0% 时，本金平均分摊。
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>2. 还款与利息摘要</span>
+        </div>
+
+        <div class="hero-box">
+          <div class="hero-label">预计还款额（<span id="freqLabel">每月</span>)</div>
+          <div class="hero-amount" id="installmentAmount">$0.00</div>
+          <div class="hero-sub" id="totalPeriodsSub">共 0 期</div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">总利息</div>
+            <div class="stat-val amber" id="totalInterest">$0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">还款总额（本金 + 利息）</div>
+            <div class="stat-val green" id="totalPayment">$0.00</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-copy" id="copyBtn">
+          📋 复制还款与利息摘要
+        </button>
+
+        <div class="copy-feedback" id="copyFeedback">
+          <strong>摘要已复制到剪贴板！</strong>
+          想专注地规划预算或项目？探索声音场景：
+          <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+          或收听于 <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener">Apple Music</a>.
+        </div>
+      </section>
+    </div>
+
+    <section class="card table-section">
+      <div class="table-header-row">
+        <div class="card-title" style="margin-bottom: 0;">
+          <span>3. 摊还表速览</span>
+        </div>
+        <button type="button" class="btn-toggle" id="toggleRowsBtn">显示全部期数</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>还款额</th>
+              <th>本金</th>
+              <th>利息</th>
+              <th>剩余本金</th>
+            </tr>
+          </thead>
+          <tbody id="amortizationBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="volp-card">
+      <span class="volp-tag" data-i18n="eco.title">🎧 VolpSound 生态与 Android 应用</span>
+      <h2>在理财、剪视频或写脚本？</h2>
+      <p data-i18n="eco.desc">探索声音场景，在 Apple Music 收听，在 YouTube 订阅，或在 Android 上获取 VolpSound: Acoustic Notch。</p>
+      <div class="volp-actions">
+        <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">VolpSound 网站</a>
+        <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">Android 应用</a>
+        <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+        <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Gumroad 商店</a>
+      </div>
+    </aside>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="VolpSound 音频"><p class="volp-cta-title">正在做方案和算账？来点专注音效</p><p class="volp-cta-text">在 YouTube 和 Apple Music 上收听 VolpSound 的棕噪音和专注音效，或在 Gumroad 下载音频包离线使用。先从免费 WAV 试听包开始。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=installments_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">免费 WAV 试听包</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=installments_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">1 小时和 3 小时环境音与雨声 WAV 包（$9）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 应用</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 网站</span></a></div></aside>
+<section class="volp-seo" aria-label="关于这些工具">
+<h2>贷款分期与摊还计算器</h2>
+<p>无需打开电子表格，即可估算贷款、信贷或分期购买的还款额。输入金额、年利率、期限和还款频率，查看每期还款额、总利息、总成本和逐期摊还表。</p>
+<h2>使用方法</h2><ol><li>输入本金和年利率。</li><li>选择还款频率（每月、每两周、每周或每季度），并按期数、年或月设置期限。</li><li>查看预计还款额、总利息和摊还表，然后复制摘要。</li></ol>
+<p class="volp-note">采用法式摊还（每期还款额固定）。利率为 0% 时，本金分为等额还款。</p>
+<h2>常见问题</h2><details><summary>分期金额怎么计算？</summary><p>采用标准等额本息公式：每期还款 = 本金 × r × (1 + r)^n ÷ ((1 + r)^n − 1)，其中 r 为每期利率，n 为还款期数。</p></details><details><summary>能看到总共要付多少利息吗？</summary><p>可以。摘要显示总利息和还款总额，表格将每期拆分为本金、利息和剩余本金。</p></details><details><summary>这是银行报价吗？</summary><p>不是。这只是用于规划的估算。手续费、保险、税费和各贷款机构的利率计算方式都可能改变实际数字。</p></details><details><summary>我的数据会被上传或存储吗？</summary><p>不会。所有处理都在浏览器中完成，你输入的内容不会发送到任何服务器。</p></details>
+<h2>相关工具</h2><ul><li><a href="freelance-hourly-rate-calculator.html">自由职业时薪与项目报价计算器</a></li><li><a href="quote-receipt-generator.html">报价单与收据生成器（可存为 PDF）</a></li><li><a href="habit-goal-calculator.html">习惯与目标预测计算器</a></li></ul>
+</section>
+  <footer>
+    <div class="footer-brand">
+      <span data-i18n="footer.createdBy">免费工具，出品方：</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+    </div>
+    <p class="footer-desc">
+      面向内容创作者和独立专业人士的功能性音频、声音场景和轻量工具。
+    </p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    const els = ['currency', 'amount', 'annualRate', 'frequency', 'termValue', 'termType'].map(id => document.getElementById(id));
+    const [currencyEl, amountEl, rateEl, freqEl, termValEl, termTypeEl] = els;
+    const tbody = document.getElementById('amortizationBody');
+    const toggleRowsBtn = document.getElementById('toggleRowsBtn');
+
+    let showAllRows = false;
+
+    function formatMoney(val) {
+      return currencyEl.value + Number(val || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getTotalPeriods(periodsPerYear) {
+      const val = Math.max(1, parseInt(termValEl.value, 10) || 1);
+      const type = termTypeEl.value;
+      if (type === 'years') return Math.max(1, Math.round(val * periodsPerYear));
+      if (type === 'months') return Math.max(1, Math.round((val / 12) * periodsPerYear));
+      return val;
+    }
+
+    function calculate() {
+      const symbol = currencyEl.value;
+      document.querySelectorAll('.curr-symbol').forEach(s => s.textContent = symbol);
+
+      const principal = Math.max(0, parseFloat(amountEl.value) || 0);
+      const annualRatePct = Math.max(0, parseFloat(rateEl.value) || 0);
+      const periodsPerYear = parseInt(freqEl.value, 10) || 12;
+      const n = getTotalPeriods(periodsPerYear);
+
+      const periodicRate = (annualRatePct / 100) / periodsPerYear;
+      let installment = 0;
+
+      if (principal > 0) {
+        if (periodicRate === 0) {
+          installment = principal / n;
+        } else {
+          const factor = Math.pow(1 + periodicRate, n);
+          installment = principal * ((periodicRate * factor) / (factor - 1));
+        }
+      }
+
+      let balance = principal;
+      let totalInterest = 0;
+      const rows = [];
+
+      for (let i = 1; i <= n; i++) {
+        const interest = balance * periodicRate;
+        let principalPaid = installment - interest;
+        let payment = installment;
+
+        if (i === n || principalPaid > balance) {
+          principalPaid = balance;
+          payment = principalPaid + interest;
+        }
+
+        balance = Math.max(0, balance - principalPaid);
+        totalInterest += interest;
+
+        rows.push({
+          period: i,
+          payment,
+          principalPaid,
+          interest,
+          balance
+        });
+      }
+
+      const totalPayment = principal + totalInterest;
+      const freqText = freqEl.options[freqEl.selectedIndex].text.split(' ')[0];
+
+      document.getElementById('freqLabel').textContent = freqText;
+      document.getElementById('installmentAmount').textContent = formatMoney(installment);
+      document.getElementById('totalPeriodsSub').textContent = `共 ${n === 1 ? 'payment' : 'payments'} ${n}`;
+      document.getElementById('totalInterest').textContent = formatMoney(totalInterest);
+      document.getElementById('totalPayment').textContent = formatMoney(totalPayment);
+
+      renderTable(rows);
+    }
+
+    function renderTable(rows) {
+      const visibleRows = showAllRows ? rows : rows.slice(0, 12);
+      tbody.innerHTML = visibleRows.map(r => `
+        <tr>
+          <td>${r.period}</td>
+          <td>${formatMoney(r.payment)}</td>
+          <td>${formatMoney(r.principalPaid)}</td>
+          <td>${formatMoney(r.interest)}</td>
+          <td>${formatMoney(r.balance)}</td>
+        </tr>
+      `).join('');
+
+      if (rows.length > 12) {
+        toggleRowsBtn.style.display = 'inline-block';
+        toggleRowsBtn.textContent = showAllRows
+          ? "仅显示前 12 期"
+          : `显示全部期数（${rows.length}）`;
+      } else {
+        toggleRowsBtn.style.display = 'none';
+      }
+    }
+
+    els.forEach(el => el.addEventListener('input', () => {
+      showAllRows = false;
+      calculate();
+    }));
+
+    toggleRowsBtn.addEventListener('click', () => {
+      showAllRows = !showAllRows;
+      calculate();
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const text = [
+        "💳 还款与摊还摘要",
+        `• 预计还款额（${document.getElementById('freqLabel').textContent}）：${document.getElementById('installmentAmount').textContent}`,
+        `• 期限：${document.getElementById('totalPeriodsSub').textContent}`,
+        `• 总利息：${document.getElementById('totalInterest').textContent}`,
+        `• 还款总额：${document.getElementById('totalPayment').textContent}`,
+        `---`,
+        "在 VolpSound 免费模拟"
+      ].join('\n');
+
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('copyFeedback').classList.add('visible');
+      });
+    });
+
+    calculate();
+  </script>
+</body>
+</html>

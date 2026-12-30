@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh" data-site-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.neutral { color: var(--blue); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .item-info strong { display: block; color: var(--text); }
+    .item-info span { color: var(--muted); font-size: 0.84rem; }
+    .preview-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+      margin-top: 14px;
+    }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .nav-tools, .no-print, .ecosystem, footer { display: none !important; }
+      .card { border: none; background: #fff; padding: 0; }
+      .preview-box {
+        background: #fff;
+        color: #000;
+        border: 1px solid #ccc;
+        font-family: Arial, sans-serif;
+        font-size: 12pt;
+      }
+    }
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>WhatsApp 报价生成器 – 复制或打印为 PDF | VolpSound</title>
+  <meta name="description" content="快速制作美元报价单、订单或形式发票，按 WhatsApp 格式复制，或在浏览器中打印为 PDF。免费，无需注册。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/zh/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-whatsapp.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/whatsapp-quote-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/whatsapp-quote-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="WhatsApp 报价生成器 – 复制或打印为 PDF | VolpSound" />
+  <meta property="og:description" content="快速制作美元报价单、订单或形式发票，按 WhatsApp 格式复制，或在浏览器中打印为 PDF。免费，无需注册。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/zh/whatsapp-quote-generator.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="WhatsApp 报价生成器 – 复制或打印为 PDF | VolpSound" />
+  <meta name="twitter:description" content="快速制作美元报价单、订单或形式发票，按 WhatsApp 格式复制，或在浏览器中打印为 PDF。免费，无需注册。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"WhatsApp 报价单与形式发票生成器","url":"https://volpcsinfo.github.io/utilsvolpsound/zh/whatsapp-quote-generator.html","description":"快速制作美元报价单、订单或形式发票，按 WhatsApp 格式复制，或在浏览器中打印为 PDF。免费，无需注册。","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"工具","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"WhatsApp 报价单与形式发票生成器","item":"https://volpcsinfo.github.io/utilsvolpsound/zh/whatsapp-quote-generator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"怎样通过 WhatsApp 发送报价？","acceptedAnswer":{"@type":"Answer","text":"添加项目，点击“复制到 WhatsApp”，将文字粘贴到聊天中。加粗行会按 WhatsApp 格式显示。"}},{"@type":"Question","name":"能把报价单存为 PDF 吗？","acceptedAnswer":{"@type":"Answer","text":"可以。点击“打印 / 保存 PDF”，在浏览器打印对话框中将目标设为“另存为 PDF”。"}},{"@type":"Question","name":"这是正式发票吗？","acceptedAnswer":{"@type":"Answer","text":"不是。它只是供参考的简单报价单或形式发票。如需具税务效力的单据，请遵循你所在国家的规定。"}},{"@type":"Question","name":"我的数据保存在哪里？","acceptedAnswer":{"@type":"Answer","text":"仅保存在你的浏览器中（设备本地存储）。不会发送到任何服务器，但清除浏览器数据会将其删除。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="whatsapp">
+  <div class="container">
+    <header>
+      <h1>WhatsApp 报价单与形式发票生成器</h1>
+      <p>添加商品、应用整单折扣或运费，复制 WhatsApp 摘要，或打印 / 保存为 PDF。</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="小商家工具">
+      <a href="selling-price-profit-calculator.html">1. 定价与利润</a>
+      <a href="whatsapp-quote-generator.html" class="active">2. WhatsApp 与打印报价</a>
+      <a href="change-discount-promo-calculator.html">3. 找零与促销</a>
+      <a href="index.html">更多工具</a>
+    </nav>
+
+    <section class="card">
+      <div class="no-print">
+        <h2>报价详情</h2>
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <div class="field">
+            <label for="w-negocio">你的公司或姓名（选填）</label>
+            <input type="text" id="w-negocio" placeholder="例：北方商店 / 咨询公司" />
+          </div>
+          <div class="field">
+            <label for="w-cliente">客户（选填）</label>
+            <input type="text" id="w-cliente" placeholder="例：张伟" />
+          </div>
+          <div class="field">
+            <label for="w-fecha">日期</label>
+            <input type="date" id="w-fecha" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="w-item-nombre">商品或服务</label>
+            <input type="text" id="w-item-nombre" placeholder="例：防晒霜 / 12 件装" />
+          </div>
+          <div class="field">
+            <label for="w-item-cant">数量</label>
+            <input type="number" id="w-item-cant" min="1" step="1" value="1" />
+          </div>
+          <div class="field">
+            <label for="w-item-precio">单价（$）</label>
+            <input type="number" id="w-item-precio" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="field">
+            <label for="w-desc-global">整单折扣（%）</label>
+            <input type="number" id="w-desc-global" min="0" max="100" step="0.1" value="0" />
+          </div>
+          <div class="field">
+            <label for="w-envio">运费 / 配送费（$）</label>
+            <input type="number" id="w-envio" min="0" step="0.01" value="0.00" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="btn-agregar">+ 添加项目</button>
+          <button class="btn btn-secondary" id="btn-limpiar">清空列表</button>
+        </div>
+
+        <div class="items-list" id="lista-items"></div>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">商品小计</div>
+          <div class="value neutral" id="w-subtotal">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">折扣 / 运费</div>
+          <div class="value warn" id="w-ajuste">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">最终总额（USD）</div>
+          <div class="value" id="w-total">$0.00</div>
+        </div>
+      </div>
+
+      <div class="preview-box" id="w-preview"></div>
+
+      <div class="btn-row no-print">
+        <button class="btn" id="btn-copiar">复制到 WhatsApp</button>
+        <button class="btn btn-secondary" id="btn-imprimir">打印 / 保存 PDF</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound 音频"><p class="volp-cta-title">在做生意？用舒缓的背景音整理订单吧</p><p class="volp-cta-text">处理订单时，在 YouTube 和 Apple Music 上收听 VolpSound 的环境音和棕噪音，或在 Gumroad 下载音频包。先从免费 WAV 试听包开始。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=whatsapp_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">免费 WAV 试听包</span></a><a data-volpsound-link="color" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=whatsapp_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.color">彩色噪音 60 秒循环 WAV 包（$5）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 应用</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 网站</span></a></div></aside>
+<section class="volp-seo" aria-label="关于这些工具">
+<h2>WhatsApp 报价单与形式发票生成器</h2>
+<p>几秒钟做出整洁的报价单或订单摘要。添加商品的数量和单价，应用整单折扣或运费，然后以 WhatsApp 风格的加粗格式复制结果，或打印并保存为 PDF。</p>
+<h2>使用方法</h2><ol><li>输入你的公司名称、客户和日期（均为选填）。</li><li>添加每个商品或服务的数量和单价，再按需设置整单折扣和运费。</li><li>点击“复制到 WhatsApp”并粘贴到聊天中，或使用“打印 / 保存 PDF”。</li></ol>
+<p class="volp-note">预览使用 *asterisks*（星号）表示加粗，这是 WhatsApp 支持的格式。总额按“小计 − 折扣 + 运费”计算。</p>
+<h2>常见问题</h2><details><summary>怎样通过 WhatsApp 发送报价？</summary><p>添加项目，点击“复制到 WhatsApp”，将文字粘贴到聊天中。加粗行会按 WhatsApp 格式显示。</p></details><details><summary>能把报价单存为 PDF 吗？</summary><p>可以。点击“打印 / 保存 PDF”，在浏览器打印对话框中将目标设为“另存为 PDF”。</p></details><details><summary>这是正式发票吗？</summary><p>不是。它只是供参考的简单报价单或形式发票。如需具税务效力的单据，请遵循你所在国家的规定。</p></details><details><summary>我的数据保存在哪里？</summary><p>仅保存在你的浏览器中（设备本地存储）。不会发送到任何服务器，但清除浏览器数据会将其删除。</p></details>
+<h2>相关工具</h2><ul><li><a href="selling-price-profit-calculator.html">售价与利润率计算器（USD）</a></li><li><a href="change-discount-promo-calculator.html">找零、折扣与 3x2 促销计算器</a></li><li><a href="quote-receipt-generator.html">报价单与收据生成器（可存为 PDF）</a></li></ul>
+</section>
+  <footer>
+      免费自助工具。计算和格式仅供参考，完全取决于你输入的数值。本工具不构成会计、财务或税务建议，也不提供个性化支持。你的数据仅保存在浏览器中。
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_cotizador_ws_v1";
+      const elNegocio = document.getElementById("w-negocio");
+      const elCliente = document.getElementById("w-cliente");
+      const elFecha = document.getElementById("w-fecha");
+      const elItemNombre = document.getElementById("w-item-nombre");
+      const elItemCant = document.getElementById("w-item-cant");
+      const elItemPrecio = document.getElementById("w-item-precio");
+      const elDescGlobal = document.getElementById("w-desc-global");
+      const elEnvio = document.getElementById("w-envio");
+
+      const listaEl = document.getElementById("lista-items");
+      const subtotalEl = document.getElementById("w-subtotal");
+      const ajusteEl = document.getElementById("w-ajuste");
+      const totalEl = document.getElementById("w-total");
+      const previewEl = document.getElementById("w-preview");
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+      let state = { negocio: "", cliente: "", fecha: todayIso, descGlobal: 0, envio: 0, items: [] };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elNegocio.value = state.negocio;
+      elCliente.value = state.cliente;
+      elFecha.value = state.fecha || todayIso;
+      elDescGlobal.value = state.descGlobal;
+      elEnvio.value = state.envio;
+
+      function money(n) { return "$" + (Number.isFinite(n) ? n.toFixed(2) : "0.00"); }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function render() {
+        state.negocio = elNegocio.value;
+        state.cliente = elCliente.value;
+        state.fecha = elFecha.value;
+        state.descGlobal = Math.min(100, Math.max(0, parseFloat(elDescGlobal.value) || 0));
+        state.envio = Math.max(0, parseFloat(elEnvio.value) || 0);
+
+        listaEl.innerHTML = "";
+        let subtotal = 0;
+
+        state.items.forEach((it, idx) => {
+          const line = it.cant * it.precio;
+          subtotal += line;
+          const row = document.createElement("div");
+          row.className = "item-row";
+          row.innerHTML = `
+            <div class="item-info">
+              <strong>${escapeHtml(it.nombre)}</strong>
+              <span>${it.cant} x ${money(it.precio)} = ${money(line)}</span>
+            </div>
+            <button class="btn btn-danger" data-idx="${idx}">删除</button>
+          `;
+          row.querySelector("button").addEventListener("click", () => {
+            state.items.splice(idx, 1);
+            render();
+          });
+          listaEl.appendChild(row);
+        });
+
+        const descMonto = subtotal * (state.descGlobal / 100);
+        const total = Math.max(0, subtotal - descMonto + state.envio);
+
+        subtotalEl.textContent = money(subtotal);
+        ajusteEl.textContent = (descMonto > 0 ? `-${money(descMonto)} ` : "") + (state.envio > 0 ? `+${money(state.envio)}` : (descMonto === 0 ? "$0.00" : ""));
+        totalEl.textContent = money(total);
+
+        const titulo = state.negocio.trim() ? `*报价单 - ${state.negocio.trim()}*` : "*报价单 / 订单*";
+        const meta = [
+          state.cliente.trim() ? `客户：${state.cliente.trim()}` : null,
+          state.fecha ? `日期：${state.fecha}` : null
+        ].filter(Boolean).join(" | ");
+
+        const lineasItems = state.items.length
+          ? state.items.map(it => `• ${it.cant}x ${it.nombre}（单价 ${money(it.precio)}）= ${money(it.cant * it.precio)}`)
+          : ["•（请在上方添加商品以生成报价单）"];
+
+        const resumen = [
+          `小计：${money(subtotal)}`,
+          descMonto > 0 ? `折扣（${state.descGlobal}%）：-${money(descMonto)}` : null,
+          state.envio > 0 ? `运费 / 配送费：${money(state.envio)}` : null,
+          `*应付总额：${money(total)}*`
+        ].filter(Boolean);
+
+        previewEl.textContent = [titulo, meta || null, "", ...lineasItems, "", ...resumen]
+          .filter(v => v !== null)
+          .join("\n");
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      document.getElementById("btn-agregar").addEventListener("click", () => {
+        const nombre = elItemNombre.value.trim() || "商品";
+        const cant = Math.max(1, parseInt(elItemCant.value, 10) || 1);
+        const precio = Math.max(0, parseFloat(elItemPrecio.value) || 0);
+        if (precio <= 0) { elItemPrecio.focus(); return; }
+        state.items.push({ nombre, cant, precio });
+        elItemNombre.value = "";
+        elItemCant.value = 1;
+        elItemPrecio.value = "";
+        render();
+      });
+
+      document.getElementById("btn-limpiar").addEventListener("click", () => {
+        state.items = [];
+        render();
+      });
+
+      [elNegocio, elCliente, elFecha, elDescGlobal, elEnvio].forEach(el => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        navigator.clipboard?.writeText(previewEl.textContent);
+        const toast = document.getElementById("toast");
+        toast.textContent = "已复制，可直接粘贴到 WhatsApp";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      document.getElementById("btn-imprimir").addEventListener("click", () => window.print());
+
+      render();
+    })();
+  </script>
+</body>
+</html>

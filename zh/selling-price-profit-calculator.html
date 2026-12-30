@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh" data-site-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.neutral { color: var(--blue); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>售价与利润率计算器（USD） | VolpSound</title>
+  <meta name="description" content="免费计算美元售价、实际利润率和净利润，可从目录价或成本出发。包含折扣、运费和数量。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/zh/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-ganancia.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="售价与利润率计算器（USD） | VolpSound" />
+  <meta property="og:description" content="免费计算美元售价、实际利润率和净利润，可从目录价或成本出发。包含折扣、运费和数量。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/zh/selling-price-profit-calculator.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="售价与利润率计算器（USD） | VolpSound" />
+  <meta name="twitter:description" content="免费计算美元售价、实际利润率和净利润，可从目录价或成本出发。包含折扣、运费和数量。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"售价与利润率计算器（USD）","url":"https://volpcsinfo.github.io/utilsvolpsound/zh/selling-price-profit-calculator.html","description":"免费计算美元售价、实际利润率和净利润，可从目录价或成本出发。包含折扣、运费和数量。","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"工具","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"售价与利润率计算器（USD）","item":"https://volpcsinfo.github.io/utilsvolpsound/zh/selling-price-profit-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"怎样根据成本计算售价？","acceptedAnswer":{"@type":"Answer","text":"用成本乘以（1 + 期望利润百分比），再应用折扣。例如，成本 $10、利润 30%，折扣前为 $13.00。"}},{"@type":"Question","name":"加价率和利润率有什么区别？","acceptedAnswer":{"@type":"Answer","text":"加价率是在成本之上增加的百分比；利润率是最终价格中利润所占的份额。30% 的加价约等于 23% 的利润率，所以工具会显示实际利润率。"}},{"@type":"Question","name":"可以用于带佣金的目录销售吗？","acceptedAnswer":{"@type":"Answer","text":"可以。在目录模式下，你的成本是目录价减去佣金比例，顾客支付目录价减去你给出的折扣。"}},{"@type":"Question","name":"我的数据保存在哪里？","acceptedAnswer":{"@type":"Answer","text":"仅保存在你的浏览器中（设备本地存储）。不会发送到任何服务器，但清除浏览器数据会将其删除。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="sale">
+  <div class="container">
+    <header>
+      <h1>售价与利润率计算器（USD）</h1>
+      <p>适用于店铺、小商家和目录销售。算清你收多少、付多少以及实际净利润。</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="小商家工具">
+      <a href="selling-price-profit-calculator.html" class="active">1. 定价与利润</a>
+      <a href="whatsapp-quote-generator.html">2. WhatsApp 与打印报价</a>
+      <a href="change-discount-promo-calculator.html">3. 找零与促销</a>
+      <a href="index.html">更多工具</a>
+    </nav>
+
+    <section class="card">
+      <h2>商品参数</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="m-modo">计算模式</label>
+          <select id="m-modo">
+            <option value="catalogo">按目录价/建议零售价（含利润 % 和折扣 %）</option>
+            <option value="costo">按商品成本（加上期望利润 %）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-nombre">商品名称（选填）</label>
+          <input type="text" id="m-nombre" placeholder="例：香水 / 套装 / 产品 A" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 12px;">
+        <div class="field">
+          <label id="lbl-base" for="m-base">目录价/建议零售价（$）</label>
+          <input type="number" id="m-base" step="0.01" min="0" value="30.00" />
+        </div>
+        <div class="field">
+          <label id="lbl-pct" for="m-pct">你的利润/佣金 %</label>
+          <input type="number" id="m-pct" step="0.1" min="0" max="500" value="30" />
+        </div>
+        <div class="field">
+          <label for="m-desc">给顾客的折扣 %</label>
+          <input type="number" id="m-desc" step="0.1" min="0" max="100" value="10" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="field">
+          <label for="m-extra">额外成本/运费/包装总计（$）</label>
+          <input type="number" id="m-extra" step="0.01" min="0" value="0.00" />
+        </div>
+        <div class="field">
+          <label for="m-cantidad">件数</label>
+          <input type="number" id="m-cantidad" step="1" min="1" value="1" />
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">向顾客收取总额</div>
+          <div class="value neutral" id="res-precio-final">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">总成本（你的投入）</div>
+          <div class="value warn" id="res-costo-total">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">实际净利润（<span id="res-margen-pct">0%</span>)</div>
+          <div class="value" id="res-ganancia">$0.00</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-copiar">复制 WhatsApp 摘要</button>
+        <button class="btn btn-secondary" id="btn-reset">重置数值</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound 音频"><p class="volp-cta-title">在做生意？用舒缓的背景音整理订单吧</p><p class="volp-cta-text">处理订单时，在 YouTube 和 Apple Music 上收听 VolpSound 的环境音和棕噪音，或在 Gumroad 下载音频包。先从免费 WAV 试听包开始。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=sale_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">免费 WAV 试听包</span></a><a data-volpsound-link="color" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=sale_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.color">彩色噪音 60 秒循环 WAV 包（$5）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 应用</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 网站</span></a></div></aside>
+<section class="volp-seo" aria-label="关于这些工具">
+<h2>售价与利润率计算器（USD）</h2>
+<p>算清该收多少、实际赚多少，以及每件或每批剩下多少利润。可从带佣金的目录价（建议零售价）出发，或从商品成本加期望利润出发，再添加顾客折扣、运费和数量。</p>
+<h2>使用方法</h2><ol><li>选择模式：按目录价/建议零售价（百分比为佣金）或按商品成本（百分比加在成本上）。</li><li>输入给出的折扣、运费或包装等额外成本，以及件数。</li><li>查看应收总额、总成本以及实际净利润和利润率，然后复制 WhatsApp 摘要。</li></ol>
+<p class="volp-note">成本模式下，价格 = 成本 ×（1 + 利润 %）×（1 − 折扣 %）。显示的实际利润率为利润除以收费总额，因此在成本上加 30% 利润约等于 23% 利润率。</p>
+<h2>常见问题</h2><details><summary>怎样根据成本计算售价？</summary><p>用成本乘以（1 + 期望利润百分比），再应用折扣。例如，成本 $10、利润 30%，折扣前为 $13.00。</p></details><details><summary>加价率和利润率有什么区别？</summary><p>加价率是在成本之上增加的百分比；利润率是最终价格中利润所占的份额。30% 的加价约等于 23% 的利润率，所以工具会显示实际利润率。</p></details><details><summary>可以用于带佣金的目录销售吗？</summary><p>可以。在目录模式下，你的成本是目录价减去佣金比例，顾客支付目录价减去你给出的折扣。</p></details><details><summary>我的数据保存在哪里？</summary><p>仅保存在你的浏览器中（设备本地存储）。不会发送到任何服务器，但清除浏览器数据会将其删除。</p></details>
+<h2>相关工具</h2><ul><li><a href="whatsapp-quote-generator.html">WhatsApp 报价单与形式发票生成器</a></li><li><a href="change-discount-promo-calculator.html">找零、折扣与 3x2 促销计算器</a></li><li><a href="freelance-hourly-rate-calculator.html">自由职业时薪与项目报价计算器</a></li></ul>
+</section>
+  <footer>
+      免费自助工具。计算和格式仅供参考，完全取决于你输入的数值。本工具不构成会计、财务或税务建议，也不提供个性化支持。你的数据仅保存在浏览器中。
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_ganancia_v1";
+      const elModo = document.getElementById("m-modo");
+      const elNombre = document.getElementById("m-nombre");
+      const elBase = document.getElementById("m-base");
+      const elPct = document.getElementById("m-pct");
+      const elDesc = document.getElementById("m-desc");
+      const elExtra = document.getElementById("m-extra");
+      const elCant = document.getElementById("m-cantidad");
+      const lblBase = document.getElementById("lbl-base");
+      const lblPct = document.getElementById("lbl-pct");
+
+      const resFinal = document.getElementById("res-precio-final");
+      const resCosto = document.getElementById("res-costo-total");
+      const resGanancia = document.getElementById("res-ganancia");
+      const resMargenPct = document.getElementById("res-margen-pct");
+
+      let state = { modo: "catalogo", nombre: "", base: 30, pct: 30, desc: 10, extra: 0, cant: 1 };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elModo.value = state.modo;
+      elNombre.value = state.nombre;
+      elBase.value = state.base;
+      elPct.value = state.pct;
+      elDesc.value = state.desc;
+      elExtra.value = state.extra;
+      elCant.value = state.cant;
+
+      function money(n) { return "$" + (Number.isFinite(n) ? n.toFixed(2) : "0.00"); }
+
+      function calcular() {
+        state.modo = elModo.value;
+        state.nombre = elNombre.value;
+        state.base = Math.max(0, parseFloat(elBase.value) || 0);
+        state.pct = Math.max(0, parseFloat(elPct.value) || 0);
+        state.desc = Math.min(100, Math.max(0, parseFloat(elDesc.value) || 0));
+        state.extra = Math.max(0, parseFloat(elExtra.value) || 0);
+        state.cant = Math.max(1, parseInt(elCant.value, 10) || 1);
+
+        let precioUnit = 0;
+        let costoUnit = 0;
+
+        if (state.modo === "catalogo") {
+          lblBase.textContent = "目录价/建议零售价（$）";
+          lblPct.textContent = "你的利润/佣金 %";
+          costoUnit = state.base * (1 - state.pct / 100);
+          precioUnit = state.base * (1 - state.desc / 100);
+        } else {
+          lblBase.textContent = "商品成本（$）";
+          lblPct.textContent = "期望利润 %";
+          costoUnit = state.base;
+          precioUnit = (costoUnit * (1 + state.pct / 100)) * (1 - state.desc / 100);
+        }
+
+        const totalCliente = (precioUnit * state.cant) + state.extra;
+        const costoTotal = (costoUnit * state.cant) + state.extra;
+        const ganancia = totalCliente - costoTotal;
+        const margenReal = totalCliente > 0 ? (ganancia / totalCliente) * 100 : 0;
+
+        resFinal.textContent = money(totalCliente);
+        resCosto.textContent = money(costoTotal);
+        resGanancia.textContent = money(ganancia);
+        resMargenPct.textContent = margenReal.toFixed(1) + "%";
+        resGanancia.style.color = ganancia < 0 ? "var(--danger)" : "var(--accent)";
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        return { precioUnit, totalCliente, costoTotal, ganancia };
+      }
+
+      [elModo, elNombre, elBase, elPct, elDesc, elExtra, elCant].forEach(el => {
+        el.addEventListener("input", calcular);
+        el.addEventListener("change", calcular);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const r = calcular();
+        const prod = state.nombre.trim() || "商品";
+        const texto = [
+          "*快速报价*",
+          `• ${prod} (x${state.cant})`,
+          state.desc > 0 ? `• 已用折扣：${state.desc}%` : null,
+          state.extra > 0 ? `• 额外费用 / 运费：${money(state.extra)}` : null,
+          `*应付总额：${money(r.totalCliente)}*`
+        ].filter(Boolean).join("\n");
+
+        navigator.clipboard?.writeText(texto);
+        const toast = document.getElementById("toast");
+        toast.textContent = "已复制到剪贴板";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        state = { modo: "catalogo", nombre: "", base: 30, pct: 30, desc: 10, extra: 0, cant: 1 };
+        elModo.value = state.modo;
+        elNombre.value = state.nombre;
+        elBase.value = state.base;
+        elPct.value = state.pct;
+        elDesc.value = state.desc;
+        elExtra.value = state.extra;
+        elCant.value = state.cant;
+        calcular();
+      });
+
+      calcular();
+    })();
+  </script>
+</body>
+</html>

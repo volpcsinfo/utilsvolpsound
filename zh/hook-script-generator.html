@@ -1,0 +1,401 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 4: generador-hooks-guion.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="zh" data-site-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('hookscript-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../tailwind.css" />
+  <title>Reels、TikTok、Threads 视频开头钩子与脚本生成器 | VolpSound</title>
+  <meta name="description" content="免费开头钩子与脚本结构生成器：选择短视频、长帖串、轮播图或教程，填入主题，复制可直接填写的钩子和大纲。" />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/zh/hook-script-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-hooks-guion.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/hook-script-generator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/hook-script-generator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/hook-script-generator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/hook-script-generator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/hook-script-generator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/hook-script-generator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/hook-script-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Reels、TikTok、Threads 视频开头钩子与脚本生成器 | VolpSound" />
+  <meta property="og:description" content="免费开头钩子与脚本结构生成器：选择短视频、长帖串、轮播图或教程，填入主题，复制可直接填写的钩子和大纲。" />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/zh/hook-script-generator.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Reels、TikTok、Threads 视频开头钩子与脚本生成器 | VolpSound" />
+  <meta name="twitter:description" content="免费开头钩子与脚本结构生成器：选择短视频、长帖串、轮播图或教程，填入主题，复制可直接填写的钩子和大纲。" />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"HookScript Studio：开头钩子与脚本结构生成器","url":"https://volpcsinfo.github.io/utilsvolpsound/zh/hook-script-generator.html","description":"免费开头钩子与脚本结构生成器：选择短视频、长帖串、轮播图或教程，填入主题，复制可直接填写的钩子和大纲。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"工具","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"HookScript Studio：开头钩子与脚本结构生成器","item":"https://volpcsinfo.github.io/utilsvolpsound/zh/hook-script-generator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"短视频里的“钩子”是什么？","acceptedAnswer":{"@type":"Answer","text":"钩子是视频的前一到三秒或帖子的第一行：让人继续看下去或读下去的承诺或问题。"}},{"@type":"Question","name":"生成器支持哪些格式？","acceptedAnswer":{"@type":"Answer","text":"短视频（30–60 秒）、文字长帖串、7 页轮播图和较长的教程大纲。"}},{"@type":"Question","name":"它使用 AI 吗？","acceptedAnswer":{"@type":"Answer","text":"不使用。它把经过验证的钩子句式与你的主题和受众结合，结果即时且可预期。你仍需按自己的风格修改。"}},{"@type":"Question","name":"我的数据会被上传或存储吗？","acceptedAnswer":{"@type":"Answer","text":"不会。所有处理都在浏览器中完成，你输入的内容不会发送到任何服务器。"}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="hooks" class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 flex flex-col antialiased">
+
+  <header class="border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-sm shrink-0">HS</div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">HookScript Studio</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">钩子与脚本结构生成器，复制即可填写</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-random" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🎲 随机主题</button>
+        <button id="btn-theme" type="button" aria-label="切换主题" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-6 flex flex-col gap-5">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">🎬 1. 选择格式</h2>
+            <span id="badge-format-duration" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300">30–60 秒 · 快速留人</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-format="short" class="format-btn text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/30">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">📱 短视频</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-indigo-600 text-white">Reels/TikTok</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">3 秒钩子 + 问题 + 价值 + 行动号召</p>
+            </button>
+            <button type="button" data-format="thread" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🧵 文字长帖串</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">X / Threads</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">钩子首帖 + 要点 + 总结</p>
+            </button>
+            <button type="button" data-format="carousel" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🖼️ 轮播图</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">IG / LinkedIn</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">7 页结构化内容，值得收藏</p>
+            </button>
+            <button type="button" data-format="tutorial" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🎓 教程</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">YouTube</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">成果 + 准备条件 + 步骤</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-3">🎯 2. 确定主题和目标</h2>
+          <div class="space-y-3">
+            <div>
+              <label for="input-topic" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">内容的主要主题</label>
+              <input id="input-topic" type="text" value="不降画质地更快剪视频" class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="input-audience" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">面向谁？</label>
+                <input id="input-audience" type="text" value="内容创作者" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70" />
+              </div>
+              <div>
+                <label for="select-cta" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">行动号召（CTA）</label>
+                <select id="select-cta" class="w-full px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <option value="save">收藏以便日后使用</option>
+                  <option value="comment">评论关键词</option>
+                  <option value="follow">关注获取更多技巧</option>
+                  <option value="link">前往主页链接 / 资源</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-angle="actionable" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">⚡ 可执行步骤</button>
+              <button type="button" data-angle="mistakes" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🚫 常见错误</button>
+              <button type="button" data-angle="story" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">📖 前后对比</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">🪝 3. 选择钩子（前 3 秒）</h2>
+            <button id="btn-shuffle-hooks" type="button" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">↻ 换一批</button>
+          </div>
+          <div id="hooks-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-6 flex flex-col gap-5 lg:sticky lg:top-20">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">📝 可直接填写的基础结构</h2>
+              <p id="script-metrics" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">0 词 · 约 0 秒</p>
+            </div>
+            <button id="btn-regenerate" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">↻ 重置</button>
+          </div>
+          <div class="p-4 sm:p-5">
+            <textarea id="script-output" rows="15" class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 text-xs sm:text-[13.5px] leading-relaxed"></textarea>
+            <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <button id="btn-copy-clean" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">✂️ 复制纯文本</button>
+              <button id="btn-copy-script" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600">📋 复制完整结构</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/40 to-violet-50/60 dark:from-slate-900 dark:via-indigo-950/25 dark:to-violet-950/30 p-4 sm:p-5 shadow-xs">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="eco.title">🎧 VolpSound 生态与 Android 应用</span>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">在写脚本或剪视频？</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300" data-i18n="eco.desc">探索声音场景，在 Apple Music 收听，在 YouTube 订阅，或在 Android 上获取 VolpSound: Acoustic Notch。</p>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700" data-i18n="eco.web">VolpSound 网站</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.android">Android 应用</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.gumroad">Gumroad 商店</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <aside class="volp-cta-box" aria-label="VolpSound 音频"><p class="volp-cta-title">在做内容？伴着舒缓背景音剪辑和写作</p><p class="volp-cta-text">长时间剪辑时，试试 VolpSound 在 YouTube 和 Apple Music 上的棕噪音和环境声景，或在 Gumroad 获取音频包。先从免费 WAV 试听包开始。</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=hooks_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">免费 WAV 试听包</span></a><a data-volpsound-link="loops" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=hooks_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.loops">无缝环境音循环 WAV 包（$5）</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android 应用</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound 网站</span></a></div></aside>
+<section class="volp-seo" aria-label="关于这些工具">
+<h2>HookScript Studio：开头钩子与脚本结构生成器</h2>
+<p>不知道视频或帖子怎么开头？选择格式（短视频、文字长帖串、轮播图或教程），输入主题和受众，即可获得钩子创意和一键复制的可填写脚本大纲。</p>
+<h2>使用方法</h2><ol><li>选择格式：短视频（Reels/TikTok/Shorts）、长帖串、轮播图或教程。</li><li>输入主题和受众，选择钩子角度（可执行步骤、常见错误或前后对比）和行动号召。</li><li>选择一个钩子，编辑大纲，可带或不带标题行复制。</li></ol>
+<p class="volp-note">钩子是基于你主题的填空模板，并非 AI 生成文本，因此即时出结果，页面加载后离线也能用。</p>
+<h2>常见问题</h2><details><summary>短视频里的“钩子”是什么？</summary><p>钩子是视频的前一到三秒或帖子的第一行：让人继续看下去或读下去的承诺或问题。</p></details><details><summary>生成器支持哪些格式？</summary><p>短视频（30–60 秒）、文字长帖串、7 页轮播图和较长的教程大纲。</p></details><details><summary>它使用 AI 吗？</summary><p>不使用。它把经过验证的钩子句式与你的主题和受众结合，结果即时且可预期。你仍需按自己的风格修改。</p></details><details><summary>我的数据会被上传或存储吗？</summary><p>不会。所有处理都在浏览器中完成，你输入的内容不会发送到任何服务器。</p></details>
+<h2>相关工具</h2><ul><li><a href="cover-thumbnail-maker.html">封面、缩略图与轮播图制作工具（PNG）</a></li><li><a href="social-media-character-counter.html">社交媒体字数统计与文本格式化工具</a></li><li><a href="focus-timer.html">专注与休息间隔计时器</a></li></ul>
+</section>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-6 bg-white/50 dark:bg-slate-900/40 text-center text-xs">
+    <p><span data-i18n="footer.createdBy">免费工具，出品方：</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">VolpSound</a></p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const FORMAT_META = {
+        short: "30–60 秒 · 快速留人（Reels / TikTok / Shorts）",
+        thread: "5–7 条帖子 · 轻松阅读（X / Threads）",
+        carousel: "7 页 · 高收藏（Instagram / LinkedIn）",
+        tutorial: "3–8 分钟 · 清晰分步（YouTube / 长视频）"
+      };
+      const CTA_TEXTS = {
+        save: "先收藏，需要用的时候随手就能找到。",
+        comment: "评论“[关键词]”，我把完整模板发给你。",
+        follow: "关注我，获取更多关于 [TOPIC] 的实用方法，不说废话。",
+        link: "完整工具在我主页的链接里。"
+      };
+      const HOOK_TEMPLATES = {
+        actionable: [
+          { tag: "直击好奇心", text: "想要{topic}，最快的方法（无需昂贵工具）：" },
+          { tag: "明确承诺", text: "{audience}如何用 3 个简单步骤{topic}：" },
+          { tag: "实用秘诀", text: "没人告诉你怎样{topic}的这个诀窍，但它能让你今天就见效：" },
+          { tag: "验证过的捷径", text: "如果要我从零开始{topic}，我一定会这么做：" },
+          { tag: "瞬间对比", text: "别再为了{topic}白白浪费几个小时，改用这套 3 分钟方法：" }
+        ],
+        mistakes: [
+          { tag: "错误警示", text: "当你想{topic}时，有 3 个隐形错误正在毁掉你的成果：" },
+          { tag: "误区与真相", text: "如果你一直这样去{topic}，你正在不知不觉中拖慢自己的成长：" },
+          { tag: "快速诊断", text: "想{topic}却总卡住？你很可能正在犯第 2 个错误：" },
+          { tag: "直接解决", text: "大家在{topic}时都搞错了什么（以及如何 5 分钟内纠正）：" },
+          { tag: "扎心真相", text: "{audience}没能{topic}的真正原因：" }
+        ],
+        story: [
+          { tag: "蜕变", text: "从苦于{topic}到完全掌握，我只做了一个简单改变：" },
+          { tag: "之前 vs 之后", text: "半年前我是这样{topic}的，对比现在只花一半时间的做法：" },
+          { tag: "经验教训", text: "真希望在我开始尝试{topic}之前就有人教我这一点：" },
+          { tag: "真实案例", text: "为了{topic}，我测试了 5 种方法，只有这一种有效：" },
+          { tag: "转折点", text: "让我在{topic}时成果倍增的小调整：" }
+        ]
+      };
+      const RANDOM_TOPICS = [
+        { topic: "不降画质地更快剪视频", audience: "内容创作者" },
+        { topic: "连续 2 小时保持深度专注", audience: "创业者和创意工作者" },
+        { topic: "写出前 3 秒就抓住观众的脚本", audience: "Reels 和 TikTok 创作者" },
+        { topic: "改善在家录制视频的音质", audience: "YouTuber 和播客主" }
+      ];
+      const state = {
+        format: 'short',
+        angle: 'actionable',
+        topic: "不降画质地更快剪视频",
+        audience: "内容创作者",
+        cta: 'save',
+        selectedHookIdx: 0,
+        hookOffset: 0
+      };
+      const badgeFormatDuration = document.getElementById('badge-format-duration');
+      const inputTopic = document.getElementById('input-topic');
+      const inputAudience = document.getElementById('input-audience');
+      const selectCta = document.getElementById('select-cta');
+      const hooksList = document.getElementById('hooks-list');
+      const scriptOutput = document.getElementById('script-output');
+      const scriptMetrics = document.getElementById('script-metrics');
+
+      function getResolvedHooks() {
+        const topicClean = state.topic.trim() || "你的主要主题";
+        const audienceClean = state.audience.trim() || 'creators';
+        const pool = HOOK_TEMPLATES[state.angle] || HOOK_TEMPLATES.actionable;
+        const rotated = [];
+        for (let i = 0; i < pool.length; i++) {
+          const item = pool[(i + state.hookOffset) % pool.length];
+          rotated.push({
+            tag: item.tag,
+            text: item.text.replace(/\{topic\}/g, topicClean).replace(/\{audience\}/g, audienceClean)
+          });
+        }
+        return rotated;
+      }
+
+      function buildStructureText() {
+        const hooks = getResolvedHooks();
+        const chosenHook = (hooks[state.selectedHookIdx] || hooks[0]).text;
+        const topicClean = state.topic.trim() || "[你的主题]";
+        const audienceClean = state.audience.trim() || 'creators';
+        const ctaLine = (CTA_TEXTS[state.cta] || CTA_TEXTS.save).replace('[TOPIC]', topicClean);
+
+        if (state.format === 'short') {
+          return `=== 🎬 短视频脚本（30-60 秒） ===
+
+🪝 [0:00 - 0:03] 钩子：
+"${chosenHook}"
+
+⚡ [0:03 - 0:10] 问题：
+大多数${audienceClean}卡在这里，是因为[常见错误]。
+
+💡 [0:10 - 0:40] 3 个关键：
+• 第 1 步：[行动 #1]
+• 第 2 步：[行动 #2]
+• 第 3 步：[行动 #3]
+
+🎯 [0:40 - 0:50] 行动号召：
+${ctaLine}`;
+        }
+        if (state.format === 'thread') {
+          return `=== 🧵 文字长帖串 ===
+
+1/4 [钩子]
+${chosenHook}
+
+2/4 [正文]
+• [要点 1]
+• [要点 2]
+• [要点 3]
+
+3/4 [示例]
+[关于${topicClean}的实际案例]
+
+4/4 [行动号召]
+${ctaLine}`;
+        }
+        if (state.format === 'carousel') {
+          return `=== 🖼️ 轮播图（7 页） ===
+
+第 1 页：${chosenHook}
+第 2 页：[问题]
+第 3 页：[关键 1]
+第 4 页：[关键 2]
+第 5 页：[关键 3]
+第 6 页：[清单]
+第 7 页：${ctaLine}`;
+        }
+        return `=== 🎓 教程 ===
+
+1. 钩子：
+"${chosenHook}"
+
+2. 步骤：
+• 第 1 步：[准备]
+• 第 2 步：[执行]
+• 第 3 步：[优化]
+
+3. 结尾：
+${ctaLine}`;
+      }
+
+      function renderHooksList() {
+        const hooks = getResolvedHooks();
+        hooksList.innerHTML = hooks.map((h, idx) => {
+          const active = idx === state.selectedHookIdx;
+          return '<button type="button" data-hook-idx="' + idx + '" class="w-full text-left p-3 rounded-xl border ' +
+            (active ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/35' : 'border-slate-200 dark:border-slate-800') + '">' +
+            '<span class="text-[10px] font-bold uppercase text-indigo-600 dark:text-indigo-400">' + h.tag + '</span>' +
+            '<p class="text-xs sm:text-[13px] font-medium mt-0.5">"' + h.text + '"</p></button>';
+        }).join('');
+      }
+
+      function updateScriptMetrics() {
+        const text = scriptOutput.value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const seconds = Math.round((words / 150) * 60);
+        scriptMetrics.textContent = `${words} 词 · 阅读约 ${seconds} 秒`;
+      }
+
+      function refreshAll() {
+        badgeFormatDuration.textContent = FORMAT_META[state.format] || '';
+        renderHooksList();
+        scriptOutput.value = buildStructureText();
+        updateScriptMetrics();
+      }
+
+      document.querySelectorAll('.format-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.format = btn.getAttribute('data-format');
+        refreshAll();
+      }));
+      document.querySelectorAll('.angle-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.angle = btn.getAttribute('data-angle');
+        state.selectedHookIdx = 0;
+        refreshAll();
+      }));
+      hooksList.addEventListener('click', e => {
+        const item = e.target.closest('[data-hook-idx]');
+        if (!item) return;
+        state.selectedHookIdx = Number(item.getAttribute('data-hook-idx'));
+        refreshAll();
+      });
+      document.getElementById('btn-shuffle-hooks').addEventListener('click', () => {
+        state.hookOffset = (state.hookOffset + 1) % 5;
+        refreshAll();
+      });
+      inputTopic.addEventListener('input', () => { state.topic = inputTopic.value; refreshAll(); });
+      inputAudience.addEventListener('input', () => { state.audience = inputAudience.value; refreshAll(); });
+      selectCta.addEventListener('change', () => { state.cta = selectCta.value; refreshAll(); });
+      document.getElementById('btn-regenerate').addEventListener('click', refreshAll);
+
+      let randomIdx = 0;
+      document.getElementById('btn-random').addEventListener('click', () => {
+        randomIdx = (randomIdx + 1) % RANDOM_TOPICS.length;
+        state.topic = RANDOM_TOPICS[randomIdx].topic;
+        state.audience = RANDOM_TOPICS[randomIdx].audience;
+        inputTopic.value = state.topic;
+        inputAudience.value = state.audience;
+        refreshAll();
+      });
+
+      document.getElementById('btn-copy-script').addEventListener('click', () => navigator.clipboard.writeText(scriptOutput.value));
+      document.getElementById('btn-copy-clean').addEventListener('click', () => {
+        const clean = scriptOutput.value.split('\n').filter(l => !l.trim().startsWith('===')).join('\n').trim();
+        navigator.clipboard.writeText(clean);
+      });
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('hookscript-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>
