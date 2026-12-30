@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="de" data-site-lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding: 10px 0; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .nav-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .nav-tools a {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .nav-tools a.active, .nav-tools a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 620px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    .stat-box .value.neutral { color: var(--blue); }
+    .stat-box .value.warn { color: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); background: #1e293b; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .toast { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+    .ecosystem {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .ecosystem h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .ecosystem p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .eco-links a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .eco-links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+  </style>
+  <style>body{padding-top:0}#volp-suite-bar{margin:0 -16px 14px}</style>
+  <title>Verkaufspreis- &amp; Gewinnmargenrechner (USD) | VolpSound</title>
+  <meta name="description" content="Kostenloser Rechner für Verkaufspreis, echte Marge und Nettogewinn in Dollar, ab Katalogpreis oder Kosten. Mit Rabatt, Versand und Stückzahl." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/de/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/calculadora-ganancia.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/selling-price-profit-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/selling-price-profit-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Verkaufspreis- &amp; Gewinnmargenrechner (USD) | VolpSound" />
+  <meta property="og:description" content="Kostenloser Rechner für Verkaufspreis, echte Marge und Nettogewinn in Dollar, ab Katalogpreis oder Kosten. Mit Rabatt, Versand und Stückzahl." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/de/selling-price-profit-calculator.html" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Verkaufspreis- &amp; Gewinnmargenrechner (USD) | VolpSound" />
+  <meta name="twitter:description" content="Kostenloser Rechner für Verkaufspreis, echte Marge und Nettogewinn in Dollar, ab Katalogpreis oder Kosten. Mit Rabatt, Versand und Stückzahl." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Rechner für Verkaufspreis & Gewinnmarge (USD)","url":"https://volpcsinfo.github.io/utilsvolpsound/de/selling-price-profit-calculator.html","description":"Kostenloser Rechner für Verkaufspreis, echte Marge und Nettogewinn in Dollar, ab Katalogpreis oder Kosten. Mit Rabatt, Versand und Stückzahl.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"Rechner für Verkaufspreis & Gewinnmarge (USD)","item":"https://volpcsinfo.github.io/utilsvolpsound/de/selling-price-profit-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie berechne ich den Verkaufspreis aus den Kosten?","acceptedAnswer":{"@type":"Answer","text":"Multipliziere die Kosten mit eins plus dem gewünschten Gewinnprozentsatz und wende dann einen etwaigen Rabatt an. Beispiel: 10 $ Kosten mit 30 % Gewinn ergeben 13,00 $ vor Rabatten."}},{"@type":"Question","name":"Was ist der Unterschied zwischen Aufschlag und Marge?","acceptedAnswer":{"@type":"Answer","text":"Der Aufschlag ist der Prozentsatz, der auf die Kosten kommt. Die Marge ist der Gewinnanteil am Endpreis. 30 % Aufschlag entsprechen etwa 23 % Marge, deshalb zeigt das Tool die echte Marge."}},{"@type":"Question","name":"Kann ich es für Katalogverkauf mit Provision nutzen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Im Katalogmodus sind deine Kosten der Katalogpreis abzüglich deiner Provision, und der Kunde zahlt den Katalogpreis abzüglich deines Rabatts."}},{"@type":"Question","name":"Wo werden meine Daten gespeichert?","acceptedAnswer":{"@type":"Answer","text":"Nur in deinem Browser (lokaler Speicher auf deinem Gerät). Nichts wird an einen Server gesendet, aber wenn du die Browserdaten löschst, sind sie weg."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="sale">
+  <div class="container">
+    <header>
+      <h1>Rechner für Verkaufspreis &amp; Gewinnmarge (USD)</h1>
+      <p>Für Läden, kleine Unternehmen und Katalogverkauf. Ermittle, was du verlangst, was du zahlst und deinen echten Nettogewinn.</p>
+    </header>
+
+    <nav class="nav-tools" aria-label="Tools für kleine Unternehmen">
+      <a href="selling-price-profit-calculator.html" class="active">1. Preis &amp; Gewinn</a>
+      <a href="whatsapp-quote-generator.html">2. WhatsApp- &amp; Druck-Angebot</a>
+      <a href="change-discount-promo-calculator.html">3. Wechselgeld &amp; Aktionen</a>
+      <a href="index.html">Weitere Tools</a>
+    </nav>
+
+    <section class="card">
+      <h2>Produktparameter</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="m-modo">Berechnungsmodus</label>
+          <select id="m-modo">
+            <option value="catalogo">Ab Katalogpreis / UVP (mit % Gewinn und % Rabatt)</option>
+            <option value="costo">Ab Produktkosten (plus gewünschtem % Gewinn)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-nombre">Produktname (optional)</label>
+          <input type="text" id="m-nombre" placeholder="Z. B. Parfüm / Set / Produkt A" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 12px;">
+        <div class="field">
+          <label id="lbl-base" for="m-base">Katalogpreis / UVP ($)</label>
+          <input type="number" id="m-base" step="0.01" min="0" value="30.00" />
+        </div>
+        <div class="field">
+          <label id="lbl-pct" for="m-pct">Dein Gewinn / deine Provision in %</label>
+          <input type="number" id="m-pct" step="0.1" min="0" max="500" value="30" />
+        </div>
+        <div class="field">
+          <label for="m-desc">% Rabatt für den Kunden</label>
+          <input type="number" id="m-desc" step="0.1" min="0" max="100" value="10" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="field">
+          <label for="m-extra">Zusatzkosten gesamt / Versand / Verpackung ($)</label>
+          <input type="number" id="m-extra" step="0.01" min="0" value="0.00" />
+        </div>
+        <div class="field">
+          <label for="m-cantidad">Stückzahl</label>
+          <input type="number" id="m-cantidad" step="1" min="1" value="1" />
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="label">Vom Kunden zu zahlen</div>
+          <div class="value neutral" id="res-precio-final">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Gesamtkosten (deine Investition)</div>
+          <div class="value warn" id="res-costo-total">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Echter Nettogewinn (<span id="res-margen-pct">0%</span>)</div>
+          <div class="value" id="res-ganancia">$0.00</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-copiar">Übersicht für WhatsApp kopieren</button>
+        <button class="btn btn-secondary" id="btn-reset">Werte zurücksetzen</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </section>
+
+    <aside class="volp-cta-box" aria-label="VolpSound-Audio"><p class="volp-cta-title">Du führst ein Geschäft? Organisiere deine Verkäufe mit ruhiger Klangkulisse</p><p class="volp-cta-text">Höre Ambient-Klänge und Brown Noise von VolpSound auf YouTube und Apple Music, während du deine Bestellungen verwaltest, oder lade Audiopakete bei Gumroad herunter. Starte mit dem kostenlosen WAV-Probepaket.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=sale_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">Kostenloses WAV-Probepaket</span></a><a data-volpsound-link="color" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=sale_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.color">WAV-Paket Farbrauschen, 60-s-Loops (5 $)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Android-App</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound Web</span></a></div></aside>
+<section class="volp-seo" aria-label="Über diese Tools">
+<h2>Rechner für Verkaufspreis &amp; Gewinnmarge (USD)</h2>
+<p>Ermittle, was du verlangen solltest, was du wirklich verdienst und wie viel Gewinn pro Stück oder Charge bleibt. Starte mit einem Katalogpreis (UVP) und deiner Provision oder mit deinen Produktkosten plus Wunschgewinn und ergänze Kundenrabatt, Versand und Stückzahl.</p>
+<h2>So funktioniert’s</h2><ol><li>Wähle den Modus: ab Katalogpreis / UVP (dein % ist eine Provision) oder ab Produktkosten (dein % kommt auf die Kosten).</li><li>Gib deinen Rabatt, etwaige Zusatzkosten wie Versand oder Verpackung und die Stückzahl ein.</li><li>Lies den zu kassierenden Betrag, deine Gesamtkosten und den echten Nettogewinn samt Marge ab und kopiere die Übersicht für WhatsApp.</li></ol>
+<p class="volp-note">Im Kostenmodus gilt: Preis = Kosten × (1 + Gewinn %) × (1 − Rabatt %). Die angezeigte echte Marge ist Gewinn geteilt durch den kassierten Betrag, 30 % Aufschlag auf die Kosten sind also etwa 23 % Marge.</p>
+<h2>Häufige Fragen</h2><details><summary>Wie berechne ich den Verkaufspreis aus den Kosten?</summary><p>Multipliziere die Kosten mit eins plus dem gewünschten Gewinnprozentsatz und wende dann einen etwaigen Rabatt an. Beispiel: 10 $ Kosten mit 30 % Gewinn ergeben 13,00 $ vor Rabatten.</p></details><details><summary>Was ist der Unterschied zwischen Aufschlag und Marge?</summary><p>Der Aufschlag ist der Prozentsatz, der auf die Kosten kommt. Die Marge ist der Gewinnanteil am Endpreis. 30 % Aufschlag entsprechen etwa 23 % Marge, deshalb zeigt das Tool die echte Marge.</p></details><details><summary>Kann ich es für Katalogverkauf mit Provision nutzen?</summary><p>Ja. Im Katalogmodus sind deine Kosten der Katalogpreis abzüglich deiner Provision, und der Kunde zahlt den Katalogpreis abzüglich deines Rabatts.</p></details><details><summary>Wo werden meine Daten gespeichert?</summary><p>Nur in deinem Browser (lokaler Speicher auf deinem Gerät). Nichts wird an einen Server gesendet, aber wenn du die Browserdaten löschst, sind sie weg.</p></details>
+<h2>Ähnliche Tools</h2><ul><li><a href="whatsapp-quote-generator.html">WhatsApp-Angebots- &amp; Proforma-Generator</a></li><li><a href="change-discount-promo-calculator.html">Wechselgeld-, Rabatt- &amp; 3x2-Aktionsrechner</a></li><li><a href="freelance-hourly-rate-calculator.html">Stundensatz- &amp; Projektpreisrechner für Freelancer</a></li></ul>
+</section>
+  <footer>
+      Kostenloses Self-Service-Tool. Berechnungen und Formate dienen nur zur Orientierung und hängen vollständig von deinen Eingaben ab. Dies ist keine Buchhaltungs-, Finanz- oder Steuerberatung und umfasst keine persönliche Betreuung. Deine Daten werden nur in deinem Browser gespeichert.
+    </footer>
+  </div>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const KEY = "ec_ganancia_v1";
+      const elModo = document.getElementById("m-modo");
+      const elNombre = document.getElementById("m-nombre");
+      const elBase = document.getElementById("m-base");
+      const elPct = document.getElementById("m-pct");
+      const elDesc = document.getElementById("m-desc");
+      const elExtra = document.getElementById("m-extra");
+      const elCant = document.getElementById("m-cantidad");
+      const lblBase = document.getElementById("lbl-base");
+      const lblPct = document.getElementById("lbl-pct");
+
+      const resFinal = document.getElementById("res-precio-final");
+      const resCosto = document.getElementById("res-costo-total");
+      const resGanancia = document.getElementById("res-ganancia");
+      const resMargenPct = document.getElementById("res-margen-pct");
+
+      let state = { modo: "catalogo", nombre: "", base: 30, pct: 30, desc: 10, extra: 0, cant: 1 };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      elModo.value = state.modo;
+      elNombre.value = state.nombre;
+      elBase.value = state.base;
+      elPct.value = state.pct;
+      elDesc.value = state.desc;
+      elExtra.value = state.extra;
+      elCant.value = state.cant;
+
+      function money(n) { return "$" + (Number.isFinite(n) ? n.toFixed(2) : "0.00"); }
+
+      function calcular() {
+        state.modo = elModo.value;
+        state.nombre = elNombre.value;
+        state.base = Math.max(0, parseFloat(elBase.value) || 0);
+        state.pct = Math.max(0, parseFloat(elPct.value) || 0);
+        state.desc = Math.min(100, Math.max(0, parseFloat(elDesc.value) || 0));
+        state.extra = Math.max(0, parseFloat(elExtra.value) || 0);
+        state.cant = Math.max(1, parseInt(elCant.value, 10) || 1);
+
+        let precioUnit = 0;
+        let costoUnit = 0;
+
+        if (state.modo === "catalogo") {
+          lblBase.textContent = "Katalogpreis / UVP ($)";
+          lblPct.textContent = "Dein Gewinn / deine Provision in %";
+          costoUnit = state.base * (1 - state.pct / 100);
+          precioUnit = state.base * (1 - state.desc / 100);
+        } else {
+          lblBase.textContent = "Produktkosten ($)";
+          lblPct.textContent = "Gewünschter Gewinn in %";
+          costoUnit = state.base;
+          precioUnit = (costoUnit * (1 + state.pct / 100)) * (1 - state.desc / 100);
+        }
+
+        const totalCliente = (precioUnit * state.cant) + state.extra;
+        const costoTotal = (costoUnit * state.cant) + state.extra;
+        const ganancia = totalCliente - costoTotal;
+        const margenReal = totalCliente > 0 ? (ganancia / totalCliente) * 100 : 0;
+
+        resFinal.textContent = money(totalCliente);
+        resCosto.textContent = money(costoTotal);
+        resGanancia.textContent = money(ganancia);
+        resMargenPct.textContent = margenReal.toFixed(1) + "%";
+        resGanancia.style.color = ganancia < 0 ? "var(--danger)" : "var(--accent)";
+
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        return { precioUnit, totalCliente, costoTotal, ganancia };
+      }
+
+      [elModo, elNombre, elBase, elPct, elDesc, elExtra, elCant].forEach(el => {
+        el.addEventListener("input", calcular);
+        el.addEventListener("change", calcular);
+      });
+
+      document.getElementById("btn-copiar").addEventListener("click", () => {
+        const r = calcular();
+        const prod = state.nombre.trim() || "Produkt";
+        const texto = [
+          "*Schnellangebot*",
+          `• ${prod} (x${state.cant})`,
+          state.desc > 0 ? `• Gewährter Rabatt: ${state.desc}%` : null,
+          state.extra > 0 ? `• Extra / Versand: ${money(state.extra)}` : null,
+          `*Zu zahlen: ${money(r.totalCliente)}*`
+        ].filter(Boolean).join("\n");
+
+        navigator.clipboard?.writeText(texto);
+        const toast = document.getElementById("toast");
+        toast.textContent = "In die Zwischenablage kopiert";
+        setTimeout(() => toast.textContent = "", 2200);
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        state = { modo: "catalogo", nombre: "", base: 30, pct: 30, desc: 10, extra: 0, cant: 1 };
+        elModo.value = state.modo;
+        elNombre.value = state.nombre;
+        elBase.value = state.base;
+        elPct.value = state.pct;
+        elDesc.value = state.desc;
+        elExtra.value = state.extra;
+        elCant.value = state.cant;
+        calcular();
+      });
+
+      calcular();
+    })();
+  </script>
+</body>
+</html>

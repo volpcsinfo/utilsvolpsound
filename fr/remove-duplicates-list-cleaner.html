@@ -1,0 +1,156 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 11: limpiador-listas-csv.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="fr" data-site-lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <style>
+    :root { --bg: #0f1115; --surface: #181b22; --surface-2: #1f2430; --border: #2b3140; --text: #f1f5f9; --text-muted: #94a3b8; --accent: #6366f1; --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.85rem 1.25rem; width: 100%; flex: 1; }
+    header { text-align: center; margin-bottom: 2rem; }
+    .badge { display: inline-block; background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.32); padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.65rem; }
+    h1 { font-size: clamp(1.65rem, 3.8vw, 2.3rem); font-weight: 800; margin-bottom: 0.45rem; }
+    header p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem; }
+    textarea { width: 100%; min-height: 280px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; color: var(--text); padding: 0.9rem; font-family: ui-monospace, monospace; margin-bottom: 0.85rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { border: none; border-radius: 10px; padding: 0.7rem 0.95rem; font-size: 0.86rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; }
+    .btn.sec { background: var(--surface-2); border: 1px solid var(--border); }
+    .volp-card { margin-top: 1.25rem; background: var(--volp-gradient); border: 1px solid rgba(129, 140, 248, 0.32); border-radius: 14px; padding: 1.25rem; }
+    .volp-card h2 { font-size: 1.02rem; color: #fff; margin: 0.3rem 0; }
+    .volp-card p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.9rem; }
+    .volp-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .volp-btn { text-decoration: none; padding: 0.48rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .volp-btn.primary { background: #fff; color: #1e1b4b; }
+    footer { border-top: 1px solid var(--border); padding: 1.85rem 1.25rem; text-align: center; margin-top: 2.5rem; background: #0b0d10; font-size: 0.85rem; }
+    footer a { color: #818cf8; text-decoration: none; }
+  </style>
+  <title>Supprimer les doublons d’une liste en ligne &amp; nettoyer des lignes CSV | VolpSound</title>
+  <meta name="description" content="Nettoyeur de listes gratuit : supprimez doublons et lignes vides, rognez les espaces, triez de A à Z, exportez en TXT ou CSV. 100 % dans le navigateur." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/fr/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/limpiador-listas-csv.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/remove-duplicates-list-cleaner.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/remove-duplicates-list-cleaner.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="Supprimer les doublons d’une liste en ligne &amp; nettoyer des lignes CSV | VolpSound" />
+  <meta property="og:description" content="Nettoyeur de listes gratuit : supprimez doublons et lignes vides, rognez les espaces, triez de A à Z, exportez en TXT ou CSV. 100 % dans le navigateur." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/fr/remove-duplicates-list-cleaner.html" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Supprimer les doublons d’une liste en ligne &amp; nettoyer des lignes CSV | VolpSound" />
+  <meta name="twitter:description" content="Nettoyeur de listes gratuit : supprimez doublons et lignes vides, rognez les espaces, triez de A à Z, exportez en TXT ou CSV. 100 % dans le navigateur." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Supprimer les doublons d’une liste et nettoyer des lignes CSV","url":"https://volpcsinfo.github.io/utilsvolpsound/fr/remove-duplicates-list-cleaner.html","description":"Nettoyeur de listes gratuit : supprimez doublons et lignes vides, rognez les espaces, triez de A à Z, exportez en TXT ou CSV. 100 % dans le navigateur.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"fr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Outils","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"Supprimer les doublons d’une liste et nettoyer des lignes CSV","item":"https://volpcsinfo.github.io/utilsvolpsound/fr/remove-duplicates-list-cleaner.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment supprimer les doublons d’une liste en ligne ?","acceptedAnswer":{"@type":"Answer","text":"Collez la liste avec un élément par ligne et cliquez sur Nettoyer. Les lignes répétées sont supprimées et la première occurrence conservée."}},{"@type":"Question","name":"La casse est-elle prise en compte pour les doublons ?","acceptedAnswer":{"@type":"Answer","text":"Non. « Name@Mail.com » et « name@mail.com » sont considérés comme la même ligne."}},{"@type":"Question","name":"Ma liste est-elle envoyée quelque part ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le nettoyage se fait dans votre navigateur, ce qui convient aux listes privées comme des adresses e-mail."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="csv">
+
+  <div class="container">
+    <header>
+      <span class="badge">🔒 100 % privé • Vos données ne quittent jamais votre navigateur</span>
+      <h1>Supprimer les doublons d’une liste et nettoyer des lignes CSV</h1>
+      <p>Collez des e-mails, codes, noms ou lignes CSV ; supprimez les doublons et les lignes vides, triez par ordre alphabétique et exportez en <strong>.TXT</strong> ou <strong>.CSV</strong>.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <textarea id="inputArea" placeholder="Collez votre liste ou CSV ici..."></textarea>
+        <div class="actions">
+          <button type="button" class="btn" id="cleanBtn">✨ Supprimer doublons et vides</button>
+          <button type="button" class="btn sec" id="sortBtn">↕ Trier A–Z</button>
+        </div>
+      </section>
+
+      <div>
+        <section class="card">
+          <textarea id="outputArea" readonly placeholder="Résultat nettoyé..."></textarea>
+          <div class="actions">
+            <button type="button" class="btn" id="copyBtn">📋 Copier le résultat</button>
+            <button type="button" class="btn sec" id="dlTxtBtn">⬇ .TXT</button>
+            <button type="button" class="btn sec" id="dlCsvBtn">⬇ .CSV</button>
+          </div>
+        </section>
+
+        <aside class="volp-card">
+          <span style="font-size: 0.72rem; text-transform: uppercase; color: #a5b4fc; font-weight: 700;" data-i18n="eco.title">🎧 Écosystème VolpSound et application Android</span>
+          <h2>Vous filtrez des données ou travaillez sur vos projets ?</h2>
+          <p data-i18n="eco.desc">Explorez des ambiances sonores, écoutez sur Apple Music, abonnez-vous sur YouTube ou installez VolpSound: Acoustic Notch sur Android.</p>
+          <div class="volp-links">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">VolpSound Web</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">Application Android</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">Boutique Gumroad</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="Audio VolpSound"><p class="volp-cta-title">Des heures de données et de code ? Restez concentré avec un fond sonore</p><p class="volp-cta-text">Essayez le bruit brun et les ambiances de concentration VolpSound sur YouTube et Apple Music, ou téléchargez des packs audio sur Gumroad. Commencez par le pack d’échantillons WAV gratuit.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=csv_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">Pack d’échantillons WAV gratuit</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=csv_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">Pack WAV ambiance et pluie, 1 h et 3 h (9 $)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">Application Android</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">VolpSound Web</span></a></div></aside>
+<section class="volp-seo" aria-label="À propos de ces outils">
+<h2>Supprimer les doublons d’une liste &amp; nettoyer des lignes CSV</h2>
+<p>Collez une liste d’e-mails, de codes, de noms ou de lignes CSV et nettoyez-la en un clic : doublons supprimés, espaces rognés, lignes vides retirées et, si vous le souhaitez, tri de A à Z. Puis copiez-la ou exportez-la en TXT ou CSV.</p>
+<h2>Comment ça marche</h2><ol><li>Collez votre liste, un élément ou une ligne par ligne.</li><li>Cliquez sur Supprimer doublons et vides, ou sur Trier A–Z.</li><li>Copiez le résultat ou téléchargez-le en fichier .TXT ou .CSV.</li></ol>
+<p class="volp-note">Les doublons sont détectés sur les lignes entières, sans tenir compte de la casse ; chaque ligne est un élément, les colonnes CSV ne sont donc pas séparées.</p>
+<h2>Questions fréquentes</h2><details><summary>Comment supprimer les doublons d’une liste en ligne ?</summary><p>Collez la liste avec un élément par ligne et cliquez sur Nettoyer. Les lignes répétées sont supprimées et la première occurrence conservée.</p></details><details><summary>La casse est-elle prise en compte pour les doublons ?</summary><p>Non. « Name@Mail.com » et « name@mail.com » sont considérés comme la même ligne.</p></details><details><summary>Ma liste est-elle envoyée quelque part ?</summary><p>Non. Le nettoyage se fait dans votre navigateur, ce qui convient aux listes privées comme des adresses e-mail.</p></details>
+<h2>Outils associés</h2><ul><li><a href="json-formatter-utm-builder.html">Formateur JSON &amp; créateur de liens UTM</a></li><li><a href="social-media-character-counter.html">Compteur de caractères &amp; mise en forme pour réseaux sociaux</a></li><li><a href="quote-receipt-generator.html">Générateur de devis &amp; reçus (enregistrer en PDF)</a></li></ul>
+</section>
+  <footer>
+    <span data-i18n="footer.createdBy">Un outil gratuit créé par</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    const inp = document.getElementById('inputArea');
+    const out = document.getElementById('outputArea');
+    function runClean(sortAsc) {
+      let lines = inp.value.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+      const seen = new Set();
+      lines = lines.filter(l => {
+        const k = l.toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k); return true;
+      });
+      if (sortAsc) lines.sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base', numeric: true }));
+      out.value = lines.join('\n');
+    }
+    function downloadFile(name, mime) {
+      if (!out.value) return;
+      const blob = new Blob(['\uFEFF' + out.value], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; a.click();
+      URL.revokeObjectURL(url);
+    }
+    inp.addEventListener('input', () => runClean(false));
+    document.getElementById('cleanBtn').addEventListener('click', () => runClean(false));
+    document.getElementById('sortBtn').addEventListener('click', () => runClean(true));
+    document.getElementById('copyBtn').addEventListener('click', () => navigator.clipboard.writeText(out.value));
+    document.getElementById('dlTxtBtn').addEventListener('click', () => downloadFile('clean-list-volpsound.txt', 'text/plain;charset=utf-8'));
+    document.getElementById('dlCsvBtn').addEventListener('click', () => downloadFile('clean-data-volpsound.csv', 'text/csv;charset=utf-8'));
+  </script>
+</body>
+</html>

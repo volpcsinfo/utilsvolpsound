@@ -1,0 +1,401 @@
+<!-- ===================================================================== -->
+<!-- ARCHIVO 4: generador-hooks-guion.html                                 -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="ar" data-site-lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="VolpSound" />
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('hookscript-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../tailwind.css" />
+  <title>مولّد خطّافات ونصوص الفيديو لـ Reels وTikTok وThreads | VolpSound</title>
+  <meta name="description" content="مولّد مجاني للخطّافات وهياكل النصوص: اختر فيديو قصيرًا أو سلسلة أو كاروسيل أو شرحًا تعليميًا، وأضف موضوعك، وانسخ خطّافات ومخططات جاهزة للتعبئة." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ar/hook-script-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/generador-hooks-guion.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/hook-script-generator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/hook-script-generator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/hook-script-generator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/hook-script-generator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/hook-script-generator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/hook-script-generator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/hook-script-generator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/hook-script-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/hook-script-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="مولّد خطّافات ونصوص الفيديو لـ Reels وTikTok وThreads | VolpSound" />
+  <meta property="og:description" content="مولّد مجاني للخطّافات وهياكل النصوص: اختر فيديو قصيرًا أو سلسلة أو كاروسيل أو شرحًا تعليميًا، وأضف موضوعك، وانسخ خطّافات ومخططات جاهزة للتعبئة." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ar/hook-script-generator.html" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="مولّد خطّافات ونصوص الفيديو لـ Reels وTikTok وThreads | VolpSound" />
+  <meta name="twitter:description" content="مولّد مجاني للخطّافات وهياكل النصوص: اختر فيديو قصيرًا أو سلسلة أو كاروسيل أو شرحًا تعليميًا، وأضف موضوعك، وانسخ خطّافات ومخططات جاهزة للتعبئة." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"HookScript Studio: مولّد الخطّافات وهياكل النصوص","url":"https://volpcsinfo.github.io/utilsvolpsound/ar/hook-script-generator.html","description":"مولّد مجاني للخطّافات وهياكل النصوص: اختر فيديو قصيرًا أو سلسلة أو كاروسيل أو شرحًا تعليميًا، وأضف موضوعك، وانسخ خطّافات ومخططات جاهزة للتعبئة.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الأدوات","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"HookScript Studio: مولّد الخطّافات وهياكل النصوص","item":"https://volpcsinfo.github.io/utilsvolpsound/ar/hook-script-generator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ما الخطّاف في الفيديو القصير؟","acceptedAnswer":{"@type":"Answer","text":"الخطّاف هو أول ثانية إلى ثلاث ثوانٍ من الفيديو أو أول سطر في المنشور: الوعد أو السؤال الذي يدفع الناس لمواصلة المشاهدة أو القراءة."}},{"@type":"Question","name":"ما الصيغ التي يدعمها المولّد؟","acceptedAnswer":{"@type":"Answer","text":"فيديو قصير (30–60 ثانية)، وسلسلة مكتوبة، وكاروسيل من 7 شرائح، ومخطط شرح تعليمي أطول."}},{"@type":"Question","name":"هل يستخدم الذكاء الاصطناعي؟","acceptedAnswer":{"@type":"Answer","text":"لا. يدمج أنماط خطّافات مجرّبة مع موضوعك وجمهورك، فتكون النتائج فورية ومتوقعة. ومع ذلك عدّلها لتناسب أسلوبك."}},{"@type":"Question","name":"هل تُرفع بياناتي أو تُخزَّن؟","acceptedAnswer":{"@type":"Answer","text":"لا. تتم كل العمليات في متصفحك، فلا يُرسل ما تكتبه إلى أي خادم."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="hooks" class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 flex flex-col antialiased">
+
+  <header class="border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-sm shrink-0">HS</div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">HookScript Studio</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">مولّد خطّافات وهياكل نصوص جاهز للنسخ والتعبئة</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-random" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🎲 موضوع عشوائي</button>
+        <button id="btn-theme" type="button" aria-label="تبديل المظهر" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-6 flex flex-col gap-5">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">🎬 1. اختر الصيغة</h2>
+            <span id="badge-format-duration" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300">30–60 ثانية · احتفاظ سريع</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-format="short" class="format-btn text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/30">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">📱 فيديو قصير</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-indigo-600 text-white">Reels/TikTok</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">خطّاف 3 ثوانٍ + مشكلة + قيمة + دعوة للإجراء</p>
+            </button>
+            <button type="button" data-format="thread" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🧵 سلسلة مكتوبة</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">X / Threads</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">منشور خطّاف + نقاط + خلاصة</p>
+            </button>
+            <button type="button" data-format="carousel" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🖼️ كاروسيل</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">IG / LinkedIn</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">7 شرائح منظمة تستحق الحفظ</p>
+            </button>
+            <button type="button" data-format="tutorial" class="format-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold">🎓 شرح تعليمي</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 dark:bg-slate-700">YouTube</span></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">النتيجة + المتطلبات + الخطوات</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-3">🎯 2. حدّد موضوعك وهدفك</h2>
+          <div class="space-y-3">
+            <div>
+              <label for="input-topic" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">الموضوع الرئيسي لمحتواك</label>
+              <input id="input-topic" type="text" value="مونتاج الفيديوهات أسرع دون فقدان الجودة" class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="input-audience" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">لمن هو؟</label>
+                <input id="input-audience" type="text" value="صنّاع المحتوى" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70" />
+              </div>
+              <div>
+                <label for="select-cta" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">الدعوة إلى الإجراء (CTA)</label>
+                <select id="select-cta" class="w-full px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <option value="save">الحفظ للتطبيق لاحقًا</option>
+                  <option value="comment">التعليق بكلمة مفتاحية</option>
+                  <option value="follow">المتابعة للمزيد من النصائح</option>
+                  <option value="link">الانتقال إلى رابط الملف الشخصي / المورد</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-angle="actionable" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">⚡ خطوات عملية</button>
+              <button type="button" data-angle="mistakes" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🚫 أخطاء شائعة</button>
+              <button type="button" data-angle="story" class="angle-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">📖 قبل وبعد</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">🪝 3. اختر الخطّاف (أول 3 ثوانٍ)</h2>
+            <button id="btn-shuffle-hooks" type="button" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">↻ أفكار جديدة</button>
+          </div>
+          <div id="hooks-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-6 flex flex-col gap-5 lg:sticky lg:top-20">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">📝 هيكل أساسي جاهز للتعبئة</h2>
+              <p id="script-metrics" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">0 كلمة · ~0 ث</p>
+            </div>
+            <button id="btn-regenerate" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">↻ إعادة تعيين</button>
+          </div>
+          <div class="p-4 sm:p-5">
+            <textarea id="script-output" rows="15" class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 text-xs sm:text-[13.5px] leading-relaxed"></textarea>
+            <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <button id="btn-copy-clean" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">✂️ نسخ النص النظيف</button>
+              <button id="btn-copy-script" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600">📋 نسخ الهيكل الكامل</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/40 to-violet-50/60 dark:from-slate-900 dark:via-indigo-950/25 dark:to-violet-950/30 p-4 sm:p-5 shadow-xs">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="eco.title">🎧 منظومة VolpSound وتطبيق Android</span>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">تكتب نصوصًا أو تحرّر فيديوهات؟</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300" data-i18n="eco.desc">استكشف المشاهد الصوتية، واستمع على Apple Music، واشترك على YouTube، أو احصل على VolpSound: Acoustic Notch على Android.</p>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700" data-i18n="eco.web">موقع VolpSound</a>
+            <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.youtube">YouTube</a>
+            <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.android">تطبيق Android</a>
+            <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" data-i18n="eco.gumroad">متجر Gumroad</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <aside class="volp-cta-box" aria-label="صوتيات VolpSound"><p class="volp-cta-title">تصنع محتوى؟ حرّر واكتب مع خلفية صوتية هادئة</p><p class="volp-cta-text">جرّب الضوضاء البنية والمشاهد الصوتية من VolpSound على YouTube وApple Music، أو احصل على حزم صوتية من Gumroad لجلسات المونتاج الطويلة. ابدأ بحزمة عينات WAV المجانية.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=hooks_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">حزمة عينات WAV مجانية</span></a><a data-volpsound-link="loops" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=hooks_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.loops">حزمة WAV لحلقات محيطية متصلة ($5)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">تطبيق Android</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">موقع VolpSound</span></a></div></aside>
+<section class="volp-seo" aria-label="حول هذه الأدوات">
+<h2>HookScript Studio: مولّد الخطّافات وهياكل النصوص</h2>
+<p>لا تعرف كيف تبدأ فيديو أو منشورًا؟ اختر صيغة (فيديو قصير أو سلسلة مكتوبة أو كاروسيل أو شرح تعليمي)، واكتب موضوعك وجمهورك، واحصل على أفكار خطّافات ومخطط نص جاهز للتعبئة تنسخه بنقرة واحدة.</p>
+<h2>طريقة العمل</h2><ol><li>اختر الصيغة: فيديو قصير (Reels/TikTok/Shorts) أو سلسلة أو كاروسيل أو شرح تعليمي.</li><li>أدخل موضوعك وجمهورك، واختر زاوية الخطّاف (خطوات عملية أو أخطاء شائعة أو قبل/بعد) ودعوة للإجراء.</li><li>اختر خطّافًا وعدّل المخطط وانسخه مع سطر العنوان أو بدونه.</li></ol>
+<p class="volp-note">الخطّافات قوالب تعبئة مبنية على موضوعك، وليست نصوصًا من الذكاء الاصطناعي، لذا فهي فورية وتعمل دون اتصال بعد تحميل الصفحة.</p>
+<h2>الأسئلة الشائعة</h2><details><summary>ما الخطّاف في الفيديو القصير؟</summary><p>الخطّاف هو أول ثانية إلى ثلاث ثوانٍ من الفيديو أو أول سطر في المنشور: الوعد أو السؤال الذي يدفع الناس لمواصلة المشاهدة أو القراءة.</p></details><details><summary>ما الصيغ التي يدعمها المولّد؟</summary><p>فيديو قصير (30–60 ثانية)، وسلسلة مكتوبة، وكاروسيل من 7 شرائح، ومخطط شرح تعليمي أطول.</p></details><details><summary>هل يستخدم الذكاء الاصطناعي؟</summary><p>لا. يدمج أنماط خطّافات مجرّبة مع موضوعك وجمهورك، فتكون النتائج فورية ومتوقعة. ومع ذلك عدّلها لتناسب أسلوبك.</p></details><details><summary>هل تُرفع بياناتي أو تُخزَّن؟</summary><p>لا. تتم كل العمليات في متصفحك، فلا يُرسل ما تكتبه إلى أي خادم.</p></details>
+<h2>أدوات ذات صلة</h2><ul><li><a href="cover-thumbnail-maker.html">صانع الأغلفة والصور المصغرة والكاروسيل (PNG)</a></li><li><a href="social-media-character-counter.html">عدّاد أحرف وسائل التواصل ومنسّق النصوص</a></li><li><a href="focus-timer.html">مؤقّت فترات التركيز والاستراحة</a></li></ul>
+</section>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-6 bg-white/50 dark:bg-slate-900/40 text-center text-xs">
+    <p><span data-i18n="footer.createdBy">أداة مجانية من إعداد</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">VolpSound</a></p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    (function () {
+      const FORMAT_META = {
+        short: "30–60 ثانية · احتفاظ سريع (Reels / TikTok / Shorts)",
+        thread: "5–7 منشورات · قراءة سهلة (X / Threads)",
+        carousel: "7 شرائح · حفظ مرتفع (Instagram / LinkedIn)",
+        tutorial: "3–8 دقائق · خطوة بخطوة بوضوح (YouTube / فيديو طويل)"
+      };
+      const CTA_TEXTS = {
+        save: "احفظ هذا ليكون في متناولك عندما يحين وقت تطبيقه.",
+        comment: "علّق بكلمة \"[الكلمة المفتاحية]\" وسأرسل لك القالب كاملًا.",
+        follow: "تابعني للمزيد من الأساليب العملية حول [TOPIC] دون حشو.",
+        link: "الأداة الكاملة في الرابط بملفي الشخصي."
+      };
+      const HOOK_TEMPLATES = {
+        actionable: [
+          { tag: "فضول مباشر", text: "أسرع طريق إلى {topic} (دون أدوات مكلفة):" },
+          { tag: "وعد ملموس", text: "إليك كيف يمكن لـ {audience} تحقيق {topic} في 3 خطوات بسيطة:" },
+          { tag: "سر عملي", text: "لا أحد يخبرك بهذا عن {topic}، لكنه قد يغيّر نتائجك اليوم:" },
+          { tag: "اختصار مجرّب", text: "لو بدأت من الصفر في {topic}، لفعلت هذا بالضبط:" },
+          { tag: "مقارنة فورية", text: "توقف عن إضاعة الساعات في محاولة {topic}. استخدم هذا النظام ذا الـ3 دقائق:" }
+        ],
+        mistakes: [
+          { tag: "تنبيه خطأ", text: "3 أخطاء صامتة تفسد نتائجك عند محاولة {topic}:" },
+          { tag: "خرافة أم حقيقة", text: "إذا استمررت في فعل هذا أثناء {topic}، فأنت تبطئ نموّك دون أن تدري:" },
+          { tag: "تشخيص سريع", text: "تحاول {topic} وتشعر أنك عالق؟ غالبًا ترتكب الخطأ رقم 2:" },
+          { tag: "حل مباشر", text: "ما يخطئ فيه الجميع في {topic} (وكيف تصلحه في أقل من 5 دقائق):" },
+          { tag: "حقيقة مزعجة", text: "السبب الحقيقي الذي يجعل {audience} يفشلون في {topic}:" }
+        ],
+        story: [
+          { tag: "التحوّل", text: "انتقلت من المعاناة مع {topic} إلى إتقانه بتغيير بسيط واحد:" },
+          { tag: "قبل وبعد", text: "هكذا كنت أحاول {topic} قبل ستة أشهر، وهكذا أفعل ذلك اليوم في نصف الوقت:" },
+          { tag: "درس مستفاد", text: "ليت أحدًا علّمني هذا قبل أن أبدأ محاولة {topic}:" },
+          { tag: "حالة حقيقية", text: "جرّبت 5 طرق مختلفة من أجل {topic} وهذه وحدها نجحت:" },
+          { tag: "نقطة تحوّل", text: "التعديل الصغير الذي ضاعف نتائجي عند محاولة {topic}:" }
+        ]
+      };
+      const RANDOM_TOPICS = [
+        { topic: "مونتاج الفيديوهات أسرع دون فقدان الجودة", audience: "صنّاع المحتوى" },
+        { topic: "الحفاظ على تركيز عميق لساعتين متواصلتين", audience: "رواد الأعمال والمبدعين" },
+        { topic: "كتابة نصوص تشدّ المشاهدين في أول 3 ثوانٍ", audience: "صنّاع Reels وTikTok" },
+        { topic: "تحسين صوت الفيديوهات المسجّلة في المنزل", audience: "صنّاع YouTube والبودكاست" }
+      ];
+      const state = {
+        format: 'short',
+        angle: 'actionable',
+        topic: "مونتاج الفيديوهات أسرع دون فقدان الجودة",
+        audience: "صنّاع المحتوى",
+        cta: 'save',
+        selectedHookIdx: 0,
+        hookOffset: 0
+      };
+      const badgeFormatDuration = document.getElementById('badge-format-duration');
+      const inputTopic = document.getElementById('input-topic');
+      const inputAudience = document.getElementById('input-audience');
+      const selectCta = document.getElementById('select-cta');
+      const hooksList = document.getElementById('hooks-list');
+      const scriptOutput = document.getElementById('script-output');
+      const scriptMetrics = document.getElementById('script-metrics');
+
+      function getResolvedHooks() {
+        const topicClean = state.topic.trim() || "موضوعك الرئيسي";
+        const audienceClean = state.audience.trim() || 'creators';
+        const pool = HOOK_TEMPLATES[state.angle] || HOOK_TEMPLATES.actionable;
+        const rotated = [];
+        for (let i = 0; i < pool.length; i++) {
+          const item = pool[(i + state.hookOffset) % pool.length];
+          rotated.push({
+            tag: item.tag,
+            text: item.text.replace(/\{topic\}/g, topicClean).replace(/\{audience\}/g, audienceClean)
+          });
+        }
+        return rotated;
+      }
+
+      function buildStructureText() {
+        const hooks = getResolvedHooks();
+        const chosenHook = (hooks[state.selectedHookIdx] || hooks[0]).text;
+        const topicClean = state.topic.trim() || "[موضوعك]";
+        const audienceClean = state.audience.trim() || 'creators';
+        const ctaLine = (CTA_TEXTS[state.cta] || CTA_TEXTS.save).replace('[TOPIC]', topicClean);
+
+        if (state.format === 'short') {
+          return `=== 🎬 نص فيديو قصير (30-60 ث) ===
+
+🪝 [0:00 - 0:03] الخطّاف:
+"${chosenHook}"
+
+⚡ [0:03 - 0:10] المشكلة:
+معظم ${audienceClean} يتعثرون هنا بسبب [خطأ شائع].
+
+💡 [0:10 - 0:40] 3 مفاتيح:
+• الخطوة 1: [الإجراء #1]
+• الخطوة 2: [الإجراء #2]
+• الخطوة 3: [الإجراء #3]
+
+🎯 [0:40 - 0:50] الدعوة للإجراء:
+${ctaLine}`;
+        }
+        if (state.format === 'thread') {
+          return `=== 🧵 سلسلة مكتوبة ===
+
+1/4 [الخطّاف]
+${chosenHook}
+
+2/4 [المحتوى]
+• [النقطة 1]
+• [النقطة 2]
+• [النقطة 3]
+
+3/4 [مثال]
+[حالة عملية عن ${topicClean}]
+
+4/4 [الدعوة للإجراء]
+${ctaLine}`;
+        }
+        if (state.format === 'carousel') {
+          return `=== 🖼️ كاروسيل (7 شرائح) ===
+
+الشريحة 1: ${chosenHook}
+الشريحة 2: [المشكلة]
+الشريحة 3: [المفتاح 1]
+الشريحة 4: [المفتاح 2]
+الشريحة 5: [المفتاح 3]
+الشريحة 6: [قائمة التحقق]
+الشريحة 7: ${ctaLine}`;
+        }
+        return `=== 🎓 شرح تعليمي ===
+
+1. الخطّاف:
+"${chosenHook}"
+
+2. الخطوات:
+• الخطوة 1: [التحضير]
+• الخطوة 2: [التنفيذ]
+• الخطوة 3: [التحسين]
+
+3. الختام:
+${ctaLine}`;
+      }
+
+      function renderHooksList() {
+        const hooks = getResolvedHooks();
+        hooksList.innerHTML = hooks.map((h, idx) => {
+          const active = idx === state.selectedHookIdx;
+          return '<button type="button" data-hook-idx="' + idx + '" class="w-full text-left p-3 rounded-xl border ' +
+            (active ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/35' : 'border-slate-200 dark:border-slate-800') + '">' +
+            '<span class="text-[10px] font-bold uppercase text-indigo-600 dark:text-indigo-400">' + h.tag + '</span>' +
+            '<p class="text-xs sm:text-[13px] font-medium mt-0.5">"' + h.text + '"</p></button>';
+        }).join('');
+      }
+
+      function updateScriptMetrics() {
+        const text = scriptOutput.value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const seconds = Math.round((words / 150) * 60);
+        scriptMetrics.textContent = `${words} كلمة · ~${seconds} ث قراءة`;
+      }
+
+      function refreshAll() {
+        badgeFormatDuration.textContent = FORMAT_META[state.format] || '';
+        renderHooksList();
+        scriptOutput.value = buildStructureText();
+        updateScriptMetrics();
+      }
+
+      document.querySelectorAll('.format-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.format = btn.getAttribute('data-format');
+        refreshAll();
+      }));
+      document.querySelectorAll('.angle-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.angle = btn.getAttribute('data-angle');
+        state.selectedHookIdx = 0;
+        refreshAll();
+      }));
+      hooksList.addEventListener('click', e => {
+        const item = e.target.closest('[data-hook-idx]');
+        if (!item) return;
+        state.selectedHookIdx = Number(item.getAttribute('data-hook-idx'));
+        refreshAll();
+      });
+      document.getElementById('btn-shuffle-hooks').addEventListener('click', () => {
+        state.hookOffset = (state.hookOffset + 1) % 5;
+        refreshAll();
+      });
+      inputTopic.addEventListener('input', () => { state.topic = inputTopic.value; refreshAll(); });
+      inputAudience.addEventListener('input', () => { state.audience = inputAudience.value; refreshAll(); });
+      selectCta.addEventListener('change', () => { state.cta = selectCta.value; refreshAll(); });
+      document.getElementById('btn-regenerate').addEventListener('click', refreshAll);
+
+      let randomIdx = 0;
+      document.getElementById('btn-random').addEventListener('click', () => {
+        randomIdx = (randomIdx + 1) % RANDOM_TOPICS.length;
+        state.topic = RANDOM_TOPICS[randomIdx].topic;
+        state.audience = RANDOM_TOPICS[randomIdx].audience;
+        inputTopic.value = state.topic;
+        inputAudience.value = state.audience;
+        refreshAll();
+      });
+
+      document.getElementById('btn-copy-script').addEventListener('click', () => navigator.clipboard.writeText(scriptOutput.value));
+      document.getElementById('btn-copy-clean').addEventListener('click', () => {
+        const clean = scriptOutput.value.split('\n').filter(l => !l.trim().startsWith('===')).join('\n').trim();
+        navigator.clipboard.writeText(clean);
+      });
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('hookscript-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>

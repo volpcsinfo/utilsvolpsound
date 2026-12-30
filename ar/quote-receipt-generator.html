@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ar" data-site-lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="keywords" content="generador de cotizaciones gratis, hacer recibo pdf online, plantilla cotizacion freelance, presupuesto imprimible pdf" />
+  <meta name="author" content="VolpSound" />
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #1f2430;
+      --border: #2b3140;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --success: #10b981;
+      --danger: #ef4444;
+      --volp-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    .app-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .app-header h1 {
+      font-size: clamp(1.65rem, 3.8vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+
+    .app-header p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .toolbar label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    select, input[type="number"].mini-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    input[type="number"].mini-input {
+      width: 72px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.18s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #282f3e;
+    }
+
+    .invoice-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 2.25rem;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      border: 1px solid #e2e8f0;
+    }
+
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .doc-top {
+        flex-direction: column;
+      }
+      .invoice-sheet {
+        padding: 1.35rem;
+      }
+    }
+
+    .doc-type-input {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 0.15rem 0.35rem;
+      width: 100%;
+      max-width: 300px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .doc-type-input:hover, .doc-type-input:focus {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    @media (max-width: 600px) {
+      .doc-meta {
+        text-align: left;
+      }
+    }
+
+    .meta-row {
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+
+    @media (max-width: 600px) {
+      .meta-row {
+        justify-content: flex-start;
+      }
+    }
+
+    .meta-row input {
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 0.22rem 0.45rem;
+      font-size: 0.85rem;
+      color: #0f172a;
+      background: #f8fafc;
+      width: 135px;
+    }
+
+    .parties {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .parties {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .party-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .party-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .party-box input, .party-box textarea {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #0f172a;
+      font-size: 0.88rem;
+      border-radius: 5px;
+      padding: 0.2rem 0.35rem;
+      margin-bottom: 0.25rem;
+      resize: none;
+    }
+
+    .party-box input.party-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .party-box input:hover, .party-box input:focus,
+    .party-box textarea:hover, .party-box textarea:focus {
+      border-color: #cbd5e1;
+      background: #ffffff;
+      outline: none;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+
+    .items-table th {
+      text-align: left;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 0.65rem 0.6rem;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .items-table th.num, .items-table td.num {
+      text-align: right;
+    }
+
+    .items-table td {
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .items-table input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #0f172a;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.35rem;
+      border-radius: 5px;
+    }
+
+    .items-table input.num-input {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .items-table input:hover, .items-table input:focus {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .row-subtotal {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #0f172a;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .btn-remove {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.2rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    .btn-remove:hover {
+      color: var(--danger);
+      background: #fee2e2;
+    }
+
+    .add-item-wrap {
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-add-item {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 0.48rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add-item:hover {
+      background: #e2e8f0;
+    }
+
+    .doc-bottom {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 650px) {
+      .doc-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .notes-box label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .notes-box textarea {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    .totals-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 0.45rem;
+    }
+
+    .total-line.grand {
+      border-top: 2px solid #cbd5e1;
+      padding-top: 0.65rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .print-feedback {
+      display: none;
+      margin-top: 1rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+
+    .print-feedback.visible {
+      display: block;
+    }
+
+    .print-feedback strong {
+      color: var(--success);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .print-feedback a {
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    .volp-card {
+      background: var(--volp-gradient);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .volp-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a5b4fc;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .volp-card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.45rem;
+    }
+
+    .volp-card p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 0.95rem;
+    }
+
+    .volp-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .volp-btn {
+      text-decoration: none;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background 0.18s;
+    }
+
+    .volp-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .volp-btn.primary {
+      background: #ffffff;
+      color: #1e1b4b;
+      border-color: #ffffff;
+    }
+
+    .volp-btn.primary:hover {
+      background: #e2e8f0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.85rem 1.25rem;
+      text-align: center;
+      margin-top: 2.5rem;
+      background: #0b0d10;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-brand a {
+      color: #818cf8;
+      text-decoration: none;
+    }
+
+    .footer-desc {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      max-width: 540px;
+      margin: 0 auto 0.9rem;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+
+      .no-print,
+      .app-header,
+      .toolbar,
+      .workspace aside,
+      .btn-add-item,
+      .btn-remove,
+      .print-feedback,
+      footer {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .workspace {
+        display: block;
+      }
+
+      .invoice-sheet {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        width: 100%;
+      }
+
+      .items-table th:last-child,
+      .items-table td:last-child {
+        display: none;
+      }
+
+      input, textarea {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      .party-box, .totals-box {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+  <title>مولّد مجاني لعروض الأسعار والإيصالات – حفظ PDF | VolpSound</title>
+  <meta name="description" content="أنشئ عرض سعر أو تقديرًا أو إيصال دفع بسيطًا عبر الإنترنت. أضف العناصر والكميات والضريبة، وتتحدث المجاميع تلقائيًا، ثم اطبع أو احفظ ملف PDF نظيفًا." />
+  <link rel="canonical" href="https://volpcsinfo.github.io/utilsvolpsound/ar/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/utilsvolpsound/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/utilsvolpsound/es/cotizador-recibo.html" />
+  <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/utilsvolpsound/de/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/utilsvolpsound/fr/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/utilsvolpsound/it/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/utilsvolpsound/ja/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/utilsvolpsound/ko/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/utilsvolpsound/zh/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/utilsvolpsound/ru/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/utilsvolpsound/ar/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/utilsvolpsound/hi/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/utilsvolpsound/tr/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/utilsvolpsound/nl/quote-receipt-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/utilsvolpsound/quote-receipt-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VolpSound Tools" />
+  <meta property="og:title" content="مولّد مجاني لعروض الأسعار والإيصالات – حفظ PDF | VolpSound" />
+  <meta property="og:description" content="أنشئ عرض سعر أو تقديرًا أو إيصال دفع بسيطًا عبر الإنترنت. أضف العناصر والكميات والضريبة، وتتحدث المجاميع تلقائيًا، ثم اطبع أو احفظ ملف PDF نظيفًا." />
+  <meta property="og:url" content="https://volpcsinfo.github.io/utilsvolpsound/ar/quote-receipt-generator.html" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="مولّد مجاني لعروض الأسعار والإيصالات – حفظ PDF | VolpSound" />
+  <meta name="twitter:description" content="أنشئ عرض سعر أو تقديرًا أو إيصال دفع بسيطًا عبر الإنترنت. أضف العناصر والكميات والضريبة، وتتحدث المجاميع تلقائيًا، ثم اطبع أو احفظ ملف PDF نظيفًا." />
+  <link rel="stylesheet" href="../seo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"مولّد عروض الأسعار والإيصالات بصيغة PDF","url":"https://volpcsinfo.github.io/utilsvolpsound/ar/quote-receipt-generator.html","description":"أنشئ عرض سعر أو تقديرًا أو إيصال دفع بسيطًا عبر الإنترنت. أضف العناصر والكميات والضريبة، وتتحدث المجاميع تلقائيًا، ثم اطبع أو احفظ ملف PDF نظيفًا.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"VolpSound","url":"https://volpcsinfo.github.io/VolpSoundM/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الأدوات","item":"https://volpcsinfo.github.io/utilsvolpsound/"},{"@type":"ListItem","position":2,"name":"مولّد عروض الأسعار والإيصالات بصيغة PDF","item":"https://volpcsinfo.github.io/utilsvolpsound/ar/quote-receipt-generator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"كيف أحفظ عرض السعر بصيغة PDF؟","acceptedAnswer":{"@type":"Answer","text":"اضغط “طباعة / حفظ PDF” واختر “حفظ بصيغة PDF” كوجهة في نافذة الطباعة بمتصفحك."}},{"@type":"Question","name":"ما الفرق بين عرض السعر والإيصال؟","acceptedAnswer":{"@type":"Answer","text":"يذكر عرض السعر أو التقدير السعر الذي تقترحه قبل بدء العمل، بينما يؤكد الإيصال دفعة تمت. تتيح لك هذه الأداة التبديل بينهما."}},{"@type":"Question","name":"هل يمكنني إضافة ضرائب وعدة عناصر؟","acceptedAnswer":{"@type":"Answer","text":"نعم. أضف ما تحتاجه من العناصر وحدّد نسبة الضريبة؛ ويُحسب المجموع الفرعي والضريبة والإجمالي تلقائيًا."}},{"@type":"Question","name":"هل تُرفع بياناتي أو تُخزَّن؟","acceptedAnswer":{"@type":"Answer","text":"لا. تتم كل العمليات في متصفحك، فلا يُرسل ما تكتبه إلى أي خادم."}}]}]}</script>
+  <link rel="icon" href="/utilsvolpsound/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/utilsvolpsound/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/utilsvolpsound/favicon-192.png">
+  <link rel="apple-touch-icon" href="/utilsvolpsound/apple-touch-icon.png">
+</head>
+<body data-page="quote">
+
+  <div class="container">
+    <header class="app-header">
+      <span class="badge">عرض جاهز للطباعة • حفظ بصيغة PDF</span>
+      <h1 data-i18n="tool.quote.title">مولّد عروض الأسعار والإيصالات بصيغة PDF</h1>
+      <p data-i18n="tool.quote.desc">أنشئ عروض أسعار أو إيصالات بسيطة بمجاميع تلقائية واحفظ ملف PDF نظيفًا للطباعة أو الإرسال.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <label>
+          النوع:
+          <select id="docMode" aria-label="نوع المستند">
+            <option value="QUOTE">عرض سعر</option>
+            <option value="PAYMENT RECEIPT">إيصال بسيط</option>
+            <option value="ESTIMATE">تقدير تكلفة</option>
+          </select>
+        </label>
+
+        <label>
+          العملة:
+          <select id="currency" aria-label="العملة">
+            <option value="$">$ (USD / CAD / MXN)</option>
+            <option value="€">€ (EUR)</option>
+            <option value="£">£ (GBP)</option>
+          </select>
+        </label>
+
+        <label>
+          الضريبة (%):
+          <input type="number" id="taxRate" class="mini-input" value="0" min="0" max="100" step="0.5" />
+        </label>
+      </div>
+
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-secondary" id="resetBtn">↺ مسح</button>
+        <button type="button" class="btn btn-primary" id="printBtn">🖨️ طباعة / حفظ PDF</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <main>
+        <article class="invoice-sheet" id="invoiceSheet">
+          <div class="doc-top">
+            <div>
+              <input type="text" id="docTitle" class="doc-type-input" value="عرض سعر" aria-label="عنوان المستند" />
+              <div style="font-size: 0.82rem; color: #64748b; margin-top: 0.25rem;">
+                اضغط على أي نص لتعديله مباشرة
+              </div>
+            </div>
+
+            <div class="doc-meta">
+              <div class="meta-row">
+                <span>الرقم:</span>
+                <input type="text" id="docNumber" value="QUO-001" />
+              </div>
+              <div class="meta-row">
+                <span>التاريخ:</span>
+                <input type="date" id="docDate" />
+              </div>
+              <div class="meta-row">
+                <span>صالح حتى:</span>
+                <input type="text" id="docDue" value="15 يومًا" />
+              </div>
+            </div>
+          </div>
+
+          <div class="parties">
+            <div class="party-box">
+              <span class="party-label">من (نشاطك التجاري / مستقل)</span>
+              <input type="text" class="party-name" id="fromName" value="اسمك أو اسم الاستوديو" placeholder="اسمك أو علامتك التجارية" />
+              <input type="text" id="fromContact" value="email@example.com • @yourhandle" placeholder="البريد أو الهاتف أو الموقع" />
+              <textarea id="fromAddress" rows="2" placeholder="المدينة أو الدولة أو البيانات الضريبية">المدينة / الدولة</textarea>
+            </div>
+
+            <div class="party-box">
+              <span class="party-label">إلى (العميل)</span>
+              <input type="text" class="party-name" id="toName" value="" placeholder="اسم العميل أو الشركة" />
+              <input type="text" id="toContact" value="" placeholder="بريد العميل أو وسيلة التواصل" />
+              <textarea id="toAddress" rows="2" placeholder="مشروع العميل أو عنوانه"></textarea>
+            </div>
+          </div>
+
+          <table class="items-table" id="itemsTable">
+            <thead>
+              <tr>
+                <th style="width: 48%;">الوصف / البند</th>
+                <th class="num" style="width: 14%;">الكمية</th>
+                <th class="num" style="width: 18%;">سعر الوحدة</th>
+                <th class="num" style="width: 15%;">المجموع الفرعي</th>
+                <th style="width: 5%;" aria-label="حذف"></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+
+          <div class="add-item-wrap">
+            <button type="button" class="btn-add-item" id="addItemBtn">+ إضافة بند</button>
+          </div>
+
+          <div class="doc-bottom">
+            <div class="notes-box">
+              <label for="docNotes">ملاحظات أو شروط الدفع</label>
+              <textarea id="docNotes">50% مقدمًا للبدء و50% عند التسليم. الأسعار قابلة للتغيير إذا توسّع نطاق العمل.</textarea>
+            </div>
+
+            <div class="totals-box">
+              <div class="total-line">
+                <span>المجموع الفرعي</span>
+                <strong id="subtotalDisplay">$0.00</strong>
+              </div>
+              <div class="total-line">
+                <span>الضريبة (<span id="taxLabel">0</span>%)</span>
+                <strong id="taxDisplay">$0.00</strong>
+              </div>
+              <div class="total-line grand">
+                <span>الإجمالي</span>
+                <span id="totalDisplay">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="print-feedback" id="printFeedback">
+          <strong>عرض الطباعة جاهز — تنهي مهامك أو تجهّز عمليات التسليم؟</strong>
+          استمع إلى المشاهد الصوتية وصوتيات التركيز الوظيفية على
+          <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+          أو اطّلع عليها على <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener">Apple Music</a>.
+        </div>
+      </main>
+
+      <aside class="volp-card">
+        <span class="volp-tag" data-i18n="eco.title">🎧 منظومة VolpSound وتطبيق Android</span>
+        <h2>تحرّر أو تكتب أو تعدّ عروض أسعار؟</h2>
+        <p data-i18n="eco.desc">استكشف المشاهد الصوتية، واستمع على Apple Music، واشترك على YouTube، أو احصل على VolpSound: Acoustic Notch على Android.</p>
+        <div class="volp-links">
+          <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener" class="volp-btn primary" data-i18n="eco.web">موقع VolpSound</a>
+          <a data-volpsound-link="android" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.android">تطبيق Android</a>
+          <a data-volpsound-link="youtube" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.youtube">YouTube</a>
+          <a data-volpsound-link="apple" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.apple">Apple Music</a><a data-volpsound-link="gumroad" href="https://volpsound.gumroad.com/" target="_blank" rel="noopener" class="volp-btn" data-i18n="eco.gumroad">متجر Gumroad</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <aside class="volp-cta-box" aria-label="صوتيات VolpSound"><p class="volp-cta-title">تعمل على العروض والأرقام؟ أضف صوتًا للتركيز</p><p class="volp-cta-text">استمع إلى الضوضاء البنية وأصوات التركيز من VolpSound على YouTube وApple Music، أو حمّل حزم الصوت من Gumroad لاستخدامها دون اتصال. ابدأ بحزمة عينات WAV المجانية.</p><div class="volp-cta-links"><a class="volp-cta-main" data-volpsound-link="sampler" data-utm-content="cta" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=utils&amp;utm_medium=cta&amp;utm_campaign=quote_en" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> <span data-i18n="eco.sample">حزمة عينات WAV مجانية</span></a><a data-volpsound-link="long" data-utm-content="cta_pack" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=utils&amp;utm_medium=cta_pack&amp;utm_campaign=quote_en" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span> <span data-i18n="eco.pack.long">حزمة WAV لأجواء ومطر لمدة ساعة و3 ساعات ($9)</span></a><a data-volpsound-link="youtube" data-utm-content="cta" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-i18n="eco.youtube">YouTube</span></a><a data-volpsound-link="apple" data-utm-content="cta" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener"><span aria-hidden="true">🎵</span> <span data-i18n="eco.apple">Apple Music</span></a><a data-volpsound-link="android" data-utm-content="cta" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener"><span aria-hidden="true">📱</span> <span data-i18n="eco.android">تطبيق Android</span></a><a data-volpsound-link="web" data-utm-content="cta" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> <span data-i18n="eco.web">موقع VolpSound</span></a></div></aside>
+<section class="volp-seo" aria-label="حول هذه الأدوات">
+<h2>مولّد عروض الأسعار والإيصالات بصيغة PDF</h2>
+<p>أنشئ عرض سعر أو تقديرًا أو إيصال دفع بمظهر احترافي في متصفحك. اضغط على أي نص لتعديله، وأضف ما تشاء من البنود، وحدّد نسبة الضريبة ودع المجموع الفرعي والإجمالي يتحدثان تلقائيًا، ثم اطبعه أو احفظه بصيغة PDF.</p>
+<h2>طريقة العمل</h2><ol><li>اختر نوع المستند (عرض سعر أو إيصال بسيط أو تقدير) والعملة ونسبة الضريبة.</li><li>املأ بياناتك وبيانات العميل والبنود مع الكمية وسعر الوحدة.</li><li>استخدم “طباعة / حفظ PDF” واختر “حفظ بصيغة PDF” في نافذة الطباعة بمتصفحك.</li></ol>
+<p class="volp-note">يُنشأ ملف PDF بوظيفة الطباعة في متصفحك، فلا يُرفع أي شيء ولا حاجة إلى حساب.</p>
+<h2>الأسئلة الشائعة</h2><details><summary>كيف أحفظ عرض السعر بصيغة PDF؟</summary><p>اضغط “طباعة / حفظ PDF” واختر “حفظ بصيغة PDF” كوجهة في نافذة الطباعة بمتصفحك.</p></details><details><summary>ما الفرق بين عرض السعر والإيصال؟</summary><p>يذكر عرض السعر أو التقدير السعر الذي تقترحه قبل بدء العمل، بينما يؤكد الإيصال دفعة تمت. تتيح لك هذه الأداة التبديل بينهما.</p></details><details><summary>هل يمكنني إضافة ضرائب وعدة عناصر؟</summary><p>نعم. أضف ما تحتاجه من العناصر وحدّد نسبة الضريبة؛ ويُحسب المجموع الفرعي والضريبة والإجمالي تلقائيًا.</p></details><details><summary>هل تُرفع بياناتي أو تُخزَّن؟</summary><p>لا. تتم كل العمليات في متصفحك، فلا يُرسل ما تكتبه إلى أي خادم.</p></details>
+<h2>أدوات ذات صلة</h2><ul><li><a href="freelance-hourly-rate-calculator.html">حاسبة أجر الساعة وسعر المشروع للمستقلين</a></li><li><a href="whatsapp-quote-generator.html">مولّد عروض الأسعار والفواتير المبدئية للواتساب</a></li><li><a href="loan-installment-calculator.html">حاسبة أقساط القروض وجدول السداد</a></li></ul>
+</section>
+  <footer>
+    <div class="footer-brand">
+      <span data-i18n="footer.createdBy">أداة مجانية من إعداد</span> <a data-volpsound-link="web" href="https://volpcsinfo.github.io/VolpSoundM/" target="_blank" rel="noopener">VolpSound</a>
+    </div>
+    <p class="footer-desc">
+      أصوات وظيفية وأجواء صوتية وموارد لصنّاع المحتوى والمحررين والمهنيين المستقلين.
+    </p>
+  </footer>
+
+  <script src="../volp-suite.js"></script>
+  <script>
+    const itemsBody = document.getElementById('itemsBody');
+    const currencySelect = document.getElementById('currency');
+    const taxRateInput = document.getElementById('taxRate');
+    const docModeSelect = document.getElementById('docMode');
+    const docTitleInput = document.getElementById('docTitle');
+    const docNumberInput = document.getElementById('docNumber');
+    const docDateInput = document.getElementById('docDate');
+
+    docDateInput.value = new Date().toISOString().split('T')[0];
+
+    const defaultItems = [
+      { desc: "تصميم القطعة الرئيسية وتسليمها", qty: 1, price: 120 },
+      { desc: "التعديلات والمراجعة النهائية", qty: 2, price: 25 }
+    ];
+
+    function formatMoney(amount) {
+      const symbol = currencySelect.value;
+      return symbol + Number(amount || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function createItemRow(item = { desc: '', qty: 1, price: 0 }) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="text" class="item-desc" value="${escapeHtml(item.desc)}" placeholder="E.g. Video editing, design, consulting..." /></td>
+        <td><input type="number" class="num-input item-qty" value="${item.qty}" min="0" step="0.5" /></td>
+        <td><input type="number" class="num-input item-price" value="${item.price}" min="0" step="0.01" /></td>
+        <td class="num"><span class="row-subtotal">${formatMoney(item.qty * item.price)}</span></td>
+        <td class="num"><button type="button" class="btn-remove" title="Remove item" aria-label="Remove item">✕</button></td>
+      `;
+
+      tr.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', recalculate);
+      });
+
+      tr.querySelector('.btn-remove').addEventListener('click', () => {
+        if (itemsBody.children.length > 1) {
+          tr.remove();
+          recalculate();
+        } else {
+          tr.querySelector('.item-desc').value = '';
+          tr.querySelector('.item-qty').value = 1;
+          tr.querySelector('.item-price').value = 0;
+          recalculate();
+        }
+      });
+
+      itemsBody.appendChild(tr);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function recalculate() {
+      let subtotal = 0;
+
+      itemsBody.querySelectorAll('tr').forEach(tr => {
+        const qty = Math.max(0, parseFloat(tr.querySelector('.item-qty').value) || 0);
+        const price = Math.max(0, parseFloat(tr.querySelector('.item-price').value) || 0);
+        const rowTotal = qty * price;
+        subtotal += rowTotal;
+        tr.querySelector('.row-subtotal').textContent = formatMoney(rowTotal);
+      });
+
+      const taxPct = Math.max(0, parseFloat(taxRateInput.value) || 0);
+      const taxAmount = subtotal * (taxPct / 100);
+      const total = subtotal + taxAmount;
+
+      document.getElementById('taxLabel').textContent = taxPct;
+      document.getElementById('subtotalDisplay').textContent = formatMoney(subtotal);
+      document.getElementById('taxDisplay').textContent = formatMoney(taxAmount);
+      document.getElementById('totalDisplay').textContent = formatMoney(total);
+    }
+
+    docModeSelect.addEventListener('change', () => {
+      const mode = docModeSelect.value;
+      docTitleInput.value = docModeSelect.options[docModeSelect.selectedIndex].text.toLocaleUpperCase();
+      if (mode === 'PAYMENT RECEIPT' && docNumberInput.value.startsWith('QUO-')) {
+        docNumberInput.value = 'REC-001';
+      } else if (mode !== 'PAYMENT RECEIPT' && docNumberInput.value.startsWith('REC-')) {
+        docNumberInput.value = 'QUO-001';
+      }
+    });
+
+    currencySelect.addEventListener('change', recalculate);
+    taxRateInput.addEventListener('input', recalculate);
+
+    document.getElementById('addItemBtn').addEventListener('click', () => {
+      createItemRow({ desc: '', qty: 1, price: 0 });
+      recalculate();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      itemsBody.innerHTML = '';
+      defaultItems.forEach(item => createItemRow(item));
+      document.getElementById('toName').value = '';
+      document.getElementById('toContact').value = '';
+      document.getElementById('toAddress').value = '';
+      taxRateInput.value = 0;
+      recalculate();
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      document.getElementById('printFeedback').classList.add('visible');
+      window.print();
+    });
+
+    defaultItems.forEach(item => createItemRow(item));
+    recalculate();
+  </script>
+</body>
+</html>
